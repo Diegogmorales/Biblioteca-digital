@@ -50,20 +50,38 @@ def get_biblioteca():
     return jsonify(datos_para_frontend)
 
 
+
+def preparar_catalogo(conn):
+    """Migración aditiva e idempotente: conserva todos los registros históricos."""
+    conn.execute("BEGIN IMMEDIATE")
+    columnas = {fila[1] for fila in conn.execute("PRAGMA table_info(Libros)")}
+    if "genero_catalogo" not in columnas:
+        conn.execute("ALTER TABLE Libros ADD COLUMN genero_catalogo TEXT")
+    conn.execute("""
+        UPDATE Libros SET genero_catalogo = COALESCE(
+            (SELECT g.nombre FROM Cubiculos c LEFT JOIN Generos g
+             ON c.id_genero_fk = g.id_genero
+             WHERE c.id_cubiculo = Libros.id_cubiculo_fk), 'Sin clasificar')
+        WHERE genero_catalogo IS NULL
+    """)
+    conn.commit()
+
+
 # Catálogo central: independiente de la distribución de la interfaz.
 # Mientras se migra el esquema, el género se recupera de la clasificación histórica.
 @app.route('/api/catalogo', methods=['GET'])
 def get_catalogo():
     with sqlite3.connect(DB_PATH) as conn:
+        preparar_catalogo(conn)
         conn.row_factory = sqlite3.Row
         libros = conn.execute("""
             SELECT l.id_libro, l.titulo, l.autor,
-                   COALESCE(g.nombre, 'Sin clasificar') AS genero,
+                   l.genero_catalogo AS genero,
                    c.fila, c.columna, l.posicion
             FROM Libros l
             LEFT JOIN Cubiculos c ON l.id_cubiculo_fk = c.id_cubiculo
             LEFT JOIN Generos g ON c.id_genero_fk = g.id_genero
-            ORDER BY COALESCE(g.nombre, 'Sin clasificar') COLLATE NOCASE,
+            ORDER BY l.genero_catalogo COLLATE NOCASE,
                      l.autor COLLATE NOCASE, l.titulo COLLATE NOCASE, l.id_libro
         """).fetchall()
     return jsonify({"libros": [
