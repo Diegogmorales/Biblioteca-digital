@@ -57,7 +57,7 @@ function construirVista(datosCubiculos) {
     const adminLoginBtn = document.getElementById('adminLoginBtn');
     const modalAdd = document.getElementById('addBookModal');
     const btnCloseAdd = document.getElementById('cerrarModalBtn');
-    const selectCubiculo = document.getElementById('cubiculoSelect');
+    const generoInput = document.getElementById('generoInput');
     const formAdd = document.getElementById('addBookForm');
     const modalDetails = document.getElementById('detailsModal');
     const btnCloseDetails = document.getElementById('cerrarDetailsModalBtn');
@@ -106,6 +106,10 @@ function construirVista(datosCubiculos) {
                     datosCubiculo.libros.forEach(libro => {
                         const lomoDiv = document.createElement('div');
                         lomoDiv.className = 'libro-lomo';
+                        lomoDiv.tabIndex = 0;
+                        lomoDiv.setAttribute('role','button');
+                        lomoDiv.setAttribute('aria-label', libro.titulo + ' — ' + (libro.autor || ''));
+                        lomoDiv.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lomoDiv.click(); } });
                         lomoDiv.style.backgroundColor = colores[libro.id_libro % colores.length];
                         const texto = document.createElement('span');
                         texto.className = 'texto-lomo';
@@ -121,6 +125,18 @@ function construirVista(datosCubiculos) {
             } else { cubiculoDiv.classList.add('vacio'); }
             grid.appendChild(cubiculoDiv);
         });
+    });
+
+    const modoVista = document.getElementById('modoVista');
+    const cantidad = document.getElementById('cantidadLibros');
+    cantidad.textContent = todosLosLomos.length + ' libros';
+    modoVista.addEventListener('change', () => {
+        grid.classList.toggle('modo-catalogo', modoVista.value === 'catalogo');
+        for (const lomo of todosLosLomos) {
+            lomo.querySelector('.texto-lomo').textContent = modoVista.value === 'catalogo'
+                ? lomo.dataset.titulo + ' — ' + lomo.dataset.autor : truncarTitulo(lomo.dataset.titulo);
+        }
+        gestionarBusqueda();
     });
 
     // LÓGICA DE LOGIN ADMIN
@@ -147,7 +163,12 @@ function construirVista(datosCubiculos) {
                 if (titulo.includes(termino) || autor.includes(termino)) resalta = true;
             }
             lomo.classList.toggle('resaltado', resalta);
+            lomo.hidden = modoVista.value === 'catalogo' && (!!termino && !resalta || cubiculoPadre.classList.contains('atenuado'));
         });
+        for (const div of Object.values(todosLosCubiculosDivs)) {
+            div.hidden = modoVista.value === 'catalogo' && ![...div.querySelectorAll('.libro-lomo')].some(l => !l.hidden);
+        }
+        cantidad.textContent = todosLosLomos.filter(l => !l.parentElement.classList.contains('atenuado') && (!termino || l.classList.contains('resaltado'))).length + ' de ' + todosLosLomos.length + ' libros';
     };
     const gestionarFiltro = () => {
         const generoSel = filtroGenero.value;
@@ -191,20 +212,13 @@ function construirVista(datosCubiculos) {
     }
 
     // LÓGICA MODAL AÑADIR LIBRO
-    btnOpenAdd.onclick = async () => {
-        try {
-            const res = await fetch('/api/biblioteca');
-            if (!res.ok) throw new Error('No se pudieron cargar las ubicaciones históricas');
-            const ubicaciones = await res.json();
-            selectCubiculo.innerHTML = '<option value="">-- Selecciona un cubículo --</option>';
-            for (const [clave, datos] of Object.entries(ubicaciones)) {
-                const opcion = document.createElement('option');
-                opcion.value = clave;
-                opcion.textContent = datos.genero + ' (' + clave + ')';
-                selectCubiculo.appendChild(opcion);
-            }
-            modalAdd.style.display = 'block';
-        } catch (err) { alert(err.message); }
+    btnOpenAdd.onclick = () => {
+        const lista = document.getElementById('generosDisponibles');
+        lista.replaceChildren();
+        for (const genero of generos) {
+            const opt = document.createElement('option'); opt.value = genero; lista.appendChild(opt);
+        }
+        modalAdd.style.display = 'block';
     };
     btnCloseAdd.onclick = () => { modalAdd.style.display = "none"; };
     modalAdd.onclick = (e) => { if (e.target == modalAdd) modalAdd.style.display = "none"; };
@@ -213,11 +227,10 @@ function construirVista(datosCubiculos) {
         const nuevoLibro = { 
             titulo: document.getElementById('tituloInput').value, 
             autor: document.getElementById('autorInput').value, 
-            clave_cubiculo: selectCubiculo.value 
+            genero: generoInput.value 
         };
-        if (!nuevoLibro.clave_cubiculo) { alert("Por favor, selecciona una ubicación."); return; }
         try {
-            const response = await fetch('/api/biblioteca', {
+            const response = await fetch('/api/catalogo', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json', 'X-API-KEY': claveSecreta },
                 body: JSON.stringify(nuevoLibro)
