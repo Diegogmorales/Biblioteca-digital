@@ -64,6 +64,9 @@ def preparar_catalogo(conn):
              WHERE c.id_cubiculo = Libros.id_cubiculo_fk), 'Sin clasificar')
         WHERE genero_catalogo IS NULL
     """)
+    # La tabla histórica exige un cubículo; reservar uno técnico para altas
+    # sin ubicación real evita reconstruir la tabla o perder identificadores.
+    conn.execute("INSERT OR IGNORE INTO Cubiculos (fila, columna) VALUES (-1, -1)")
     conn.commit()
 
 
@@ -88,9 +91,32 @@ def get_catalogo():
         {"id_libro": l["id_libro"], "titulo": l["titulo"], "autor": l["autor"],
          "genero": l["genero"],
          "ubicacion_historica": {"fila": l["fila"], "columna": l["columna"],
-                                  "posicion": l["posicion"]} if l["fila"] is not None else None}
+                                  "posicion": l["posicion"]} if l["fila"] is not None and l["fila"] >= 0 else None}
         for l in libros
     ]})
+
+
+@app.route('/api/catalogo', methods=['POST'])
+@requiere_clave_secreta
+def add_catalogo():
+    datos = request.get_json(silent=True)
+    if not isinstance(datos, dict):
+        return jsonify({"error": "Datos inválidos"}), 400
+    if any(not isinstance(datos.get(k, ""), str) for k in ("titulo", "autor", "genero")):
+        return jsonify({"error": "Campos inválidos"}), 400
+    titulo = datos.get("titulo", "").strip()
+    autor = datos.get("autor", "").strip()
+    genero = datos.get("genero", "").strip() or "Sin clasificar"
+    if not titulo:
+        return jsonify({"error": "El título es obligatorio"}), 400
+    with sqlite3.connect(DB_PATH) as conn:
+        preparar_catalogo(conn)
+        cubiculo = conn.execute("SELECT id_cubiculo FROM Cubiculos WHERE fila=-1 AND columna=-1").fetchone()[0]
+        cursor = conn.execute(
+            "INSERT INTO Libros (titulo, autor, genero_catalogo, id_cubiculo_fk) VALUES (?, ?, ?, ?)",
+            (titulo, autor, genero, cubiculo))
+        id_libro = cursor.lastrowid
+    return jsonify({"id_libro": id_libro, "mensaje": "Libro añadido"}), 201
 
 
 # --- RUTAS PRIVADAS (REQUIEREN CONTRASEÑA) ---
