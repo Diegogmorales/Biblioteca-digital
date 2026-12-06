@@ -1,33 +1,22 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Biblioteca 3D</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #120b07; }
-    .biblioteca-3d { position: relative; width: 100%; height: 100%; }
-    .biblioteca-3d iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .volver {
-      position: fixed; top: 18px; left: 18px; z-index: 10;
-      padding: 10px 15px; border: 1px solid rgba(223, 185, 116, .38);
-      border-radius: 999px; color: #ead9ba; background: rgba(24, 14, 9, .82);
-      text-decoration: none; font: 600 13px/1 system-ui, sans-serif;
-      backdrop-filter: blur(8px); transition: background .2s, transform .2s;
-    }
-    .volver:hover { background: rgba(58, 34, 20, .94); transform: translateY(-1px); }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#241b16;color:#ead9ba;font:15px system-ui,sans-serif}#scene-container{position:fixed;inset:0}canvas{display:block}.toolbar{position:fixed;z-index:2;top:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;background:#23170fe8;border:1px solid #8f7350;border-radius:10px}.toolbar a,.toolbar button,.toolbar select{font:inherit;color:inherit;background:#39281d;border:1px solid #a1835c;border-radius:6px;padding:7px;text-decoration:none}.toolbar button:disabled{opacity:.4}#loading{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3}#book-card{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);max-width:min(90vw,560px);width:max-content;background:#23170ff2;border:1px solid #8f7350;border-radius:12px;padding:14px 22px;visibility:hidden;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}#book-card.is-visible{visibility:visible;opacity:1}#card-title{margin:0 0 5px;font:600 20px Georgia,serif}#card-author{margin:0}#page-info{font-size:13px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-  <main class="biblioteca-3d">
-    <a class="volver" href="/" aria-label="Volver a la biblioteca">← Vista clásica</a>
-    <iframe
-      src="https://biblioteca-3d-prototipo.diegohf.chatgpt.site"
-      title="Biblioteca digital 3D"
-      allow="fullscreen"
-      loading="eager"
-    ></iframe>
-  </main>
-</body>
-</html>
+<div id="scene-container"></div>
+<nav class="toolbar" aria-label="Navegación de estanterías">
+<a href="/">Vista clásica</a>
+<label for="genre-filter">Categoría</label><select id="genre-filter"><option value="">Todas</option></select>
+<button id="prev-page" disabled>Anterior</button><button id="next-page" disabled>Siguiente</button>
+<span id="page-info" role="status"></span>
+</nav>
+<div id="loading" role="status">Cargando biblioteca…</div>
+<section id="book-card"><h2 id="card-title"></h2><p id="card-author"></p></section>
+<script type="module" src="/static/biblioteca_3d.js"></script>
+</body></html>
