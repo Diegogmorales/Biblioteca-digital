@@ -8,11 +8,12 @@ let claveSecreta = null;
 async function iniciarApp() {
     console.log("Iniciando aplicación...");
     try {
-        const urlApi = '/api/biblioteca?timestamp=' + new Date().getTime();
+        const urlApi = '/api/catalogo?timestamp=' + new Date().getTime();
         const response = await fetch(urlApi);
         if (!response.ok) throw new Error(`Error de red: ${response.status}`);
         
-        const datosCubiculos = await response.json();
+        const {libros} = await response.json();
+        const datosCubiculos = agruparLibros(libros);
         console.log("Datos recibidos del backend.");
         
         construirVista(datosCubiculos);
@@ -21,6 +22,24 @@ async function iniciarApp() {
         console.error("Fallo al obtener datos de la biblioteca:", error);
         document.getElementById('bibliotecaGrid').innerHTML = '<p style="color: red;">Error al cargar la biblioteca.</p>';
     }
+}
+
+function agruparLibros(libros) {
+    const grupos = new Map();
+    for (const libro of libros) {
+        const genero = libro.genero || 'Sin clasificar';
+        if (!grupos.has(genero)) grupos.set(genero, []);
+        grupos.get(genero).push(libro);
+    }
+    const resultado = {};
+    let i = 0;
+    for (const [genero, lista] of [...grupos].sort(([a], [b]) => a.localeCompare(b, 'es'))) {
+        lista.sort((a,b) => (a.autor || '').localeCompare(b.autor || '', 'es') || a.titulo.localeCompare(b.titulo, 'es'));
+        for (let j = 0; j < lista.length; j += 12) {
+            resultado[String(i++)] = {genero, libros: lista.slice(j,j+12)};
+        }
+    }
+    return resultado;
 }
 
 // --- CONSTRUCCIÓN DE LA VISTA Y LÓGICA DE EVENTOS ---
@@ -49,11 +68,7 @@ function construirVista(datosCubiculos) {
 
     const todosLosLomos = [];
     const todosLosCubiculosDivs = {};
-    const layout = [
-        [1,1,0,0,0,0,0,0,1,1,1,1,1,1],[1,1,0,0,0,0,0,0,1,1,1,1,1,1],
-        [1,1,0,0,1,0,0,0,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-        [1,1,1,1,1,1,1,1,1,1,1,1,1,1]
-    ];
+    const layout = [Object.keys(datosCubiculos)];
     const colores = ['#FFADAD', '#FFD6A5', '#FDFFB6', '#CAFFBF', '#9BF6FF', '#A0C4FF', '#BDB2FF', '#FFC6FF'];
     const getRandomColor = () => colores[Math.floor(Math.random() * colores.length)];
     const truncarTitulo = (titulo, max = 22) => titulo.length > max ? titulo.substring(0, max - 3) + "..." : titulo;
@@ -70,22 +85,28 @@ function construirVista(datosCubiculos) {
         filtroGenero.appendChild(opcion);
     });
 
-    grid.style.gridTemplateColumns = `repeat(${layout[0].length}, 1fr)`;
+    grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(290px, 1fr))';
     grid.innerHTML = '';
     layout.forEach((fila, r) => {
         fila.forEach((celda, c) => {
-            const clave = `${r}-${c}`;
+            const clave = celda;
             const cubiculoDiv = document.createElement('div');
             cubiculoDiv.className = 'cubiculo';
             todosLosCubiculosDivs[clave] = cubiculoDiv;
-            if (celda === 1) {
+            if (celda !== undefined) {
                 const datosCubiculo = datosCubiculos[clave];
                 if (datosCubiculo && datosCubiculo.libros) {
                     cubiculoDiv.dataset.genero = datosCubiculo.genero;
+                    cubiculoDiv.style.position = 'relative';
+                    cubiculoDiv.style.paddingTop = '28px';
+                    const etiqueta = document.createElement('strong');
+                    etiqueta.textContent = datosCubiculo.genero;
+                    etiqueta.style.cssText = 'position:absolute;top:5px;left:8px;font-size:13px';
+                    cubiculoDiv.appendChild(etiqueta);
                     datosCubiculo.libros.forEach(libro => {
                         const lomoDiv = document.createElement('div');
                         lomoDiv.className = 'libro-lomo';
-                        lomoDiv.style.backgroundColor = getRandomColor();
+                        lomoDiv.style.backgroundColor = colores[libro.id_libro % colores.length];
                         const texto = document.createElement('span');
                         texto.className = 'texto-lomo';
                         texto.textContent = truncarTitulo(libro.titulo);
@@ -170,16 +191,20 @@ function construirVista(datosCubiculos) {
     }
 
     // LÓGICA MODAL AÑADIR LIBRO
-    btnOpenAdd.onclick = () => {
-        selectCubiculo.innerHTML = '<option value="">-- Selecciona un cubículo --</option>'; 
-        layout.forEach((fila, r) => { fila.forEach((celda, c) => { if (celda === 1) {
-            const clave = `${r}-${c}`; const datosCubiculo = datosCubiculos[clave];
-            const genero = datosCubiculo ? datosCubiculo.genero : "Vacío";
-            const opcion = document.createElement('option'); opcion.value = clave; 
-            opcion.textContent = `Fila ${r + 1}, Col ${c + 1} (${genero})`;
-            selectCubiculo.appendChild(opcion);
-        }});});
-        modalAdd.style.display = "block";
+    btnOpenAdd.onclick = async () => {
+        try {
+            const res = await fetch('/api/biblioteca');
+            if (!res.ok) throw new Error('No se pudieron cargar las ubicaciones históricas');
+            const ubicaciones = await res.json();
+            selectCubiculo.innerHTML = '<option value="">-- Selecciona un cubículo --</option>';
+            for (const [clave, datos] of Object.entries(ubicaciones)) {
+                const opcion = document.createElement('option');
+                opcion.value = clave;
+                opcion.textContent = datos.genero + ' (' + clave + ')';
+                selectCubiculo.appendChild(opcion);
+            }
+            modalAdd.style.display = 'block';
+        } catch (err) { alert(err.message); }
     };
     btnCloseAdd.onclick = () => { modalAdd.style.display = "none"; };
     modalAdd.onclick = (e) => { if (e.target == modalAdd) modalAdd.style.display = "none"; };
