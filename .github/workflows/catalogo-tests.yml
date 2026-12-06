@@ -1,0 +1,19 @@
+name: Catalog tests
+on:
+  push:
+    branches: [catalogo-compartido]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install flask flask-cors
+      - run: python -m unittest discover -s tests -v
+      - run: node --check static/script.js
+      - run: node --input-type=module --check < static/biblioteca_3d.js
