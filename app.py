@@ -49,6 +49,32 @@ def get_biblioteca():
         datos_para_frontend[clave]['libros'].append({"id_libro": libro['id_libro'], "titulo": libro['titulo'], "autor": libro['autor']})
     return jsonify(datos_para_frontend)
 
+
+# Catálogo central: independiente de la distribución de la interfaz.
+# Mientras se migra el esquema, el género se recupera de la clasificación histórica.
+@app.route('/api/catalogo', methods=['GET'])
+def get_catalogo():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        libros = conn.execute("""
+            SELECT l.id_libro, l.titulo, l.autor,
+                   COALESCE(g.nombre, 'Sin clasificar') AS genero,
+                   c.fila, c.columna, l.posicion
+            FROM Libros l
+            LEFT JOIN Cubiculos c ON l.id_cubiculo_fk = c.id_cubiculo
+            LEFT JOIN Generos g ON c.id_genero_fk = g.id_genero
+            ORDER BY COALESCE(g.nombre, 'Sin clasificar') COLLATE NOCASE,
+                     l.autor COLLATE NOCASE, l.titulo COLLATE NOCASE, l.id_libro
+        """).fetchall()
+    return jsonify({"libros": [
+        {"id_libro": l["id_libro"], "titulo": l["titulo"], "autor": l["autor"],
+         "genero": l["genero"],
+         "ubicacion_historica": {"fila": l["fila"], "columna": l["columna"],
+                                  "posicion": l["posicion"]} if l["fila"] is not None else None}
+        for l in libros
+    ]})
+
+
 # --- RUTAS PRIVADAS (REQUIEREN CONTRASEÑA) ---
 @app.route('/api/biblioteca', methods=['POST'])
 @requiere_clave_secreta # <-- ¡AQUÍ ESTÁ LA MAGIA!
