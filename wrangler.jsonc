@@ -1,0 +1,18 @@
+{
+  "name": "biblioteca-dev",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "biblioteca-dev",
+      "database_id": "8ce3d766-aeee-4cb9-9971-fdf966d62b81"
+    }
+  ]
+}
