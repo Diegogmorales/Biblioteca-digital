@@ -167,3 +167,15 @@ body{font-family:sans-serif;margin:0;padding:20px;background-color:#f4f4f4}h1{ma
     background-color: #5a6268;
 }
 
+
+/* Catálogo alternativo y estanterías flexibles */
+.biblioteca-grid {grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))!important}
+.libro-lomo {flex-shrink:0}
+.cubiculo {flex-wrap:wrap;align-content:flex-end}
+.biblioteca-grid.modo-catalogo {display:block}
+.modo-catalogo .cubiculo {display:flex;flex-wrap:wrap;align-items:stretch;min-height:0;gap:8px;margin-bottom:10px;padding:30px 10px 10px!important}
+.modo-catalogo .libro-lomo {width:auto;min-width:0;flex:1 1 220px;height:auto;min-height:66px;padding:12px;font-size:14px;box-sizing:border-box;border-radius:6px;text-align:center}
+.modo-catalogo .texto-lomo {transform:none;white-space:normal;overflow-wrap:anywhere}
+.modo-catalogo.busqueda-activa .libro-lomo.resaltado {transform:none;box-shadow:none}
+.biblioteca-grid [hidden] {display:none!important}
+@media(max-width:600px){.controles-busqueda{flex-wrap:wrap}.modal-acciones{flex-wrap:wrap}}
