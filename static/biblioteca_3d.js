@@ -462,7 +462,7 @@ function createBook(data, index, x) {
   group.rotation.z = ((index % 5) - 2) * 0.009;
   group.userData = {
     isBook: true,
-    title, author,
+    title, author, idLibro: data.id_libro,
     homePosition: group.position.clone(),
     homeRotation: group.rotation.clone(),
     targetPosition: group.position.clone(),
@@ -679,7 +679,7 @@ async function initBooks() {
   try {
     loading.textContent = 'Cargando biblioteca…';
 
-    const res = await fetch('/api/biblioteca', { signal: controller.signal });
+    const res = await fetch('/api/catalogo', { signal: controller.signal });
     clearTimeout(timeoutId);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
@@ -693,7 +693,26 @@ async function initBooks() {
     // NOTE: capped at 12 for this prototype shelf. When this moves to the
     // full site with ~540 books, this slice (and the single-row layout
     // below) needs to become multiple shelves — flag for that follow-up.
-    dataBooks = dataBooks.slice(0, 12);
+    const params = new URLSearchParams(location.search);
+    const genre = params.get('genero') || '';
+    const genres = [...new Set(dataBooks.map(b => b.genero))].sort((a,b)=>a.localeCompare(b,'es'));
+    const select = document.getElementById('genre-filter');
+    for (const g of genres) {
+      const option = document.createElement('option');
+      option.value = g; option.textContent = g; select.appendChild(option);
+    }
+    select.value = genres.includes(genre) ? genre : '';
+    if (select.value) dataBooks = dataBooks.filter(b => b.genero === select.value);
+    const totalPages = Math.ceil(dataBooks.length / 12);
+    const page = Math.max(1, Math.min(totalPages, Number.parseInt(params.get('pagina'),10) || 1));
+    const navigate = (p,g) => { const q = new URLSearchParams({pagina:String(p)}); if(g) q.set('genero',g); location.search = q.toString(); };
+    select.onchange = () => navigate(1,select.value);
+    document.getElementById('prev-page').disabled = page === 1;
+    document.getElementById('next-page').disabled = page === totalPages;
+    document.getElementById('prev-page').onclick = () => navigate(page-1,select.value);
+    document.getElementById('next-page').onclick = () => navigate(page+1,select.value);
+    document.getElementById('page-info').textContent = 'Estante ' + page + ' de ' + totalPages + ' · ' + dataBooks.length + ' libros';
+    dataBooks = dataBooks.slice((page-1)*12,page*12);
 
     loading.textContent = `Armando ${dataBooks.length} libros…`;
 
