@@ -29,6 +29,11 @@
         <button id="abrirModalBtn" class="boton-accion">Añadir Libro</button>
     </div>
 
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+        <label for="modoVista">Vista:</label>
+        <select id="modoVista"><option value="estanterias">Estanterías</option><option value="catalogo">Catálogo</option></select>
+        <span id="cantidadLibros" role="status"></span>
+    </div>
     <div id="bibliotecaGrid" class="biblioteca-grid"></div>
 
     <div id="globalTooltip">
@@ -52,11 +57,9 @@
                     <input type="text" id="autorInput">
                 </div>
                 <div class="form-group">
-                    <label for="cubiculoSelect">Ubicación (Cubículo):</label>
-                    <select id="cubiculoSelect" required>
-                        <option value="">-- Selecciona un cubículo --</option>
-                        <!-- Las opciones se generarán con JavaScript -->
-                    </select>
+                    <label for="generoInput">Categoría:</label>
+                    <input id="generoInput" type="text" list="generosDisponibles" placeholder="Seleccioná o escribí una categoría">
+                    <datalist id="generosDisponibles"></datalist>
                 </div>
                 <!-- Opcional: Podríamos añadir campos para los links aquí más tarde -->
                 <button type="submit" class="boton-accion">Guardar Libro</button>
