@@ -7,7 +7,7 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){$('message').textContent='Tu navegador no admite WebGL. Podés utilizar el catálogo.';throw e;}
 renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;$('scene').append(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=5;controls.maxDistance=29;controls.minPolarAngle=.6;controls.maxPolarAngle=1.46;controls.minAzimuthAngle=-.82;controls.maxAzimuthAngle=.82;controls.target.set(0,3,-2);
-function reset(){camera.position.set(0,6,innerWidth<850?24:18);controls.target.set(0,3,-2);controls.update();}
+function reset(){camera.position.set(0,6,innerWidth<850?27:18);controls.target.set(0,3,-2);controls.update();}
 reset();$('reset').onclick=reset;
 scene.add(new THREE.HemisphereLight(0xffe8ca,0x574737,2));
 const key=new THREE.DirectionalLight(0xffdfb1,2.1);key.position.set(-7,10,9);scene.add(key);
@@ -67,7 +67,7 @@ function renderRoom(){
  clearRoom();$('selection').hidden=true;
  const books=groups.get(current)||[],count=Math.max(1,Math.ceil(books.length/perPage));page=Math.max(0,Math.min(page,count-1));const items=books.slice(page*perPage,(page+1)*perPage);
  $('title').textContent=current;$('subtitle').textContent=books.length+' libros · '+books.filter(b=>b.anotacion_url).length+' con anotaciones · puntos dorados';$('page').textContent='Sector '+(page+1)+' / '+count;$('prev').disabled=page===0;$('next').disabled=page===count-1;
- for(let i=0;i<Math.ceil(items.length/24);i++)buildShelf(items.slice(i*24,i*24+24),(i-1)*5.7,-5,page*3+i+1);
+ const shelfCount=Math.ceil(items.length/24);for(let i=0;i<shelfCount;i++)buildShelf(items.slice(i*24,i*24+24),(i-(shelfCount-1)/2)*5.7,-5,page*3+i+1);
  const list=$('book-list');list.replaceChildren();for(const b of items){const button=document.createElement('button');button.textContent=b.titulo+' — '+(b.autor||'');button.onclick=()=>showBook(b);list.append(button);}
  for(const b of $('rooms').querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.room===current));
  reset();
