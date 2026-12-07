@@ -1,0 +1,58 @@
+name: Cloudflare development
+on:
+  push:
+    branches: [cloudflare-dev]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy and seed development D1
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: biblioteca-cloudflare-dev
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install flask flask-cors
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/export_catalog.py
+      - run: python scripts/build_assets.py
+      - run: node --check static/script.js
+      - run: node --input-type=module --check < static/biblioteca_3d.js
+      - run: node --input-type=module --check < worker/index.js
+      - run: npx --yes wrangler@4 d1 execute biblioteca-dev --local --file=catalog-import.sql
+      - run: npx --yes wrangler@4 deploy --dry-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-import
+          path: catalog-import.sql
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/cloudflare-dev'
+    needs: validate
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/export_catalog.py
+      - run: python scripts/build_assets.py
+      - run: npx --yes wrangler@4 d1 execute biblioteca-dev --remote --file=catalog-import.sql
+      - run: npx --yes wrangler@4 deploy
