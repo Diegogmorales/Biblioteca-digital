@@ -12,7 +12,7 @@
 <body>
 <div id="scene-container"></div>
 <nav class="toolbar" aria-label="Navegación de estanterías">
-<a href="/">Vista clásica</a>
+<a href="/">Vista clásica</a><a href="/salas">Recorrer salas</a>
 <label for="genre-filter">Categoría</label><select id="genre-filter"><option value="">Todas</option></select>
 <form id="search-form" style="display:flex;gap:5px"><input id="book-search" aria-label="Buscar título o autor" placeholder="Buscar libros…"><button type="submit">Buscar</button></form>
 <label><input type="checkbox" id="notes-only"> Con anotaciones</label><label for="shelf-layout">Organización</label><select id="shelf-layout"><option value="temas">Por categoría</option><option value="autores">Por autor</option><option value="titulos">Por título</option></select><label for="page-jump">Estante</label><select id="page-jump" aria-label="Ir a estante"></select><button id="random-shelf">Al azar</button><button id="prev-page" disabled>Anterior</button><button id="next-page" disabled>Siguiente</button>
