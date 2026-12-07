@@ -35,6 +35,8 @@ jobs:
       - run: node --input-type=module --check < worker/index.js
       - run: npx --yes wrangler@4 d1 execute biblioteca-dev --local --file=catalog-import.sql
       - run: npx --yes wrangler@4 d1 execute biblioteca-dev --local --file=blog-import.sql
+      - run: npx --yes wrangler@4 d1 execute biblioteca-dev --local --file=scripts/mark_unread.sql
+      - run: npx --yes wrangler@4 d1 execute biblioteca-dev --local --command="SELECT estado, COUNT(*) AS cantidad FROM libro_metadata GROUP BY estado"
       - name: Smoke test HTTP routes
         shell: bash
         run: |
@@ -79,4 +81,6 @@ jobs:
       - run: python scripts/build_assets.py
       - run: npx --yes wrangler@4 d1 execute biblioteca-dev --remote --file=catalog-import.sql
       - run: npx --yes wrangler@4 d1 execute biblioteca-dev --remote --file=blog-import.sql
+      - run: npx --yes wrangler@4 d1 execute biblioteca-dev --remote --file=scripts/mark_unread.sql
+      - run: npx --yes wrangler@4 d1 execute biblioteca-dev --remote --command="SELECT estado, COUNT(*) AS cantidad FROM libro_metadata GROUP BY estado"
       - run: npx --yes wrangler@4 deploy
