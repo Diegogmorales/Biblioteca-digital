@@ -90,6 +90,75 @@ function construirVista(datosCubiculos) {
         const blob=new Blob(['\ufeff'+rows.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
         const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download='mi-biblioteca.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
+
+    // CSV parser supports Excel comma/semicolon separators, quoted fields and embedded newlines.
+    const bulkDialog=document.getElementById('bulkDialog'),bulkFile=document.getElementById('bulkFile'),bulkStatus=document.getElementById('bulkStatus'),bulkPreview=document.getElementById('bulkPreview'),bulkApply=document.getElementById('bulkApply'),bulkCheck=document.getElementById('bulkCheck'),bulkOpen=document.getElementById('importCatalog');
+    let bulkPending=null,bulkBusy=false;
+    function resetBulk(){bulkPending=null;bulkApply.disabled=true;bulkPreview.replaceChildren();bulkStatus.textContent='';}
+    function parseCsv(input){
+        const text=input.replace(/^\uFEFF/,'');let first=text.split(/\r?\n/,1)[0],sep=',',quoted=false,commas=0,semis=0;
+        for(let i=0;i<first.length;i++){if(first[i]==='"'){if(quoted&&first[i+1]==='"'){i++;continue;}quoted=!quoted;}else if(!quoted){if(first[i]===',')commas++;if(first[i]===';')semis++;}}
+        if(semis>commas)sep=';';
+        let rows=[],row=[],field='',inside=false,closed=false;
+        function endField(){row.push(field);field='';closed=false;}
+        function endRow(){endField();if(row.some(x=>x.trim()!==''))rows.push(row);row=[];}
+        for(let i=0;i<text.length;i++){
+            const c=text[i];
+            if(inside){if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else{inside=false;closed=true;}}else field+=c;continue;}
+            if(c===sep){endField();continue;}
+            if(c==='\r'||c==='\n'){if(c==='\r'&&text[i+1]==='\n')i++;endRow();continue;}
+            if(closed)throw Error('CSV inválido: caracteres después de una comilla de cierre.');
+            if(c==='"'){if(field)throw Error('CSV inválido: comillas dentro de un campo sin escapar.');inside=true;}else field+=c;
+        }
+        if(inside)throw Error('CSV inválido: comillas sin cerrar.');
+        if(field||row.length||closed)endRow();
+        if(rows.length<2)throw Error('El CSV no contiene libros.');
+        const header=rows.shift().map(x=>x.trim().toLowerCase());
+        if(new Set(header).size!==header.length)throw Error('Hay encabezados repetidos.');
+        const idIndex=header.indexOf('id')>=0?header.indexOf('id'):header.indexOf('id_libro');
+        const columns=[['titulo','titulo'],['autor','autor'],['categoria','genero'],['genero','genero']].filter(([col])=>header.includes(col));
+        if(idIndex<0||!columns.length)throw Error('El CSV debe incluir ID y al menos una columna: titulo, autor o categoria.');
+        if(header.includes('categoria')&&header.includes('genero'))throw Error('Usá una sola columna de categoría.');
+        const seen=new Set();
+        return rows.map((row,i)=>{
+            if(row.length!==header.length)throw Error('Fila '+(i+2)+': cantidad de columnas incorrecta.');
+            const rawId=row[idIndex].trim(),id=Number(rawId);
+            if(!/^\d+$/.test(rawId)||!Number.isSafeInteger(id)||id<1||seen.has(id))throw Error('Fila '+(i+2)+': ID inválido o repetido.');
+            seen.add(id);const item={id};
+            for(const [col,k] of columns){let value=row[header.indexOf(col)];const original=byId.get(String(id));const old=String(original?.[k]??'');const escaped=old.replace(/^[\s]*[=+@-]/,m=>"'"+m);if(value===escaped)value=old;item[k]=value;}
+            return item;
+        });
+    }
+    function setBulkBusy(value){bulkBusy=value;bulkFile.disabled=value;bulkCheck.disabled=value;bulkApply.disabled=value||!bulkPending;document.getElementById('bulkClose').disabled=value;}
+    async function bulkRequest(payload){
+        const res=await fetch('/api/catalogo/importar',{method:'POST',headers:{'Content-Type':'application/json','X-API-KEY':claveSecreta},body:JSON.stringify(payload)});
+        const data=await res.json();if(!res.ok)throw Error([data.error,...(data.errores||[])].join('\n'));return data;
+    }
+    bulkOpen.onclick=()=>{if(!esAdmin)return;resetBulk();bulkFile.value='';bulkDialog.showModal();};
+    bulkFile.onchange=resetBulk;
+    bulkDialog.addEventListener('cancel',e=>{if(bulkBusy)e.preventDefault();});
+    document.getElementById('bulkClose').onclick=()=>{if(!bulkBusy)bulkDialog.close();};
+    bulkCheck.onclick=async()=>{
+        if(!esAdmin||bulkBusy)return;resetBulk();setBulkBusy(true);bulkStatus.textContent='Validando archivo…';
+        try{
+            const file=bulkFile.files[0];if(!file)throw Error('Seleccioná un archivo CSV.');if(file.size>5*1024*1024)throw Error('El archivo supera 5 MB.');
+            const filas=parseCsv(await file.text());const data=await bulkRequest({modo:'preview',filas});
+            bulkStatus.textContent=data.total+' filas revisadas · '+data.cambios.length+' libros cambiarían · 0 altas · 0 bajas.';
+            if(!data.cambios.length)return;
+            const table=document.createElement('table'),head=table.createTHead().insertRow();for(const label of ['ID','Campo','Actual','Propuesto']){const th=document.createElement('th');th.textContent=label;head.append(th);}
+            const body=table.createTBody(),labels={titulo:'Título',autor:'Autor',genero:'Categoría'};
+            for(const change of data.cambios)for(const [key,value] of Object.entries(change.despues)){const tr=body.insertRow();for(const val of [change.id,labels[key]])tr.insertCell().textContent=val;const before=document.createElement('del'),after=document.createElement('ins');before.textContent=change.antes[key]??'(vacío)';after.textContent=value||'(vacío)';tr.insertCell().append(before);tr.insertCell().append(after);}
+            bulkPreview.append(table);bulkPending={filas,confirmacion:data.confirmacion,cantidad:data.cambios.length};
+        }catch(e){bulkStatus.textContent=e.message;}finally{setBulkBusy(false);}
+    };
+    bulkApply.onclick=async()=>{
+        if(!esAdmin||bulkBusy||!bulkPending)return;
+        const pending=bulkPending;if(!confirm('¿Actualizar '+pending.cantidad+' libros? No se crearán ni eliminarán registros.'))return;
+        setBulkBusy(true);
+        try{const data=await bulkRequest({modo:'apply',filas:pending.filas,confirmacion:pending.confirmacion});alert(data.actualizados+' libros actualizados.');location.reload();}
+        catch(e){resetBulk();bulkStatus.textContent=e.message;setBulkBusy(false);}
+    };
+
     let visible=[];
     estadoFiltro.addEventListener('change',render);notesFilter.addEventListener('change',render);
     document.getElementById('randomBook').onclick=()=>{if(visible.length){const b=visible[Math.floor(Math.random()*visible.length)];grid.querySelector('[data-id-libro="'+b.id_libro+'"]')?.click();}};
@@ -132,10 +201,10 @@ function construirVista(datosCubiculos) {
 
     // LÓGICA DE LOGIN ADMIN
     adminLoginBtn.addEventListener('click', async () => {
-        if(esAdmin){esAdmin=false;claveSecreta=null;btnOpenAdd.style.display='none';adminLoginBtn.textContent='Admin';modalDetails.style.display='none';return;}
+        if(esAdmin){esAdmin=false;claveSecreta=null;bulkOpen.hidden=true;btnOpenAdd.style.display='none';adminLoginBtn.textContent='Admin';modalDetails.style.display='none';return;}
         const pass=prompt("Contraseña de administrador:");
         if(!pass)return;
-        try{const res=await fetch('/api/admin',{method:'POST',headers:{'X-API-KEY':pass}});const data=await res.json();if(!res.ok)throw Error(data.error);claveSecreta=pass;esAdmin=true;btnOpenAdd.style.display='inline-block';adminLoginBtn.textContent='Cerrar sesión';}
+        try{const res=await fetch('/api/admin',{method:'POST',headers:{'X-API-KEY':pass}});const data=await res.json();if(!res.ok)throw Error(data.error);claveSecreta=pass;esAdmin=true;bulkOpen.hidden=false;btnOpenAdd.style.display='inline-block';adminLoginBtn.textContent='Cerrar sesión';}
         catch(err){alert(err.message);}
     });
 
