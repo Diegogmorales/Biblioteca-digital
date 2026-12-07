@@ -34,6 +34,37 @@ export default {
           return json({resultados:(data.docs||[]).filter(d=>Number.isSafeInteger(d.cover_i)&&d.cover_i>0).map(d=>({titulo:d.title,autor:(d.author_name||[]).join(", "),anio:d.first_publish_year??null,portada:"https://covers.openlibrary.org/b/id/"+d.cover_i+"-M.jpg?default=false",fuente:typeof d.key==="string"&&/^\/works\/OL\d+W$/.test(d.key)?"https://openlibrary.org"+d.key:null}))});
         }catch{return json({error:"No se pudo consultar Open Library"},502);}
       }
+      // Bulk corrections intentionally touch only bibliographic fields.
+      if (url.pathname === "/api/catalogo/importar" && request.method === "POST") {
+        if (!authorized(request,env)) return json({error:"No autorizado"},401);
+        let data;try{data=await request.json();}catch{return json({error:"JSON inválido"},400);}
+        if (!data || !Array.isArray(data.filas) || data.filas.length>5000 || !["preview","apply"].includes(data.modo)) return json({error:"Importación inválida"},400);
+        const {results}=await env.DB.prepare("SELECT id_libro,titulo,autor,genero FROM libros").all();
+        const existing=new Map(results.map(b=>[b.id_libro,b])),seen=new Set(),changes=[],errors=[];
+        const fields=["titulo","autor","genero"];
+        for(const [i,row] of data.filas.entries()){
+          if(!row || !Number.isSafeInteger(row.id) || row.id<1 || seen.has(row.id) || !existing.has(row.id)){errors.push("Fila "+(i+2)+": ID desconocido, inválido o repetido");continue;}
+          seen.add(row.id);
+          const old=existing.get(row.id),after={},before={};
+          for(const k of fields){
+            if(!Object.hasOwn(row,k))continue;
+            if(typeof row[k]!=="string" || row[k].length>(k==="genero"?200:1000) || (k!=="autor"&&!row[k].trim())){errors.push("ID "+row.id+": "+k+" inválido");continue;}
+            const value=row[k].trim();
+            if(value!==String(old[k]??"")){after[k]=value;before[k]=old[k];}
+          }
+          if(Object.keys(after).length)changes.push({id:row.id,antes:before,despues:after});
+        }
+        if(errors.length)return json({error:"Corregí los errores antes de importar",errores:errors},400);
+        const fingerprint=JSON.stringify(changes);
+        if(data.modo==="preview")return json({cambios:changes,total:data.filas.length,confirmacion:fingerprint});
+        if(data.confirmacion!==fingerprint)return json({error:"El catálogo cambió desde la vista previa. Volvé a previsualizar."},409);
+        if(changes.length){
+          // A single transactional batch; only explicitly changed columns are written.
+          const statements=changes.map(c=>{const keys=Object.keys(c.despues);return env.DB.prepare("UPDATE libros SET "+keys.map(k=>k+"=?").join(",")+" WHERE id_libro=?").bind(...keys.map(k=>c.despues[k]),c.id);});
+          await env.DB.batch(statements);
+        }
+        return json({actualizados:changes.length});
+      }
       if (url.pathname === "/api/catalogo") {
         if (request.method === "GET") {
           const {results} = await env.DB.prepare("SELECT l.id_libro,l.titulo,l.autor,l.genero,l.fila,l.columna,l.posicion,COALESCE(m.estado,'sin_registrar') AS estado,m.anotacion_url,m.portada_url,COALESCE(m.etiquetas,'[]') AS etiquetas FROM libros l LEFT JOIN libro_metadata m ON l.id_libro=m.id_libro ORDER BY l.genero COLLATE NOCASE,l.autor COLLATE NOCASE,l.titulo COLLATE NOCASE,l.id_libro").all();
