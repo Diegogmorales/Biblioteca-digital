@@ -53,6 +53,29 @@ jobs:
           grep -q 'genre-filter' /tmp/biblioteca-3d.html
           curl -fsS --max-time 10 http://127.0.0.1:8787/static/salas.js -o /tmp/biblioteca-salas.js
           grep -q 'OrbitControls' /tmp/biblioteca-salas.js
+          python - <<'PY'
+          import json, urllib.request, urllib.parse
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect)
+          base='http://127.0.0.1:8787'
+          books=json.load(urllib.request.urlopen(base+'/api/catalogo'))['libros']
+          annotated=[b for b in books if b.get('anotacion_url')]
+          assert len(annotated)==51, len(annotated)
+          def location(query):
+              try: opener.open(base+'/desde-blog?'+urllib.parse.urlencode(query))
+              except urllib.error.HTTPError as e:
+                  assert e.code==302, e.code
+                  return e.headers['Location']
+              raise AssertionError('Expected redirect')
+          for book in annotated:
+              for view,path in [('catalogo','/'),('3d','/3d')]:
+                  dest=location({'entrada':book['anotacion_url'],'vista':view})
+                  assert dest==base+path+'?libro='+str(book['id_libro']), dest
+          assert location({'entrada':'https://example.com/2026/12/a.html'})==base+'/'
+          assert location({'entrada':'https://unrincondeluni.blogspot.com/2026/12/no-existe.html','vista':'3d'})==base+'/3d'
+          print('Validated 102 reverse links and safe fallback behavior')
+          PY
       - run: npx --yes wrangler@4 deploy --dry-run
       - uses: actions/upload-artifact@v4
         with:
