@@ -17,9 +17,9 @@ scene.background = new THREE.Color(0x241b16);
 scene.fog = new THREE.Fog(0x241b16, 12, 23);
 
 const camera = new THREE.PerspectiveCamera(37, innerWidth / innerHeight, 0.1, 100);
-const cameraHome = new THREE.Vector3(0, 0.55, 10.8);
+const cameraHome = new THREE.Vector3(0, 0.9, 13.2);
 camera.position.copy(cameraHome);
-camera.lookAt(0, 0.15, 0);
+camera.lookAt(0, 0.5, 0);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -28,7 +28,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
+renderer.toneMappingExposure = 1.12;
 container.appendChild(renderer.domElement);
 
 // ---------------------------------------------------------------------------
@@ -112,20 +112,23 @@ composer.addPass(mixPass);
 composer.addPass(new OutputPass());
 
 // Lighting
-scene.add(new THREE.HemisphereLight(0xf3dfc2, 0x271c17, 1.25));
+scene.add(new THREE.HemisphereLight(0xffe8ca, 0x574737, 1.55));
 
-const key = new THREE.DirectionalLight(0xffe4c2, 3.1);
-key.position.set(-3.5, 6.5, 7);
+const key = new THREE.DirectionalLight(0xffdfb1, 2.1);
+key.position.set(-4, 5, 12);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
 key.shadow.camera.left = -8;
 key.shadow.camera.right = 8;
 key.shadow.camera.top = 7;
 key.shadow.camera.bottom = -7;
+key.shadow.normalBias=.025;
+key.shadow.bias=-.0002;
 scene.add(key);
+const fill=new THREE.DirectionalLight(0xc4d3e5,.65);fill.position.set(6,3,8);scene.add(fill);
 
-const warm = new THREE.PointLight(0xd88750, 22, 10, 2);
-warm.position.set(3.8, 1.5, 4);
+const warm = new THREE.PointLight(0xffbc75, 9, 10, 2);
+warm.position.set(0, 2.5, 4);
 scene.add(warm);
 
 // The only object that actually blooms: a small emissive "bulb" marking the
@@ -137,16 +140,16 @@ const bulb = new THREE.Mesh(
 );
 bulb.position.copy(warm.position);
 bulb.layers.enable(BLOOM_LAYER);
-scene.add(bulb);
+// The room-style lighting has no floating exposed bulb.
 
 // Cool rim light from behind/above — separates the books from the dark
 // background and adds the contrast that turns "flat" into "dimensional".
-const rim = new THREE.DirectionalLight(0x8fb4d8, 1.1);
+const rim = new THREE.DirectionalLight(0x8fb4d8, .3);
 rim.position.set(-2.2, 3.4, -6.5);
 scene.add(rim);
 
 // A second, dimmer rim on the opposite side for a touch of stereo depth.
-const rim2 = new THREE.DirectionalLight(0x5f7fae, 0.35);
+const rim2 = new THREE.DirectionalLight(0x5f7fae, .15);
 rim2.position.set(4.5, 1.2, -5);
 scene.add(rim2);
 
@@ -154,77 +157,29 @@ scene.add(rim2);
 // Wood: procedural grain texture instead of a flat color, so the shelf reads
 // as real material rather than a painted box.
 // ---------------------------------------------------------------------------
-function makeWoodTexture({ base = '#6d3f27', dark = '#3b241a', grainAlpha = 0.16, ringiness = 0.35 } = {}) {
-  const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 512;
-  const ctx = c.getContext('2d');
-
-  ctx.fillStyle = base;
-  ctx.fillRect(0, 0, c.width, c.height);
-
-  // Long horizontal grain streaks with varied opacity/width.
-  const streaks = 130;
-  for (let i = 0; i < streaks; i++) {
-    const y = Math.random() * c.height;
-    const h = 0.6 + Math.random() * 2.2;
-    const a = Math.random() * grainAlpha;
-    ctx.fillStyle = Math.random() > 0.5 ? `rgba(0,0,0,${a})` : `rgba(255,220,180,${a * 0.7})`;
-    ctx.fillRect(0, y, c.width, h);
-  }
-
-  // Occasional soft "ring" arcs for a bit of grown-wood irregularity.
-  for (let i = 0; i < 5; i++) {
-    ctx.strokeStyle = `rgba(0,0,0,${ringiness * 0.12})`;
-    ctx.lineWidth = 1 + Math.random() * 2;
-    ctx.beginPath();
-    const cy = Math.random() * c.height;
-    const amp = 30 + Math.random() * 60;
-    ctx.moveTo(0, cy);
-    for (let x = 0; x <= c.width; x += 32) {
-      ctx.lineTo(x, cy + Math.sin(x * 0.01 + i) * amp * 0.15);
-    }
-    ctx.stroke();
-  }
-
-  // fine grain noise
-  for (let i = 0; i < 6000; i++) {
-    const a = Math.random() * 0.05;
-    ctx.fillStyle = `rgba(20,10,5,${a})`;
-    ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 1, 2 + Math.random() * 3);
-  }
-
-  // gentle vignette toward dark edges
-  const grad = ctx.createRadialGradient(c.width/2, c.height/2, c.width*0.2, c.width/2, c.height/2, c.width*0.75);
-  grad.addColorStop(0, 'rgba(0,0,0,0)');
-  grad.addColorStop(1, dark + '55');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, c.width, c.height);
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return tex;
-}
-
-const woodTexLight = makeWoodTexture({ base: '#6d3f27', dark: '#3b241a', grainAlpha: 0.18 });
-woodTexLight.repeat.set(3, 1);
-const woodTexDark = makeWoodTexture({ base: '#3b241a', dark: '#20130d', grainAlpha: 0.22 });
-woodTexDark.repeat.set(2.4, 1.6);
-
-const wood = new THREE.MeshStandardMaterial({
-  map: woodTexLight,
-  color: 0xffffff,
-  roughness: 0.62,
-  metalness: 0.02
-});
-const woodDark = new THREE.MeshStandardMaterial({
-  map: woodTexDark,
-  color: 0xffffff,
-  roughness: 0.78
-});
-
+const material=(color,roughness=.85)=>new THREE.MeshStandardMaterial({color,roughness});
+function random(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+function texture(w,h,draw,linear=false){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);if(!linear)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;}
+function grain(seed,base,vertical=false){
+ const rand=random(seed);
+ return texture(512,512,(ctx,w,h)=>{
+ ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
+ if(vertical){ctx.translate(w,0);ctx.rotate(-Math.PI/2);}
+ for(let i=0;i<260;i++){const y=rand()*h,amp=1+rand()*7,phase=rand()*6.28;ctx.strokeStyle=rand()<.56?'rgba(25,12,5,'+(.025+rand()*.16)+')':'rgba(245,196,136,'+(.025+rand()*.12)+')';ctx.lineWidth=.5+rand()*2;ctx.beginPath();for(let x=0;x<=w;x+=8){const yy=y+Math.sin(x*.017+phase)*amp+Math.sin(x*.045+phase)*amp*.22;if(x===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);}ctx.stroke();}
+ for(let i=0;i<4500;i++){ctx.fillStyle='rgba(20,10,5,.045)';ctx.fillRect(rand()*w,rand()*h,2+rand()*5,1);}
+ });}
+const grainRelief=texture(512,512,(ctx,w,h)=>{const rand=random(82);ctx.fillStyle='#808080';ctx.fillRect(0,0,w,h);for(let i=0;i<280;i++){ctx.fillStyle=rand()<.5?'#777777':'#898989';ctx.fillRect(0,rand()*h,w,1+rand()*2);}},true);
+const verticalRelief=grainRelief.clone();verticalRelief.rotation=Math.PI/2;verticalRelief.center.set(.5,.5);verticalRelief.needsUpdate=true;
+function timber(seed,base,vertical=false){return new THREE.MeshStandardMaterial({map:grain(seed,base,vertical),bumpMap:vertical?verticalRelief:grainRelief,bumpScale:.025,roughness:.67});}
+const wall=material(0x665849),wood=timber(25,'#78543b'),woodVertical=timber(25,'#78543b',true),dark=timber(42,'#493025'),trim=timber(63,'#a37a4d'),brass=new THREE.MeshStandardMaterial({color:0xb28b50,metalness:.65,roughness:.36}),rug=material(0x354a43);
+const floorMap=texture(1024,1024,(ctx,w,h)=>{const rand=random(90);for(let row=0;row<8;row++){const y=row*128;for(let x=-((row%3)*140);x<w;x+=340){const shade=95+Math.floor(rand()*35);ctx.fillStyle='rgb('+shade+','+Math.floor(shade*.74)+','+Math.floor(shade*.53)+')';ctx.fillRect(x,y,339,127);ctx.fillStyle='rgba(24,13,7,.55)';ctx.fillRect(x,y,340,2);ctx.fillRect(x,y,2,128);for(let i=0;i<28;i++){ctx.fillStyle=rand()<.5?'rgba(255,210,160,.065)':'rgba(20,10,5,.07)';ctx.fillRect(x+3,y+3+rand()*120,330,1+rand()*2);}}}});floorMap.repeat.set(3,3);
+const floor=new THREE.MeshStandardMaterial({map:floorMap,roughness:.76});
+const paperMap=texture(256,256,(ctx,w,h)=>{const rand=random(51);ctx.fillStyle='#e2d6bb';ctx.fillRect(0,0,w,h);for(let i=0;i<130;i++){ctx.fillStyle='rgba(78,61,36,'+(.025+rand()*.16)+')';ctx.fillRect(rand()*4,i*2,w,1);}});
+const paper=new THREE.MeshStandardMaterial({map:paperMap,roughness:.96});
+const clothMap=texture(128,128,(ctx,w,h)=>{ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);ctx.fillStyle='rgba(0,0,0,.055)';for(let i=0;i<w;i+=3){ctx.fillRect(i,0,1,h);ctx.fillRect(0,i,w,1);}});
+const clothMaterials=new Map();
+function cloth(color,finish){const k=color+':'+finish;if(!clothMaterials.has(k))clothMaterials.set(k,new THREE.MeshStandardMaterial({color,map:clothMap,roughness:[.58,.76,.91][finish]}));return clothMaterials.get(k);}
+const woodDark=dark;
 // Shelf
 const shelf = new THREE.Group();
 scene.add(shelf);
@@ -240,12 +195,13 @@ function box(w,h,d, mat, x,y,z, cast=true) {
 
 box(9.3, .32, 2.65, wood, 0, -2.55, 0);
 box(9.3, .30, 2.65, wood, 0,  3.10, 0);
-box(.34, 5.95, 2.65, wood, -4.48, .27, 0);
-box(.34, 5.95, 2.65, wood,  4.48, .27, 0);
+box(.34, 5.95, 2.65, woodVertical, -4.48, .27, 0);
+box(.34, 5.95, 2.65, woodVertical,  4.48, .27, 0);
 box(8.9, 5.5, .20, woodDark, 0, .28, -1.18, false);
 
 // subtle inner floor lip
-box(8.9, .10, 2.35, woodDark, 0, -2.33, .02);
+box(8.9, .10, 2.35, wood, 0, -2.33, .02);
+box(9.45,.13,.16,trim,0,-2.46,1.38);
 
 // ---------------------------------------------------------------------------
 // Color: instead of cycling a short fixed-length palette (which repeats
@@ -253,34 +209,8 @@ box(8.9, .10, 2.35, woodDark, 0, -2.33, .02);
 // large library (hundreds of books) still reads as varied — while staying
 // inside the same warm/muted hue families as the original palette.
 // ---------------------------------------------------------------------------
-const hueFamilies = [
-  [4, 18],     // brick / oxblood reds
-  [18, 34],    // burnt sienna / rust
-  [34, 46],    // ochre / mustard
-  [160, 182],  // deep teal
-  [200, 222],  // slate blue
-  [265, 285],  // muted plum
-  [95, 118],   // olive green
-];
-
-function hashString(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function colorForBook(title, author, index) {
-  const seed = hashString(`${title}::${author}::${index}`);
-  const family = hueFamilies[seed % hueFamilies.length];
-  const hueT = ((seed >>> 8) % 1000) / 1000;
-  const hue = family[0] + hueT * (family[1] - family[0]);
-  const sat = 32 + ((seed >>> 16) % 22);       // 32–54%, muted rather than neon
-  const light = 26 + ((seed >>> 20) % 14);     // 26–40%, deep enough for gold text to pop
-  return new THREE.Color(`hsl(${hue.toFixed(1)}, ${sat}%, ${light}%)`);
-}
+const palette=[0x395b50,0x794639,0x485a72,0x796139,0x6b536d,0x416970,0x80644d];
+function colorForBook(title,author,id){return new THREE.Color(palette[Math.abs(Number(id)||0)%palette.length]);}
 
 function normalizeText(v, fallback='') {
   return (v ?? fallback).toString().trim();
@@ -328,7 +258,7 @@ function wrapLines(ctx, text, maxWidth, maxLines) {
   return lines;
 }
 
-function makeSpineTexture(title, author, bgHex) {
+function makeSpineTexture(title, author, bgHex, notes) {
   // High resolution texture to avoid blurry/stretched spine text.
   const c = document.createElement('canvas');
   c.width = 512;
@@ -347,7 +277,10 @@ function makeSpineTexture(title, author, bgHex) {
 
   // faint top/bottom foil rules — small detail that reads as "real hardcover"
   ctx.strokeStyle = 'rgba(241,223,191,.4)';
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#d4b781';
+  ctx.strokeRect(30,45,c.width-60,c.height-90);
+  if(notes){ctx.fillStyle='#e0bc70';ctx.beginPath();ctx.arc(c.width/2,120,28,0,Math.PI*2);ctx.fill();}
   ctx.beginPath(); ctx.moveTo(30, 60); ctx.lineTo(c.width-30, 60); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(30, c.height-60); ctx.lineTo(c.width-30, c.height-60); ctx.stroke();
 
@@ -358,17 +291,17 @@ function makeSpineTexture(title, author, bgHex) {
   ctx.textBaseline = 'middle';
 
   const cleanTitle = title || 'Sin título';
-  const fontSize = cleanTitle.length > 36 ? 54 : cleanTitle.length > 22 ? 66 : 78;
+  const fontSize = cleanTitle.length > 36 ? 94 : cleanTitle.length > 22 ? 108 : 126;
   ctx.font = `700 ${fontSize}px Georgia`;
   ctx.fillStyle = '#f1dfbf';
   ctx.shadowColor = 'rgba(0,0,0,.35)';
   ctx.shadowBlur = 4;
-  ctx.fillText(cleanTitle.slice(0, 52), 0, -26, 1450);
+  ctx.fillText(cleanTitle, 0, -40, 1680);
 
-  ctx.font = '500 38px Arial';
+  ctx.font = '500 64px Arial';
   ctx.fillStyle = 'rgba(244,230,205,.78)';
   ctx.shadowBlur = 0;
-  ctx.fillText((author || '').slice(0, 48), 0, 62, 1450);
+  ctx.fillText(author || '', 0, 86, 1660);
   ctx.restore();
 
   const tex = new THREE.CanvasTexture(c);
@@ -472,10 +405,7 @@ function createBook(data, index, x) {
     hovered: false
   };
 
-  const pagesMat = new THREE.MeshStandardMaterial({
-    color: 0xe8ddc8,
-    roughness: .92
-  });
+  const pagesMat = paper;
 
   const pages = new THREE.Mesh(
     new RoundedBoxGeometry(w*.88, h*.94, d*.90, 4, .025),
@@ -487,23 +417,19 @@ function createBook(data, index, x) {
 
   const bg = hexCss(color);
   const coverTex = makeCoverTexture(title, author, bg);
-  const spineTex = makeSpineTexture(title, author, bg);
+  const spineTex = makeSpineTexture(title, author, bg, data.anotacion_url);
 
   const coverMat = new THREE.MeshStandardMaterial({
     map: coverTex,
-    roughness: .58,
+    roughness: [.58,.76,.91][(data.id_libro??index)%3],
     metalness: 0
   });
 
-  const plainCoverMat = new THREE.MeshStandardMaterial({
-    color,
-    roughness: .60,
-    metalness: 0
-  });
+  const plainCoverMat=cloth(color.getHex(),(data.id_libro??index)%3);
 
   const spineMat = new THREE.MeshStandardMaterial({
     map: spineTex,
-    roughness: .56,
+    roughness: [.58,.76,.91][(data.id_libro??index)%3],
     metalness: 0
   });
 
@@ -530,17 +456,8 @@ function createBook(data, index, x) {
   spine.castShadow = true;
   group.add(spine);
 
-  // Small top/bottom cover overhang for a little physical relief.
-  const edgeMat = new THREE.MeshStandardMaterial({ color, roughness: .52 });
-  for (const yy of [-h*.505, h*.505]) {
-    const edge = new THREE.Mesh(
-      new THREE.BoxGeometry(w*1.04, .035, d*1.02),
-      edgeMat
-    );
-    edge.position.y = yy;
-    edge.castShadow = true;
-    group.add(edge);
-  }
+  // Leave the ivory page block exposed at the top and bottom, as in the rooms.
+  for(const part of [front,back,spine])part.receiveShadow=true;
 
   group.userData.width = w;
   shelf.add(group);
@@ -781,6 +698,9 @@ async function initBooks() {
 }
 
 const clock = new THREE.Clock();
+let zoomDistance=13.2;
+renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();zoomDistance=THREE.MathUtils.clamp(zoomDistance+Math.sign(e.deltaY)*.65,8.7,19);},{passive:false});
+document.getElementById('reset-view').onclick=()=>{zoomDistance=13.2;pointerNDC.set(0,0);};
 
 function animate() {
   requestAnimationFrame(animate);
@@ -808,15 +728,7 @@ function animate() {
   camera.position.y += (targetY - camera.position.y) * speed * 0.6;
   camera.lookAt(0, 0.15, 0);
 
-  // Pass 1: render only the bloom-layer objects (the bulb accent) — every
-  // book, spine, and cover is temporarily swapped to black so it contributes
-  // nothing to the glow texture and stays crisp in the final composite.
-  scene.traverse(darkenNonBloomed);
-  bloomComposer.render();
-  scene.traverse(restoreMaterial);
-
-  // Pass 2: normal full-quality render, additively combined with the glow.
-  composer.render();
+  renderer.render(scene,camera);
 }
 
 window.addEventListener('resize', () => {
