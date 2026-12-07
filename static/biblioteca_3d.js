@@ -1,3 +1,4 @@
+import './authors.js';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -539,7 +540,7 @@ async function initBooks() {
     const layout=document.getElementById('shelf-layout');
     layout.value=['temas','autores','titulos'].includes(params.get('orden'))?params.get('orden'):'temas';
     const cmp=(a,b)=>String(a||'').localeCompare(String(b||''),'es');
-    const authorTitle=(a,b)=>cmp(a.autor,b.autor)||cmp(a.titulo,b.titulo)||a.id_libro-b.id_libro;
+    const authorTitle=globalThis.LibraryAuthors.compareBooks;
     const shelves=[];
     const chunk=(items,label)=>{for(let i=0;i<items.length;i+=12)shelves.push({items:items.slice(i,i+12),label});};
     if(layout.value==='temas'){
