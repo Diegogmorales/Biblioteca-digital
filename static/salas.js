@@ -89,7 +89,62 @@ const groups=new Map();let current='',page=0;
 const perPage=72;
 function showBook(b){$('selection').hidden=false;$('book-title').textContent=b.titulo;$('book-author').textContent=b.autor||'Autor no registrado';$('book-status').textContent=({leido:'Leído',leyendo:'Leyendo',pendiente:'Pendiente',sin_registrar:'Sin registrar'})[b.estado]||'Sin registrar';$('notes').hidden=!b.anotacion_url;if(b.anotacion_url)$('notes').href=b.anotacion_url;else $('notes').removeAttribute('href');$('cover').hidden=!b.portada_url;$('cover').onerror=()=>$('cover').hidden=true;if(b.portada_url)$('cover').src=b.portada_url;else $('cover').removeAttribute('src');$('catalog').href='/?libro='+b.id_libro;$('shelf').href='/3d?libro='+b.id_libro;}
 $('close').onclick=()=>$('selection').hidden=true;
+
+// The vestibule is a shared entrance, not a separate catalog.
+let entrancePage=0;
+const entranceSize=6;
+const portalMat=material(0x29201b);
+sharedMaterials.add(portalMat);
+function enterRoom(genre){current=genre;page=0;renderRoom();$('index').classList.remove('open');$('index-toggle').setAttribute('aria-expanded','false');}
+function enterLobby(){current='';renderLobby();}
+function portal(genre,x,z,index){
+ const g=new THREE.Group();g.position.set(x,0,z);room.add(g);
+ const opening=box(g,3.25,3.1,.08,0,1.65,-.08,portalMat);
+ const preview=groups.get(genre).slice(0,6);
+ for(let row=0;row<2;row++){
+  box(g,3.05,.12,.43,0,.45+row*1.12,.02,wood);
+  for(let i=0;i<3;i++){const book=preview[row*3+i];if(!book)continue;const h=.72+(book.id_libro%4)*.055;box(g,.76,h,.28,-.88+i*.88,.51+row*1.12+h/2,.06,cloth(palette[book.id_libro%palette.length],book.id_libro%3));}
+ }
+ for(const x of [-1.75,1.75]){box(g,.24,3.6,.52,x,1.8,.06,woodVertical);box(g,.40,.20,.62,x,.14,.06,trim);}
+ box(g,3.9,.24,.58,0,3.48,.06,wood);box(g,4.06,.13,.64,0,3.65,.06,trim);
+ const signTex=texture(1024,256,(ctx,w,h)=>{
+  ctx.fillStyle='#30241b';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#c8a46c';ctx.lineWidth=4;ctx.strokeRect(10,10,w-20,h-20);
+  ctx.fillStyle='#f2dfbd';ctx.font='bold 54px Georgia';ctx.textAlign='center';
+  const words=genre.split(' ');let lines=[''];for(const word of words){const i=lines.length-1;const test=(lines[i]+' '+word).trim();if(ctx.measureText(test).width>940&&lines[i])lines.push(word);else lines[i]=test;}
+  lines=lines.slice(0,3);const font=lines.length>2?43:54;ctx.font='bold '+font+'px Georgia';const first=91-(lines.length-1)*font*.43;lines.forEach((line,i)=>ctx.fillText(line,w/2,first+i*font*.92,940));ctx.font='30px Arial';ctx.fillStyle='#d2b991';ctx.fillText(groups.get(genre).length+' libros · ENTRAR →',w/2,217,940);
+ });
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(3.45,.86),new THREE.MeshBasicMaterial({map:signTex}));sign.position.set(0,3.05,.40);g.add(sign);
+ const target=new THREE.Mesh(new THREE.BoxGeometry(3.9,3.7,.08),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));target.position.set(0,1.85,.48);target.userData.genre=genre;g.add(target);hitTargets.push(target);
+}
+function featuredBook(b,x,z){
+ const color=palette[b.id_libro%palette.length];
+ const g=new THREE.Group();g.position.set(x,1.42,z);g.rotation.y=(b.id_libro%3-1)*.09;room.add(g);
+ box(g,1.05,.19,1.48,0,0,0,paper);box(g,1.12,.04,1.54,0,-.11,0,cloth(color,b.id_libro%3));
+ const tex=texture(384,512,(ctx,w,h)=>{ctx.fillStyle='#'+color.toString(16).padStart(6,'0');ctx.fillRect(0,0,w,h);ctx.strokeStyle='#d4b781';ctx.lineWidth=3;ctx.strokeRect(13,13,w-26,h-26);ctx.fillStyle='#f2dfbd';ctx.font='bold 29px Georgia';ctx.textAlign='center';const lines=[''];for(const word of b.titulo.split(' ')){let i=lines.length-1;let t=(lines[i]+' '+word).trim();if(ctx.measureText(t).width>330&&lines[i])lines.push(word);else lines[i]=t;}lines.slice(0,6).forEach((line,i)=>ctx.fillText(line,w/2,110+i*39,330));ctx.font='20px Arial';ctx.fillText(b.autor||'',w/2,435,330);ctx.fillStyle='#e0bc70';ctx.beginPath();ctx.arc(w/2,465,8,0,Math.PI*2);ctx.fill();});
+ const top=new THREE.Mesh(new THREE.PlaneGeometry(1.12,1.54),new THREE.MeshStandardMaterial({map:tex,roughness:.8}));top.rotation.x=-Math.PI/2;top.position.y=.12;top.userData.book=b;g.add(top);hitTargets.push(top);
+ for(const mesh of g.children){mesh.userData.book=b;if(!hitTargets.includes(mesh))hitTargets.push(mesh);}
+}
+function renderLobby(){
+ clearRoom();$('selection').hidden=true;$('navigation').hidden=false;$('lobby').setAttribute('aria-current','true');
+ const categories=[...groups.keys()].sort(cmp),all=[...groups.values()].flat(),notes=all.filter(b=>b.anotacion_url);
+ const count=Math.max(1,Math.ceil(categories.length/entranceSize));entrancePage=Math.max(0,Math.min(entrancePage,count-1));
+ $('title').textContent='Vestíbulo central';$('subtitle').textContent=all.length+' libros · '+categories.length+' salas · '+notes.length+' con anotaciones';
+ $('page').textContent='Galería '+(entrancePage+1)+' / '+count;$('prev').disabled=entrancePage===0;$('next').disabled=entrancePage===count-1;
+ const visible=categories.slice(entrancePage*entranceSize,(entrancePage+1)*entranceSize);
+ visible.forEach((genre,i)=>portal(genre,(i%3-1)*5.8,i<3?-5.4:-1.0,i));
+ // Central reading table is placed in front of the entrances, accessible by raycast.
+ box(room,8,.20,2.15,0,1.22,3.9,wood);
+ for(const x of [-3.65,3.65])for(const z of [3.12,4.68])box(room,.20,1.13,.20,x,.56,z,woodVertical);
+ const featured=notes.slice().sort((a,b)=>String(b.anotacion_url).localeCompare(String(a.anotacion_url))||b.id_libro-a.id_libro);
+ const picks=featured.slice(entrancePage*5,entrancePage*5+5);if(!picks.length)picks.push(...featured.slice(0,5));
+ picks.forEach((b,i)=>featuredBook(b,(i-(picks.length-1)/2)*1.48,3.9));
+ const list=$('book-list');list.replaceChildren();for(const b of picks){const button=document.createElement('button');button.textContent=b.titulo+' — '+(b.autor||'');button.onclick=()=>showBook(b);list.append(button);}
+ $('list-title').textContent='Mesa de lecturas anotadas';
+ for(const b of $('rooms').querySelectorAll('button'))b.setAttribute('aria-current','false');
+ renderer.shadowMap.needsUpdate=true;reset();
+}
 function renderRoom(){
+ $('lobby').setAttribute('aria-current','false');$('list-title').textContent='Libros del sector visible';
  clearRoom();$('selection').hidden=true;
  const books=groups.get(current)||[],count=Math.max(1,Math.ceil(books.length/perPage));page=Math.max(0,Math.min(page,count-1));const items=books.slice(page*perPage,(page+1)*perPage);
  $('title').textContent=current;$('subtitle').textContent=books.length+' libros · '+books.filter(b=>b.anotacion_url).length+' con anotaciones · puntos dorados';$('page').textContent='Sector '+(page+1)+' / '+count;$('prev').disabled=page===0;$('next').disabled=page===count-1;
@@ -98,13 +153,13 @@ function renderRoom(){
  for(const b of $('rooms').querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.room===current));
  renderer.shadowMap.needsUpdate=true;reset();
 }
-$('prev').onclick=()=>{page--;renderRoom();};$('next').onclick=()=>{page++;renderRoom();};
+$('lobby').onclick=enterLobby;$('prev').onclick=()=>{if(current){page--;renderRoom();}else{entrancePage--;renderLobby();}};$('next').onclick=()=>{if(current){page++;renderRoom();}else{entrancePage++;renderLobby();}};
 $('index-toggle').onclick=()=>{const open=$('index').classList.toggle('open');$('index-toggle').setAttribute('aria-expanded',String(open));};
 const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let start=null;
 renderer.domElement.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY]);
-renderer.domElement.addEventListener('pointerup',e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>7){start=null;return;}start=null;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(hitTargets)[0];if(hit)showBook(hit.object.userData.book);});
+renderer.domElement.addEventListener('pointerup',e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>7){start=null;return;}start=null;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(hitTargets)[0];if(hit){if(hit.object.userData.genre)enterRoom(hit.object.userData.genre);else if(hit.object.userData.book)showBook(hit.object.userData.book);}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('selection').hidden=true;});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);});
 const cameraDelta=new THREE.Vector3();renderer.setAnimationLoop(()=>{controls.update();const delta=cameraDelta;const target=controls.target;delta.set(THREE.MathUtils.clamp(target.x,-9,9)-target.x,THREE.MathUtils.clamp(target.y,1,7)-target.y,THREE.MathUtils.clamp(target.z,-4.3,4)-target.z);target.add(delta);camera.position.add(delta);camera.position.z=Math.max(camera.position.z,-3.5);renderer.render(scene,camera);});
-async function init(){try{const res=await fetch('/api/catalogo',{signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('HTTP '+res.status);const {libros}=await res.json();if(!Array.isArray(libros))throw Error('Catálogo inválido');for(const b of libros){const g=b.genero||'Sin clasificar';if(!groups.has(g))groups.set(g,[]);groups.get(g).push(b);}for(const books of groups.values())books.sort((a,b)=>cmp(a.autor,b.autor)||cmp(a.titulo,b.titulo)||a.id_libro-b.id_libro);const categories=[...groups.keys()].sort(cmp);if(!categories.length){$('message').textContent='La biblioteca está vacía.';return;}for(const g of categories){const btn=document.createElement('button'),label=document.createElement('strong'),number=document.createElement('span');btn.dataset.room=g;label.textContent=g;number.textContent=groups.get(g).length;btn.append(label,number);btn.onclick=()=>{current=g;page=0;renderRoom();$('index').classList.remove('open');$('index-toggle').setAttribute('aria-expanded','false');};$('rooms').append(btn);}const params=new URLSearchParams(location.search);current=categories.includes(params.get('genero'))?params.get('genero'):categories[0];const id=params.get('libro');if(id){for(const [g,books] of groups){const i=books.findIndex(b=>String(b.id_libro)===id);if(i>=0){current=g;page=Math.floor(i/perPage);break;}}}renderRoom();if(id){const b=(groups.get(current)||[]).find(b=>String(b.id_libro)===id);if(b)showBook(b);}$('message').hidden=true;}catch(e){console.error(e);$('message').textContent='No se pudo cargar la biblioteca. Volvé al catálogo o recargá la página.';}}
+async function init(){try{const res=await fetch('/api/catalogo',{signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('HTTP '+res.status);const {libros}=await res.json();if(!Array.isArray(libros))throw Error('Catálogo inválido');for(const b of libros){const g=b.genero||'Sin clasificar';if(!groups.has(g))groups.set(g,[]);groups.get(g).push(b);}for(const books of groups.values())books.sort((a,b)=>cmp(a.autor,b.autor)||cmp(a.titulo,b.titulo)||a.id_libro-b.id_libro);const categories=[...groups.keys()].sort(cmp);if(!categories.length){$('message').textContent='La biblioteca está vacía.';return;}for(const g of categories){const btn=document.createElement('button'),label=document.createElement('strong'),number=document.createElement('span');btn.dataset.room=g;label.textContent=g;number.textContent=groups.get(g).length;btn.append(label,number);btn.onclick=()=>enterRoom(g);$('rooms').append(btn);}const params=new URLSearchParams(location.search);current=categories.includes(params.get('genero'))?params.get('genero'):'';const id=params.get('libro');if(id){for(const [g,books] of groups){const i=books.findIndex(b=>String(b.id_libro)===id);if(i>=0){current=g;page=Math.floor(i/perPage);break;}}}if(current)renderRoom();else renderLobby();if(id){const b=(groups.get(current)||[]).find(b=>String(b.id_libro)===id);if(b)showBook(b);}$('message').hidden=true;}catch(e){console.error(e);$('message').textContent='No se pudo cargar la biblioteca. Volvé al catálogo o recargá la página.';}}
 init();
