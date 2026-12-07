@@ -447,7 +447,7 @@ let hovered = null;
 function createBook(data, index, x) {
   const title = normalizeText(data.titulo ?? data.title, 'Sin título');
   const author = normalizeText(data.autor ?? data.author, '');
-  const color = colorForBook(title, author, index);
+  const color = colorForBook(title, author, data.id_libro ?? index);
 
   // Local axes:
   // X = thickness (what you see as spine width on the shelf)
@@ -462,7 +462,7 @@ function createBook(data, index, x) {
   group.rotation.z = ((index % 5) - 2) * 0.009;
   group.userData = {
     isBook: true,
-    title, author, idLibro: data.id_libro,
+    title, author, idLibro: data.id_libro, genre: data.genero,
     homePosition: group.position.clone(),
     homeRotation: group.rotation.clone(),
     targetPosition: group.position.clone(),
@@ -600,6 +600,9 @@ function setSelected(book) {
 
   cardTitle.textContent = book.userData.title;
   cardAuthor.textContent = book.userData.author;
+  document.getElementById('card-genre').textContent = book.userData.genre || '';
+  document.getElementById('card-buy').href = 'https://www.buscalibre.com.ar/libros/search?q='+encodeURIComponent(book.userData.title)+'&afiliado=d121bda5246c64620456';
+  document.getElementById('card-catalog').href = '/?libro='+encodeURIComponent(book.userData.idLibro);
   card.classList.add('is-visible');
 }
 
@@ -703,10 +706,18 @@ async function initBooks() {
     }
     select.value = genres.includes(genre) ? genre : '';
     if (select.value) dataBooks = dataBooks.filter(b => b.genero === select.value);
-    const totalPages = Math.ceil(dataBooks.length / 12);
+    const input = document.getElementById('book-search');
+    input.value = params.get('q') || '';
+    const norm = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    if(input.value.trim()) dataBooks=dataBooks.filter(b=>norm(b.titulo+' '+(b.autor||'')).includes(norm(input.value.trim())));
+    dataBooks.sort((a,b)=>(a.genero||'').localeCompare(b.genero||'','es')||(a.autor||'').localeCompare(b.autor||'','es')||a.titulo.localeCompare(b.titulo,'es'));
+    const totalPages = Math.max(1,Math.ceil(dataBooks.length / 12));
     const page = Math.max(1, Math.min(totalPages, Number.parseInt(params.get('pagina'),10) || 1));
-    const navigate = (p,g) => { const q = new URLSearchParams({pagina:String(p)}); if(g) q.set('genero',g); location.search = q.toString(); };
+    const navigate = (p,g) => { const q = new URLSearchParams({pagina:String(p)}); if(g) q.set('genero',g); if(input.value.trim()) q.set('q',input.value.trim()); location.search = q.toString(); };
     select.onchange = () => navigate(1,select.value);
+    document.getElementById('search-form').onsubmit=e=>{e.preventDefault();navigate(1,select.value);};
+    document.getElementById('card-close').onclick=()=>setSelected(null);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')setSelected(null);if(e.target.matches('input,select,button,textarea'))return;if(e.key==='ArrowLeft'&&page>1)navigate(page-1,select.value);if(e.key==='ArrowRight'&&page<totalPages)navigate(page+1,select.value);});
     document.getElementById('prev-page').disabled = page === 1;
     document.getElementById('next-page').disabled = page === totalPages;
     document.getElementById('prev-page').onclick = () => navigate(page-1,select.value);
@@ -728,7 +739,7 @@ async function initBooks() {
       x += widths[i]/2 + gap;
     });
 
-    loading.style.display = 'none';
+    if(dataBooks.length) loading.style.display = 'none'; else loading.textContent='No hay libros con esos criterios';
   } catch (err) {
     clearTimeout(timeoutId);
     console.error(err);
