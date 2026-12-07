@@ -31,6 +31,7 @@ jobs:
       - run: python scripts/build_assets.py
       - run: node --check static/script.js
       - run: node --input-type=module --check < static/biblioteca_3d.js
+      - run: node --input-type=module --check < static/salas.js
       - run: node --input-type=module --check < worker/index.js
       - run: npx --yes wrangler@4 d1 execute biblioteca-dev --local --file=catalog-import.sql
       - run: npx --yes wrangler@4 d1 execute biblioteca-dev --local --file=blog-import.sql
