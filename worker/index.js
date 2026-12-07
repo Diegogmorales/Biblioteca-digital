@@ -4,6 +4,18 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
+      // Reverse links from Blogger use the existing catalog association, never an external redirect.
+      if (url.pathname === "/desde-blog" && request.method === "GET") {
+        const target = new URL(url.searchParams.get("vista")==="3d" ? "/3d" : "/",url.origin);
+        let source;
+        try { source = new URL(url.searchParams.get("entrada") || ""); } catch {}
+        if (source && ["http:","https:"].includes(source.protocol) && source.hostname==="unrincondeluni.blogspot.com" && /^\/\d{4}\/\d{2}\/[^/]+\.html$/.test(source.pathname)) {
+          const canonical="https://unrincondeluni.blogspot.com"+source.pathname;
+          const {results}=await env.DB.prepare("SELECT id_libro FROM libro_metadata WHERE anotacion_url=? ORDER BY id_libro LIMIT 2").bind(canonical).all();
+          if(results.length===1)target.searchParams.set("libro",String(results[0].id_libro));
+        }
+        return new Response(null,{status:302,headers:{Location:target.href,"Cache-Control":"no-store"}});
+      }
       if (url.pathname === "/api/admin" && request.method==="POST") {
         if (!env.APP_SECRET_KEY) return json({error:"Administración aún no configurada"},503);
         return authorized(request,env)?json({ok:true}):json({error:"Contraseña incorrecta"},401);
