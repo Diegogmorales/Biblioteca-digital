@@ -100,13 +100,13 @@ const collisionBoxes=[];
 const doorLocations=[];
 const passageLength=7;
 const forward=new THREE.Vector3(), side=new THREE.Vector3();
-function walkSpawn(){yaw=0;pitch=-.035;camera.position.set(0,1.72,10.5);lookWalk();movement.clear();}
+function walkSpawn(){yaw=0;pitch=0;camera.position.set(0,current?3.35:1.85,current?6.8:10.5);lookWalk();movement.clear();}
 function lookWalk(){camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);}
 function setWalking(value){walking=value;controls.enabled=!value;document.body.classList.toggle('walking',value);$('walk').setAttribute('aria-pressed',String(value));$('walk').textContent=value?'Vista general':'Caminar';$('walk-hud').hidden=!value;movement.clear();if(value){walkSpawn();}else{if(passage){const dest=passage.genre;finishPassage(dest);}reset();}}
 
 const portalMat=material(0x29201b);
 sharedMaterials.add(portalMat);
-function enterRoom(genre){if(passage)clearPassage();current=genre;page=0;renderRoom();$('index').classList.remove('open');$('index-toggle').setAttribute('aria-expanded','false');}
+function enterRoom(genre){if(passage)clearPassage();current=genre;page=0;setWalking(false);renderRoom();$('index').classList.remove('open');$('index-toggle').setAttribute('aria-expanded','false');}
 function enterLobby(){if(passage)clearPassage();current='';renderLobby();}
 function portal(genre,x,z,index){
  const g=new THREE.Group();g.position.set(x,0,z);room.add(g);
@@ -188,11 +188,12 @@ function beginPassage(genre){
  camera.position.set(0,1.72,1.2);yaw=0;pitch=0;lookWalk();renderer.shadowMap.needsUpdate=true;
 }
 function finishPassage(genre){clearPassage();if(genre)enterRoom(genre);else enterLobby();}
+function selectHit(hit){if(!hit||passage)return;const d=hit.object.userData;if(d.book){showBook(d.book);return;}if(walking){if(d.exit)beginPassage('');else if(d.genre)beginPassage(d.genre);}else if(d.genre)enterRoom(d.genre);}
 function interact(){
  if(!walking)return;
  if(passage){if(camera.position.z<-5.6)finishPassage(passage.genre);return;}
  ray.setFromCamera(pointer.set(0,0),camera);const hit=ray.intersectObjects(hitTargets)[0];
- if(hit&&hit.distance<5){const d=hit.object.userData;if(d.exit)beginPassage('');else if(d.genre)beginPassage(d.genre);else if(d.book)showBook(d.book);}
+ selectHit(hit);
 }
 function canMove(x,z){
  if(passage)return Math.abs(x)<1.85&&z<2.1&&z>-7.05;
@@ -219,13 +220,15 @@ $('interact').onclick=interact;
 $('walk').onclick=()=>{if(!groups.size)return;setWalking(!walking);if(current)renderRoom();else renderLobby();};
 $('reset').onclick=()=>{if(walking){if(passage){camera.position.set(0,1.72,1.2);yaw=0;pitch=0;lookWalk();}else walkSpawn();}else reset();};
 let lookDrag=null;
-renderer.domElement.addEventListener('pointerdown',e=>{if(!walking)return;lookDrag={id:e.pointerId,x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);});
-renderer.domElement.addEventListener('pointermove',e=>{if(!walking||!lookDrag||lookDrag.id!==e.pointerId)return;const dx=e.clientX-lookDrag.x,dy=e.clientY-lookDrag.y;lookDrag.x=e.clientX;lookDrag.y=e.clientY;yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch-dy*.004,-1.15,1.15);lookWalk();});
+renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+renderer.domElement.addEventListener('wheel',e=>{if(!walking)return;e.preventDefault();if(passage){const p=camera.position;const step=Math.sign(e.deltaY)*.65;const z=p.z+step;if(canMove(p.x,z))p.z=z;if(p.z<-6.1)finishPassage(passage.genre);return;}const p=camera.position;const step=-Math.sign(e.deltaY)*.85;const x=p.x-Math.sin(yaw)*step,z=p.z-Math.cos(yaw)*step;if(canMove(x,p.z))p.x=x;if(canMove(p.x,z))p.z=z;},{passive:false});
+renderer.domElement.addEventListener('pointerdown',e=>{if(!walking)return;lookDrag={id:e.pointerId,x:e.clientX,y:e.clientY,pan:e.button===2||e.button===1||e.shiftKey};renderer.domElement.setPointerCapture(e.pointerId);});
+renderer.domElement.addEventListener('pointermove',e=>{if(!walking||!lookDrag||lookDrag.id!==e.pointerId)return;const dx=e.clientX-lookDrag.x,dy=e.clientY-lookDrag.y;lookDrag.x=e.clientX;lookDrag.y=e.clientY;if(lookDrag.pan){const p=camera.position;const scale=.015;const x=p.x-dx*Math.cos(yaw)*scale,z=p.z+dx*Math.sin(yaw)*scale;if(canMove(x,p.z))p.x=x;if(canMove(p.x,z))p.z=z;p.y=THREE.MathUtils.clamp(p.y+dy*scale,1.2,passage?3.1:6.4);}else{yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch-dy*.004,-1.15,1.15);lookWalk();}});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])renderer.domElement.addEventListener(type,()=>{lookDrag=null;});
 const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let start=null;
-renderer.domElement.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY]);
-renderer.domElement.addEventListener('pointerup',e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>7){start=null;return;}start=null;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(hitTargets)[0];if(hit){const d=hit.object.userData;if(walking){if(passage||hit.distance>5)return;if(d.exit)beginPassage('');else if(d.genre)beginPassage(d.genre);else if(d.book)showBook(d.book);}else if(d.genre)enterRoom(d.genre);else if(d.book)showBook(d.book);}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('selection').hidden=true;});
+renderer.domElement.addEventListener('pointerdown',e=>{start=e.button===0?[e.clientX,e.clientY]:null;});
+renderer.domElement.addEventListener('pointerup',e=>{if(e.button!==0||!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>7){start=null;return;}start=null;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(hitTargets)[0];selectHit(hit);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('selection').hidden=true;movement.clear();}});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);});
 const cameraDelta=new THREE.Vector3();renderer.setAnimationLoop(()=>{const dt=Math.min(walkClock.getDelta(),.05);if(walking){tickWalk(dt);renderer.render(scene,camera);return;}controls.update();const delta=cameraDelta;const target=controls.target;delta.set(THREE.MathUtils.clamp(target.x,-9,9)-target.x,THREE.MathUtils.clamp(target.y,1,7)-target.y,THREE.MathUtils.clamp(target.z,-4.3,4)-target.z);target.add(delta);camera.position.add(delta);camera.position.z=Math.max(camera.position.z,-3.5);renderer.render(scene,camera);});
 async function init(){try{const res=await fetch('/api/catalogo',{signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('HTTP '+res.status);const {libros}=await res.json();if(!Array.isArray(libros))throw Error('Catálogo inválido');for(const b of libros){const g=b.genero||'Sin clasificar';if(!groups.has(g))groups.set(g,[]);groups.get(g).push(b);}for(const books of groups.values())books.sort((a,b)=>cmp(a.autor,b.autor)||cmp(a.titulo,b.titulo)||a.id_libro-b.id_libro);const categories=[...groups.keys()].sort(cmp);if(!categories.length){$('message').textContent='La biblioteca está vacía.';return;}for(const g of categories){const btn=document.createElement('button'),label=document.createElement('strong'),number=document.createElement('span');btn.dataset.room=g;label.textContent=g;number.textContent=groups.get(g).length;btn.append(label,number);btn.onclick=()=>enterRoom(g);$('rooms').append(btn);}const params=new URLSearchParams(location.search);current=categories.includes(params.get('genero'))?params.get('genero'):'';const id=params.get('libro');if(id){for(const [g,books] of groups){const i=books.findIndex(b=>String(b.id_libro)===id);if(i>=0){current=g;page=Math.floor(i/perPage);break;}}}if(current)renderRoom();else renderLobby();if(id){const b=(groups.get(current)||[]).find(b=>String(b.id_libro)===id);if(b)showBook(b);}$('message').hidden=true;}catch(e){console.error(e);$('message').textContent='No se pudo cargar la biblioteca. Volvé al catálogo o recargá la página.';}}
