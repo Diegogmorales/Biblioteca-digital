@@ -24,11 +24,11 @@
 
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
         <label for="modoVista">Vista:</label>
-        <select id="modoVista"><option value="catalogo" selected>Catálogo</option><option value="estanterias">Estanterías</option></select>
+        <select id="modoVista"><option value="catalogo" selected>Catálogo</option><option value="portadas">Portadas</option><option value="estanterias">Estanterías</option></select>
         <span id="cantidadLibros" role="status"></span><label for="ordenLibros">Orden:</label><select id="ordenLibros"><option value="autor">Autor</option><option value="titulo">Título</option><option value="reciente">Últimas incorporaciones (ID)</option></select>
     </div>
     <section id="libraryStats" class="library-stats" aria-label="Estadísticas de la colección"></section>
-    <div class="explore-tools"><button id="randomBook">Descubrir un libro al azar</button><label for="estadoFiltro">Lectura:</label><select id="estadoFiltro"><option value="">Todos</option><option value="leido">Leídos</option><option value="leyendo">Leyendo</option><option value="pendiente">Pendientes</option><option value="sin_registrar">Sin registrar</option></select><label><input type="checkbox" id="notesFilter"> Con anotaciones</label></div>
+    <div class="explore-tools"><button id="exportCatalog">Exportar catálogo (CSV)</button><button id="randomBook">Descubrir un libro al azar</button><label for="estadoFiltro">Lectura:</label><select id="estadoFiltro"><option value="">Todos</option><option value="leido">Leídos</option><option value="leyendo">Leyendo</option><option value="pendiente">Pendientes</option><option value="sin_registrar">Sin registrar</option></select><label><input type="checkbox" id="notesFilter"> Con anotaciones</label></div>
     <div id="bibliotecaGrid" class="biblioteca-grid"></div>
 
     <div id="globalTooltip">
@@ -67,11 +67,11 @@
         <div class="modal-contenido">
             <span id="cerrarDetailsModalBtn" class="modal-cerrar">×</span>
             <h2 id="modalTituloLibro">Título del Libro</h2>
-            <h3 id="modalAutorLibro">Autor</h3><p id="modalGeneroLibro" class="eyebrow"></p><img id="modalPortada" hidden alt="Portada del libro" loading="lazy" referrerpolicy="no-referrer"><p id="modalEstado"></p><p id="modalEtiquetas"></p><a id="modalNotas" hidden target="_blank" rel="noopener noreferrer">Leer mis anotaciones ↗</a><form id="metadataForm" hidden><label>Estado de lectura<select id="editEstado"><option value="sin_registrar">Sin registrar</option><option value="leido">Leído</option><option value="leyendo">Leyendo</option><option value="pendiente">Pendiente</option></select></label><label>Enlace a anotaciones<input type="url" id="editNotas"></label><label>URL de portada<input type="url" id="editPortada"></label><label>Etiquetas (separadas por comas)<input id="editEtiquetas"></label><button type="submit">Guardar ficha</button></form>
+            <h3 id="modalAutorLibro">Autor</h3><p id="modalGeneroLibro" class="eyebrow"></p><img id="modalPortada" hidden alt="Portada del libro" loading="lazy" referrerpolicy="no-referrer"><p id="modalEstado"></p><p id="modalEtiquetas"></p><a id="modalNotas" hidden target="_blank" rel="noopener noreferrer">Leer mis anotaciones ↗</a><form id="metadataForm" hidden><label>Título<input id="editTitulo" required maxlength="1000"></label><label>Autor<input id="editAutor" maxlength="1000"></label><label>Categoría<input id="editGenero" list="generosDisponibles" maxlength="200"></label><label>Estado de lectura<select id="editEstado"><option value="sin_registrar">Sin registrar</option><option value="leido">Leído</option><option value="leyendo">Leyendo</option><option value="pendiente">Pendiente</option></select></label><label>Enlace a anotaciones<input type="url" id="editNotas"></label><label>URL de portada<input type="url" id="editPortada"></label><label>Etiquetas (separadas por comas)<input id="editEtiquetas"></label><button type="submit">Guardar ficha</button></form>
             
             <div class="modal-acciones">
                 <!-- Los botones de acción irán aquí -->
-                <a id="btnBuscaLibre" href="#" target="_blank" rel="noopener noreferrer" class="boton-accion-link">Buscar en BuscaLibre</a>
+                <a id="btnVer3D" href="/3d" class="boton-accion-link">Ver en estantería 3D</a><a id="btnBuscaLibre" href="#" target="_blank" rel="noopener noreferrer" class="boton-accion-link">Buscar en BuscaLibre</a>
                 <button id="btnBorrarLibro" class="boton-accion-peligro">Borrar Libro</button>
             </div>
         </div>
