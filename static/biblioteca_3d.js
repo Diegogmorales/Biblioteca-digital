@@ -1,10 +1,5 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
 const container = document.getElementById('scene-container');
 const loading = document.getElementById('loading');
@@ -14,7 +9,7 @@ const cardAuthor = document.getElementById('card-author');
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x241b16);
-scene.fog = new THREE.Fog(0x241b16, 12, 23);
+scene.fog = new THREE.Fog(0x241b16, 24, 50);
 
 const camera = new THREE.PerspectiveCamera(37, innerWidth / innerHeight, 0.1, 100);
 const cameraHome = new THREE.Vector3(0, 0.9, 13.2);
@@ -30,86 +25,6 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 container.appendChild(renderer.domElement);
-
-// ---------------------------------------------------------------------------
-// Post-processing: SELECTIVE bloom. A naive full-scene UnrealBloomPass
-// blooms *anything* bright enough — which included the cream spine/cover
-// text, turning crisp letters into soft halos. Instead we bloom only
-// objects placed on the BLOOM layer (the little light-bulb accent below),
-// while every book, its text, and the shelf render at full sharpness.
-// Technique: render the bloom layer alone (everything else swapped to
-// black) into its own composer, then additively combine that glow texture
-// with the normal, fully-sharp render in a final composite pass.
-// ---------------------------------------------------------------------------
-const BLOOM_LAYER = 1;
-const bloomLayer = new THREE.Layers();
-bloomLayer.set(BLOOM_LAYER);
-
-const darkMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
-const materialCache = {};
-
-function darkenNonBloomed(obj) {
-  if (obj.isMesh && bloomLayer.test(obj.layers) === false) {
-    materialCache[obj.uuid] = obj.material;
-    obj.material = darkMaterial;
-  }
-}
-function restoreMaterial(obj) {
-  if (materialCache[obj.uuid]) {
-    obj.material = materialCache[obj.uuid];
-    delete materialCache[obj.uuid];
-  }
-}
-
-const renderPass = new RenderPass(scene, camera);
-
-const bloomPass = new UnrealBloomPass(
-  new THREE.Vector2(innerWidth, innerHeight),
-  0.85,   // strength — fine here since only the light accent reaches this pass
-  0.6,    // radius
-  0.15    // threshold — low on purpose, this pass only ever sees the bloom layer
-);
-
-const bloomComposer = new EffectComposer(renderer);
-bloomComposer.renderToScreen = false;
-bloomComposer.addPass(renderPass);
-bloomComposer.addPass(bloomPass);
-
-const mixShader = {
-  uniforms: {
-    baseTexture: { value: null },
-    bloomTexture: { value: bloomComposer.renderTarget2.texture }
-  },
-  vertexShader: /* glsl */`
-    varying vec2 vUv;
-    void main() {
-      vUv = uv;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    }
-  `,
-  fragmentShader: /* glsl */`
-    uniform sampler2D baseTexture;
-    uniform sampler2D bloomTexture;
-    varying vec2 vUv;
-    void main() {
-      vec4 base = texture2D(baseTexture, vUv);
-      vec4 bloom = texture2D(bloomTexture, vUv);
-      gl_FragColor = vec4(base.rgb + bloom.rgb, base.a);
-    }
-  `
-};
-
-const mixPass = new ShaderPass(new THREE.ShaderMaterial({
-  uniforms: mixShader.uniforms,
-  vertexShader: mixShader.vertexShader,
-  fragmentShader: mixShader.fragmentShader
-}), 'baseTexture');
-mixPass.needsSwap = true;
-
-const composer = new EffectComposer(renderer);
-composer.addPass(renderPass);
-composer.addPass(mixPass);
-composer.addPass(new OutputPass());
 
 // Lighting
 scene.add(new THREE.HemisphereLight(0xffe8ca, 0x574737, 1.55));
@@ -130,17 +45,6 @@ const fill=new THREE.DirectionalLight(0xc4d3e5,.65);fill.position.set(6,3,8);sce
 const warm = new THREE.PointLight(0xffbc75, 9, 10, 2);
 warm.position.set(0, 2.5, 4);
 scene.add(warm);
-
-// The only object that actually blooms: a small emissive "bulb" marking the
-// warm light's position. Everything else in the scene — books, text, wood —
-// is excluded from the bloom pass by layer, so it stays perfectly sharp.
-const bulb = new THREE.Mesh(
-  new THREE.SphereGeometry(0.09, 16, 16),
-  new THREE.MeshBasicMaterial({ color: 0xffbf8a })
-);
-bulb.position.copy(warm.position);
-bulb.layers.enable(BLOOM_LAYER);
-// The room-style lighting has no floating exposed bulb.
 
 // Cool rim light from behind/above — separates the books from the dark
 // background and adds the contrast that turns "flat" into "dimensional".
@@ -179,7 +83,7 @@ const paper=new THREE.MeshStandardMaterial({map:paperMap,roughness:.96});
 const clothMap=texture(128,128,(ctx,w,h)=>{ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);ctx.fillStyle='rgba(0,0,0,.055)';for(let i=0;i<w;i+=3){ctx.fillRect(i,0,1,h);ctx.fillRect(0,i,w,1);}});
 const clothMaterials=new Map();
 function cloth(color,finish){const k=color+':'+finish;if(!clothMaterials.has(k))clothMaterials.set(k,new THREE.MeshStandardMaterial({color,map:clothMap,roughness:[.58,.76,.91][finish]}));return clothMaterials.get(k);}
-const woodDark=dark;
+const woodDark=timber(42,'#63442f');
 // Shelf
 const shelf = new THREE.Group();
 scene.add(shelf);
@@ -698,9 +602,10 @@ async function initBooks() {
 }
 
 const clock = new THREE.Clock();
-let zoomDistance=13.2;
-renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();zoomDistance=THREE.MathUtils.clamp(zoomDistance+Math.sign(e.deltaY)*.65,8.7,19);},{passive:false});
-document.getElementById('reset-view').onclick=()=>{zoomDistance=13.2;pointerNDC.set(0,0);};
+const fitDistance=()=>Math.max(13.2,5.4/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect));
+let zoomDistance=fitDistance();
+renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();zoomDistance=THREE.MathUtils.clamp(zoomDistance+Math.sign(e.deltaY)*.65,8.7,Math.max(19,fitDistance()+5));},{passive:false});
+document.getElementById('reset-view').onclick=()=>{zoomDistance=fitDistance();pointerNDC.set(0,0);};
 
 function animate() {
   requestAnimationFrame(animate);
@@ -734,11 +639,12 @@ function animate() {
 window.addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
+  zoomDistance=Math.max(zoomDistance,fitDistance());
   renderer.setSize(innerWidth, innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  composer.setSize(innerWidth, innerHeight);
-  bloomComposer.setSize(innerWidth, innerHeight);
-  bloomPass.setSize(innerWidth, innerHeight);
+
+
+
 });
 
 initBooks();
