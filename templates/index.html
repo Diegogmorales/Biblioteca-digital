@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Biblioteca</title>
     <link rel="stylesheet" href="/static/style.css">
-</head>
+<style>#bulkDialog{width:min(920px,92vw);max-height:85vh;overflow:auto;border:1px solid #a38a65;border-radius:12px;padding:20px;background:#fff;color:#29241e}#bulkDialog::backdrop{background:#0009}#bulkDialog table{border-collapse:collapse;width:100%;font-size:14px}#bulkDialog td,#bulkDialog th{padding:8px;border-bottom:1px solid #ddd;vertical-align:top;text-align:left;overflow-wrap:anywhere}#bulkDialog del{color:#943d35}#bulkDialog ins{color:#285d43;text-decoration:none}#bulkDialog .bulk-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#bulkDialog button{cursor:pointer}#bulkDialog button:disabled{opacity:.5}#bulkPreview{max-height:45vh;overflow:auto}#importCatalog[hidden]{display:none!important}</style></head>
 <body>
     <header class="library-header"><div><p class="eyebrow">UN RINCÓN DEL UNIVERSO</p><h1>Mi biblioteca</h1><p class="intro">Una colección personal de libros e ideas.</p></div><nav class="header-nav"><a href="https://unrincondeluni.blogspot.com/">Anotaciones ↗</a><a href="/salas" class="boton-accion-link">Recorrer las salas →</a><a href="/3d">Visor 3D</a><button id="adminLoginBtn">Admin</button></nav></header>
     <div class="controles-superiores">
@@ -28,7 +28,7 @@
         <span id="cantidadLibros" role="status"></span><label for="ordenLibros">Orden:</label><select id="ordenLibros"><option value="autor">Autor</option><option value="titulo">Título</option><option value="reciente">Últimas incorporaciones (ID)</option></select>
     </div>
     <section id="libraryStats" class="library-stats" aria-label="Estadísticas de la colección"></section>
-    <div class="explore-tools"><button id="exportCatalog">Exportar catálogo (CSV)</button><button id="randomBook">Descubrir un libro al azar</button><label for="estadoFiltro">Lectura:</label><select id="estadoFiltro"><option value="">Todos</option><option value="leido">Leídos</option><option value="leyendo">Leyendo</option><option value="pendiente">No leídos</option><option value="sin_registrar">Sin registrar</option></select><label><input type="checkbox" id="notesFilter"> Con anotaciones</label></div>
+    <div class="explore-tools"><button id="importCatalog" hidden>Importar correcciones (CSV)</button><button id="exportCatalog">Exportar catálogo (CSV)</button><button id="randomBook">Descubrir un libro al azar</button><label for="estadoFiltro">Lectura:</label><select id="estadoFiltro"><option value="">Todos</option><option value="leido">Leídos</option><option value="leyendo">Leyendo</option><option value="pendiente">No leídos</option><option value="sin_registrar">Sin registrar</option></select><label><input type="checkbox" id="notesFilter"> Con anotaciones</label></div>
     <div id="bibliotecaGrid" class="biblioteca-grid"></div>
 
     <div id="globalTooltip">
@@ -77,6 +77,6 @@
         </div>
     </div>
     <!-- ===================================================================== -->
-</body>
+<dialog id="bulkDialog" aria-labelledby="bulkTitle"><h2 id="bulkTitle">Actualizar catálogo por CSV</h2><p>Exportá el catálogo completo, corregí título, autor o categoría y conservá los IDs. No se modifican estados de lectura, anotaciones, portadas ni etiquetas.</p><input id="bulkFile" type="file" accept=".csv,text/csv"><div class="bulk-actions"><button id="bulkCheck" type="button">Previsualizar</button><button id="bulkApply" type="button" disabled>Confirmar cambios</button><button id="bulkClose" type="button">Cerrar</button></div><p id="bulkStatus" role="status" aria-live="polite"></p><div id="bulkPreview"></div></dialog></body>
 
 </html>
