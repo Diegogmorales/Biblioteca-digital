@@ -70,6 +70,7 @@ export default {
         return result.meta.changes?json({mensaje:"Libro borrado"}):json({error:"Libro no encontrado"},404);
       }
       if (url.pathname.startsWith("/api/")) return json({error:"Ruta no encontrada"},404);
+      if (url.pathname==="/salas" || url.pathname==="/salas/") { url.pathname="/salas.html"; return env.ASSETS.fetch(new Request(url,request)); }
       if (url.pathname==="/3d" || url.pathname==="/3d/") { url.pathname="/biblioteca_3d.html"; return env.ASSETS.fetch(new Request(url,request)); }
       return env.ASSETS.fetch(request);
     } catch (error) {
