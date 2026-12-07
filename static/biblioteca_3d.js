@@ -462,7 +462,7 @@ function createBook(data, index, x) {
   group.rotation.z = ((index % 5) - 2) * 0.009;
   group.userData = {
     isBook: true,
-    title, author, idLibro: data.id_libro, genre: data.genero,
+    title, author, idLibro: data.id_libro, genre: data.genero, notes: data.anotacion_url,
     homePosition: group.position.clone(),
     homeRotation: group.rotation.clone(),
     targetPosition: group.position.clone(),
@@ -603,6 +603,7 @@ function setSelected(book) {
   document.getElementById('card-genre').textContent = book.userData.genre || '';
   document.getElementById('card-buy').href = 'https://www.buscalibre.com.ar/libros/search?q='+encodeURIComponent(book.userData.title)+'&afiliado=d121bda5246c64620456';
   document.getElementById('card-catalog').href = '/?libro='+encodeURIComponent(book.userData.idLibro);
+  const note=document.getElementById('card-notes');note.hidden=!book.userData.notes;if(book.userData.notes)note.href=book.userData.notes;else note.removeAttribute('href');
   card.classList.add('is-visible');
 }
 
