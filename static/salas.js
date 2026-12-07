@@ -7,7 +7,7 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){$('message').textContent='Tu navegador no admite WebGL. Podés utilizar el catálogo.';throw e;}
 renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;$('scene').append(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=true;controls.screenSpacePanning=true;controls.zoomToCursor=true;controls.zoomSpeed=.65;controls.panSpeed=.65;controls.minDistance=3.5;controls.maxDistance=45;controls.minPolarAngle=.6;controls.maxPolarAngle=1.46;controls.minAzimuthAngle=-.82;controls.maxAzimuthAngle=.82;controls.target.set(0,3,-2);
-function reset(){const aspect=innerWidth/innerHeight;const distance=Math.max(19,10.4/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*aspect));controls.maxDistance=Math.max(45,distance+8);camera.position.set(0,5.4,-4.2+distance);controls.target.set(0,3.6,-4.2);controls.update();}
+function reset(){const aspect=innerWidth/innerHeight;const lobby=$('lobby').getAttribute('aria-current')==='true';const distance=Math.max(lobby?25:19,10.4/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*aspect));controls.maxDistance=Math.max(45,distance+8);camera.position.set(0,lobby?8.2:5.4,-4.2+distance);controls.target.set(0,lobby?4.2:3.6,-4.2);controls.update();}
 reset();$('reset').onclick=reset;
 scene.add(new THREE.HemisphereLight(0xffe8ca,0x574737,1.35));
 const key=new THREE.DirectionalLight(0xffdfb1,2.1);key.position.set(-7,10,9);key.castShadow=true;key.target.position.set(0,2,-4);scene.add(key.target);Object.assign(key.shadow.camera,{left:-16,right:16,top:12,bottom:-12,near:.5,far:45});key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.035;key.shadow.bias=-.0002;key.shadow.radius=3;scene.add(key);
@@ -131,7 +131,8 @@ function renderLobby(){
  $('title').textContent='Vestíbulo central';$('subtitle').textContent=all.length+' libros · '+categories.length+' salas · '+notes.length+' con anotaciones';
  $('page').textContent='Galería '+(entrancePage+1)+' / '+count;$('prev').disabled=entrancePage===0;$('next').disabled=entrancePage===count-1;
  const visible=categories.slice(entrancePage*entranceSize,(entrancePage+1)*entranceSize);
- visible.forEach((genre,i)=>portal(genre,(i%3-1)*5.8,i<3?-5.4:-1.0,i));
+ visible.forEach((genre,i)=>{portal(genre,(i%3-1)*5.8,-5.4,i);if(i>=3){const g=room.children[room.children.length-1];g.position.y=3.9;}});
+ if(visible.length>3){box(room,17.2,.24,1.8,0,3.78,-5.1,wood);for(const x of [-8.25,-2.9,2.9,8.25])box(room,.18,3.5,.28,x,1.75,-5.3,woodVertical);}
  // Central reading table is placed in front of the entrances, accessible by raycast.
  box(room,8,.20,2.15,0,1.22,3.9,wood);
  for(const x of [-3.65,3.65])for(const z of [3.12,4.68])box(room,.20,1.13,.20,x,.56,z,woodVertical);
