@@ -143,7 +143,7 @@ function renderLobby(){
  $('title').textContent='Vestíbulo central';$('subtitle').textContent=all.length+' libros · '+categories.length+' salas · '+notes.length+' con anotaciones';
  $('page').textContent='Galería '+(entrancePage+1)+' / '+count;$('prev').disabled=entrancePage===0;$('next').disabled=entrancePage===count-1;
  const visible=categories.slice(entrancePage*entranceSize,(entrancePage+1)*entranceSize);
- visible.forEach((genre,i)=>{if(walking){const x=i<3?(i-1)*5.8:(i===3?-10.1:i===4?0:10.1);const z=i<3?-5.4:(i===4?-0.8:1.5);portal(genre,x,z,i);if(i===3||i===5){const g=room.children[room.children.length-1];g.rotation.y=i===3?Math.PI/2:-Math.PI/2;const d=doorLocations[doorLocations.length-1];d.side=i===3?-1:1;}}else{portal(genre,(i%3-1)*5.8,-5.4,i);if(i>=3){const g=room.children[room.children.length-1];g.position.y=3.9;}}});
+ visible.forEach((genre,i)=>{if(walking){const x=i<3?(i-1)*5.8:(i===3?-10.1:i===4?-10.1:10.1);const z=i<3?-5.4:(i===4?-3.0:1.5);portal(genre,x,z,i);if(i>=3){const g=room.children[room.children.length-1];g.rotation.y=i<5?Math.PI/2:-Math.PI/2;const d=doorLocations[doorLocations.length-1];d.side=i<5?-1:1;}}else{portal(genre,(i%3-1)*5.8,-5.4,i);if(i>=3){const g=room.children[room.children.length-1];g.position.y=3.9;}}});
  if(!walking&&visible.length>3){box(room,17.2,.24,1.8,0,3.78,-5.1,wood);for(const x of [-8.25,-2.9,2.9,8.25])box(room,.18,3.5,.28,x,1.75,-5.3,woodVertical);}
  if(walking)collisionBoxes.push({minX:-4.25,maxX:4.25,minZ:2.57,maxZ:5.23});
  // Central reading table is placed in front of the entrances, accessible by raycast.
@@ -163,7 +163,7 @@ function renderRoom(){
  const books=groups.get(current)||[],count=Math.max(1,Math.ceil(books.length/perPage));page=Math.max(0,Math.min(page,count-1));const items=books.slice(page*perPage,(page+1)*perPage);
  $('title').textContent=current;$('subtitle').textContent=books.length+' libros · '+books.filter(b=>b.anotacion_url).length+' con anotaciones · puntos dorados';$('page').textContent='Sector '+(page+1)+' / '+count;$('prev').disabled=page===0;$('next').disabled=page===count-1;
  const shelfCount=Math.ceil(items.length/24);for(let i=0;i<shelfCount;i++){const x=(i-(shelfCount-1)/2)*5.7;buildShelf(items.slice(i*24,i*24+24),x,-5,page*3+i+1);if(walking)collisionBoxes.push({minX:x-2.95,maxX:x+2.95,minZ:-6.1,maxZ:-3.9});}
- if(walking){const exit=box(room,3.1,3.2,.20,9.8,1.7,-4.9,portalMat);exit.userData.exit=true;hitTargets.push(exit);plaque(room,'VESTÍBULO','Regresar al vestíbulo',9.8,3.6,-4.7,3.4);doorLocations.push({exit:true,x:9.8,z:-4.9});}
+ if(walking){const exit=box(room,2.2,3.2,.20,10.1,1.7,-4.9,portalMat);exit.userData.exit=true;hitTargets.push(exit);plaque(room,'VESTÍBULO','Regresar al vestíbulo',10.1,3.6,-4.7,2.5);doorLocations.push({exit:true,x:10.1,z:-4.9});}
  const list=$('book-list');list.replaceChildren();for(const b of items){const button=document.createElement('button');button.textContent=b.titulo+' — '+(b.autor||'');button.onclick=()=>showBook(b);list.append(button);}
  for(const b of $('rooms').querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.room===current));
  renderer.shadowMap.needsUpdate=true;if(walking)walkSpawn();else reset();
