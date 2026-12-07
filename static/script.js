@@ -224,4 +224,10 @@ function construirVista(datosCubiculos) {
             modalDetails.style.display = "block";
         }
     });
+    const requested = new URLSearchParams(location.search).get('libro');
+    if(requested && /^\d+$/.test(requested)) {
+        const target = grid.querySelector('[data-id-libro="'+requested+'"]');
+        if(target) { target.scrollIntoView({block:'center'}); target.click(); }
+    }
+
 }
