@@ -8,6 +8,20 @@ export default {
         if (!env.APP_SECRET_KEY) return json({error:"Administración aún no configurada"},503);
         return authorized(request,env)?json({ok:true}):json({error:"Contraseña incorrecta"},401);
       }
+      if (url.pathname === "/api/portadas" && request.method==="GET") {
+        if (!authorized(request,env)) return json({error:"No autorizado"},401);
+        const titulo=(url.searchParams.get("titulo")||"").trim().slice(0,250), autor=(url.searchParams.get("autor")||"").trim().slice(0,150);
+        if(!titulo)return json({error:"Falta el título"},400);
+        const query=new URL("https://openlibrary.org/search.json");
+        query.searchParams.set("title",titulo);if(autor)query.searchParams.set("author",autor);
+        query.searchParams.set("limit","12");query.searchParams.set("fields","key,title,author_name,first_publish_year,cover_i,edition_key");
+        try{
+          const response=await fetch(query,{signal:AbortSignal.timeout(10000),headers:{"Accept":"application/json"}});
+          if(!response.ok)return json({error:"Open Library no está disponible ahora"},502);
+          const data=await response.json();
+          return json({resultados:(data.docs||[]).filter(d=>Number.isSafeInteger(d.cover_i)&&d.cover_i>0).map(d=>({titulo:d.title,autor:(d.author_name||[]).join(", "),anio:d.first_publish_year??null,portada:"https://covers.openlibrary.org/b/id/"+d.cover_i+"-M.jpg?default=false",fuente:typeof d.key==="string"&&/^\/works\/OL\d+W$/.test(d.key)?"https://openlibrary.org"+d.key:null}))});
+        }catch{return json({error:"No se pudo consultar Open Library"},502);}
+      }
       if (url.pathname === "/api/catalogo") {
         if (request.method === "GET") {
           const {results} = await env.DB.prepare("SELECT l.id_libro,l.titulo,l.autor,l.genero,l.fila,l.columna,l.posicion,COALESCE(m.estado,'sin_registrar') AS estado,m.anotacion_url,m.portada_url,COALESCE(m.etiquetas,'[]') AS etiquetas FROM libros l LEFT JOIN libro_metadata m ON l.id_libro=m.id_libro ORDER BY l.genero COLLATE NOCASE,l.autor COLLATE NOCASE,l.titulo COLLATE NOCASE,l.id_libro").all();
