@@ -62,7 +62,7 @@
   {
     "url": "https://unrincondeluni.blogspot.com/2026/12/juan-bautista-alberdi-coleccion.html",
     "title": "juan bautista alberdi",
-    "author": "alberdi"
+    "author": "la nacion"
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2026/12/everybody-is-wrong-about-god-james.html",
@@ -96,8 +96,8 @@
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2026/12/la-teoria-cuantica-max-planck-alberto.html",
-    "title": "la teoria cuantica",
-    "author": ""
+    "title": "max planck",
+    "author": "rba"
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2026/12/el-mundo-y-sus-demonios-carl-sagan.html",
@@ -126,8 +126,8 @@
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2026/11/el-atomo-cuantico-bohr-jaume-navarro.html",
-    "title": "el atomo cuantico",
-    "author": "navarro"
+    "title": "bohr",
+    "author": "rba"
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2026/11/regretting-motherhood-orna-donath.html",
@@ -152,7 +152,12 @@
   {
     "url": "https://unrincondeluni.blogspot.com/2026/11/rigor-mortis-richard-harris.html",
     "title": "rigor mortis",
-    "author": "harris"
+    "author": "harris",
+    "new_book": {
+      "titulo": "Rigor Mortis",
+      "autor": "Richard Harris",
+      "genero": "Sin clasificar"
+    }
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2026/11/homo-deus-breve-historia-del-manana.html",
@@ -167,7 +172,12 @@
   {
     "url": "https://unrincondeluni.blogspot.com/2026/11/los-agujeros-negros-las-fuerzas.html",
     "title": "los agujeros negros",
-    "author": ""
+    "author": "",
+    "new_book": {
+      "titulo": "Los agujeros negros",
+      "autor": "",
+      "genero": "Sin clasificar"
+    }
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2026/11/la-idolatria-del-estado-carlos-mira.html",
@@ -182,7 +192,12 @@
   {
     "url": "https://unrincondeluni.blogspot.com/2026/11/para-que-sirve-la-filosofia-dario.html",
     "title": "para que sirve la filosofia",
-    "author": "sztajnszrajber"
+    "author": "sztajnszrajber",
+    "new_book": {
+      "titulo": "¿Para qué sirve la filosofía?",
+      "autor": "Darío Sztajnszrajber",
+      "genero": "Sin clasificar"
+    }
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2026/11/el-principe-nicolas-maquiavelo.html",
@@ -242,12 +257,22 @@
   {
     "url": "https://unrincondeluni.blogspot.com/2025/07/por-que-no-soy-cristiano-bertrand.html",
     "title": "por que no soy cristiano",
-    "author": "russell"
+    "author": "russell",
+    "new_book": {
+      "titulo": "Por qué no soy cristiano",
+      "autor": "Bertrand Russell",
+      "genero": "Sin clasificar"
+    }
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2024/05/la-clave-es-la-libertad-agustin.html",
     "title": "la clave es la libertad",
-    "author": "etchebarne"
+    "author": "etchebarne",
+    "new_book": {
+      "titulo": "La clave es la libertad",
+      "autor": "Agustín Etchebarne",
+      "genero": "Sin clasificar"
+    }
   },
   {
     "url": "https://unrincondeluni.blogspot.com/2024/04/el-sueno-de-los-heroes-adolfo-bioy.html",
