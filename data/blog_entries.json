@@ -156,7 +156,7 @@
     "new_book": {
       "titulo": "Rigor Mortis",
       "autor": "Richard Harris",
-      "genero": "Sin clasificar"
+      "genero": "FILOSOFÍA CIENTÍFICA"
     }
   },
   {
@@ -174,9 +174,9 @@
     "title": "los agujeros negros",
     "author": "",
     "new_book": {
-      "titulo": "Los agujeros negros",
-      "autor": "",
-      "genero": "Sin clasificar"
+      "titulo": "Los agujeros negros. Las fuerzas extremas de la gravedad",
+      "autor": "Antxon Alberdi Odriozola",
+      "genero": "CIENCIA, FÍSICA Y EXACTAS"
     }
   },
   {
@@ -196,7 +196,7 @@
     "new_book": {
       "titulo": "¿Para qué sirve la filosofía?",
       "autor": "Darío Sztajnszrajber",
-      "genero": "Sin clasificar"
+      "genero": "FILOSOFÍA"
     }
   },
   {
@@ -261,7 +261,7 @@
     "new_book": {
       "titulo": "Por qué no soy cristiano",
       "autor": "Bertrand Russell",
-      "genero": "Sin clasificar"
+      "genero": "FILOSOFÍA"
     }
   },
   {
@@ -271,7 +271,7 @@
     "new_book": {
       "titulo": "La clave es la libertad",
       "autor": "Agustín Etchebarne",
-      "genero": "Sin clasificar"
+      "genero": "ECONOMÍA, DERECHO Y POLÍTICA"
     }
   },
   {
