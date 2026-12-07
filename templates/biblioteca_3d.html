@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#241b16;color:#ead9ba;font:15px system-ui,sans-serif}#scene-container{position:fixed;inset:0}canvas{display:block}.toolbar{position:fixed;z-index:2;top:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px;background:#23170fe8;border:1px solid #8f7350;border-radius:10px}.toolbar a,.toolbar button,.toolbar select{font:inherit;color:inherit;background:#39281d;border:1px solid #a1835c;border-radius:6px;padding:7px;text-decoration:none}.toolbar button:disabled{opacity:.4}#loading{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3}#book-card{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);max-width:min(90vw,560px);width:max-content;background:#23170ff2;border:1px solid #8f7350;border-radius:12px;padding:14px 22px;visibility:hidden;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}#book-card.is-visible{visibility:visible;opacity:1}#card-title{margin:0 0 5px;font:600 20px Georgia,serif}#card-author{margin:0}#page-info{font-size:13px}
  .toolbar{max-width:1200px;margin:auto;box-shadow:0 6px 25px #0003}.toolbar input{font:inherit;color:inherit;background:#39281d;border:1px solid #a1835c;border-radius:6px;padding:7px;min-width:120px;max-width:190px}.toolbar select{max-width:min(310px,80vw)}#book-card.is-visible{pointer-events:auto}#book-card a,#book-card button{display:inline-block;margin:8px 4px 0;padding:7px 10px;border:1px solid #a1835c;border-radius:6px;color:#ead9ba;background:#39281d;text-decoration:none;font:inherit;cursor:pointer}#card-genre{font-size:11px;letter-spacing:.1em;color:#c4ab87;margin:7px 0} @media(max-width:600px){.toolbar{font-size:12px;gap:5px;padding:7px}.toolbar select{max-width:55vw}#book-card{bottom:8px;padding:10px}#card-title{font-size:17px}}
-[hidden]{display:none!important}</style>
+[hidden]{display:none!important}#card-cover{max-height:100px;max-width:85px;object-fit:contain;float:left;margin-right:12px}#card-status{font-size:12px;margin:4px}.toolbar input[type=checkbox]{min-width:0;max-width:none}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -15,10 +15,10 @@
 <a href="/">Vista clásica</a>
 <label for="genre-filter">Categoría</label><select id="genre-filter"><option value="">Todas</option></select>
 <form id="search-form" style="display:flex;gap:5px"><input id="book-search" aria-label="Buscar título o autor" placeholder="Buscar libros…"><button type="submit">Buscar</button></form>
-<button id="prev-page" disabled>Anterior</button><button id="next-page" disabled>Siguiente</button>
+<label><input type="checkbox" id="notes-only"> Con anotaciones</label><label for="page-jump">Estante</label><select id="page-jump" aria-label="Ir a estante"></select><button id="random-shelf">Al azar</button><button id="prev-page" disabled>Anterior</button><button id="next-page" disabled>Siguiente</button>
 <span id="page-info" role="status"></span>
 </nav>
 <div id="loading" role="status">Cargando biblioteca…</div>
-<section id="book-card"><h2 id="card-title"></h2><p id="card-author"></p><p id="card-genre"></p><a id="card-notes" hidden target="_blank" rel="noopener noreferrer">Leer anotaciones ↗</a><a id="card-catalog" href="/">Ver en catálogo</a><a id="card-buy" href="#" target="_blank" rel="noopener noreferrer">BuscaLibre ↗</a><button id="card-close">Cerrar</button></section>
+<section id="book-card"><h2 id="card-title"></h2><img id="card-cover" hidden alt="Portada registrada" referrerpolicy="no-referrer"><p id="card-author"></p><p id="card-status"></p><p id="card-genre"></p><a id="card-notes" hidden target="_blank" rel="noopener noreferrer">Leer anotaciones ↗</a><a id="card-catalog" href="/">Ver en catálogo</a><a id="card-buy" href="#" target="_blank" rel="noopener noreferrer">BuscaLibre ↗</a><button id="card-close">Cerrar</button></section>
 <script type="module" src="/static/biblioteca_3d.js"></script>
 </body></html>
