@@ -76,7 +76,7 @@ function construirVista(datosCubiculos) {
     filtroGenero.replaceChildren(new Option('Todas las categorías','todos'));
     for(const g of [...generos].sort((a,b)=>a.localeCompare(b,'es'))) filtroGenero.add(new Option(g,g));
     const estadoFiltro=document.getElementById('estadoFiltro'), notesFilter=document.getElementById('notesFilter');
-    const estados={sin_registrar:'Sin registrar',pendiente:'Pendiente',leyendo:'Leyendo',leido:'Leído'};
+    const estados={sin_registrar:'Sin registrar',pendiente:'No leído',leyendo:'Leyendo',leido:'Leído'};
     const byId=new Map(libros.map(b=>[String(b.id_libro),b]));
     const stats=document.getElementById('libraryStats');
     for(const [value,label] of [[libros.length,'Libros'],[generos.size,'Categorías'],[libros.filter(b=>b.estado==='leido').length,'Lecturas registradas'],[libros.filter(b=>b.anotacion_url).length,'Con anotaciones']]){
