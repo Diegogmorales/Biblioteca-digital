@@ -421,7 +421,7 @@ function setSelected(book) {
 
   cardTitle.textContent = book.userData.title;
   cardAuthor.textContent = book.userData.author;
-  document.getElementById('card-status').textContent=({leido:'Leído',leyendo:'Leyendo',pendiente:'Pendiente',sin_registrar:'Sin registrar'})[book.userData.status]||'Sin registrar';
+  document.getElementById('card-status').textContent=({leido:'Leído',leyendo:'Leyendo',pendiente:'No leído',sin_registrar:'Sin registrar'})[book.userData.status]||'Sin registrar';
   const cover=document.getElementById('card-cover');cover.hidden=!book.userData.cover;cover.onerror=()=>cover.hidden=true;if(book.userData.cover)cover.src=book.userData.cover;else cover.removeAttribute('src');
   document.getElementById('card-genre').textContent = book.userData.genre || '';
   document.getElementById('card-buy').href = 'https://www.buscalibre.com.ar/libros/search?q='+encodeURIComponent(book.userData.title)+'&afiliado=d121bda5246c64620456';
