@@ -7,17 +7,10 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>Mi Biblioteca</h1>
-    <div style="text-align: center; margin: -10px 0 22px;">
-        <a href="/3d" class="boton-accion-link" style="display: inline-block; text-decoration: none;">Entrar a la biblioteca 3D</a>
-    </div>
-    <div class="admin-login-container">
-    <button id="adminLoginBtn">🔒 Admin</button>
-</div>
-
+    <header class="library-header"><div><p class="eyebrow">UN RINCÓN DEL UNIVERSO</p><h1>Mi biblioteca</h1><p class="intro">Una colección personal de libros e ideas.</p></div><nav class="header-nav"><a href="https://unrincondeluni.blogspot.com/">Anotaciones ↗</a><a href="/3d" class="boton-accion-link">Explorar en 3D →</a><button id="adminLoginBtn">Admin</button></nav></header>
     <div class="controles-superiores">
         <div class="controles-busqueda">
-            <input type="text" id="campoBusqueda" placeholder="Buscar...">
+            <input type="text" id="campoBusqueda" placeholder="Buscar por título o autor…" aria-label="Buscar libros">
             <button id="botonBuscar">Buscar</button>
             <button id="botonLimpiarBusqueda">Limpiar</button>
         </div>
@@ -26,13 +19,13 @@
             <select id="filtroGenero"><option value="todos">Todos</option></select>
         </div>
         <!-- LÍNEA NUEVA AÑADIDA: -->
-        <button id="abrirModalBtn" class="boton-accion">Añadir Libro</button>
+        <button id="abrirModalBtn" style="display:none" class="boton-accion">Añadir Libro</button>
     </div>
 
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
         <label for="modoVista">Vista:</label>
-        <select id="modoVista"><option value="estanterias">Estanterías</option><option value="catalogo">Catálogo</option></select>
-        <span id="cantidadLibros" role="status"></span>
+        <select id="modoVista"><option value="catalogo" selected>Catálogo</option><option value="estanterias">Estanterías</option></select>
+        <span id="cantidadLibros" role="status"></span><label for="ordenLibros">Orden:</label><select id="ordenLibros"><option value="autor">Autor</option><option value="titulo">Título</option><option value="reciente">Últimas incorporaciones (ID)</option></select>
     </div>
     <div id="bibliotecaGrid" class="biblioteca-grid"></div>
 
@@ -72,11 +65,11 @@
         <div class="modal-contenido">
             <span id="cerrarDetailsModalBtn" class="modal-cerrar">×</span>
             <h2 id="modalTituloLibro">Título del Libro</h2>
-            <h3 id="modalAutorLibro" style="font-style: italic; color: #555; margin-top: -10px;">Autor</h3>
+            <h3 id="modalAutorLibro">Autor</h3><p id="modalGeneroLibro" class="eyebrow"></p>
             
             <div class="modal-acciones">
                 <!-- Los botones de acción irán aquí -->
-                <a id="btnBuscaLibre" href="#" target="_blank" class="boton-accion-link">Buscar en BuscaLibre</a>
+                <a id="btnBuscaLibre" href="#" target="_blank" rel="noopener noreferrer" class="boton-accion-link">Buscar en BuscaLibre</a>
                 <button id="btnBorrarLibro" class="boton-accion-peligro">Borrar Libro</button>
             </div>
         </div>
