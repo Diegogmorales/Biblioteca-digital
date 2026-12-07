@@ -179,3 +179,27 @@ body{font-family:sans-serif;margin:0;padding:20px;background-color:#f4f4f4}h1{ma
 .modo-catalogo.busqueda-activa .libro-lomo.resaltado {transform:none;box-shadow:none}
 .biblioteca-grid [hidden] {display:none!important}
 @media(max-width:600px){.controles-busqueda{flex-wrap:wrap}.modal-acciones{flex-wrap:wrap}}
+
+/* Editorial visual system */
+:root{color-scheme:light;--paper:#f7f3ea;--ink:#332a23;--muted:#77695b;--line:#ded4c4;--accent:#35594f}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;margin:0 auto;max-width:1500px;padding:clamp(16px,4vw,52px)}
+.library-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:25px;margin-bottom:24px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--muted);margin:0 0 8px}
+h1{font:500 clamp(36px,5vw,64px)/1.05 Georgia,serif;margin:0}.intro{color:var(--muted);margin:10px 0 0}
+.header-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.header-nav a{color:var(--accent);text-decoration:none}.header-nav .boton-accion-link{color:white}
+button,input,select{font:inherit}button,select,input{border:1px solid var(--line);border-radius:7px;padding:9px 12px;background:#fffdf8;color:var(--ink)}button{cursor:pointer}button:hover{filter:brightness(.97)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a88a52;outline-offset:2px}
+#adminLoginBtn{background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 12px}
+.boton-accion-link,.boton-accion{background:var(--accent);color:white;border-radius:7px}.boton-accion-link:hover,.boton-accion:hover{background:#28463d}
+.controles-superiores{gap:12px;justify-content:space-between;margin:0 0 14px}.controles-busqueda{flex:1;min-width:0;flex-wrap:wrap}.controles-busqueda input{flex:1;min-width:150px;max-width:480px}.controles-filtro{max-width:100%}.controles-filtro select{max-width:min(360px,75vw)}
+#cantidadLibros{color:var(--muted);margin-right:auto}
+.biblioteca-grid.biblioteca-grid{display:block;border:0;background:transparent;padding:0;overflow:visible}
+.category-section{margin:28px 0 36px}.category-section h2{font:600 19px/1.4 Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:9px;margin:0 0 14px;text-transform:none}
+.category-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px}
+.biblioteca-grid .libro-lomo{width:100%;height:auto;min-height:112px;margin:0;border:1px solid var(--line);border-left:5px solid var(--book-color);border-radius:8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;text-align:left;padding:14px;background:#fffdf8;color:var(--ink)!important;font-size:15px;box-shadow:0 2px 5px #332a2309;transition:transform .15s}
+.biblioteca-grid .libro-lomo:hover{transform:translateY(-2px);border-color:var(--book-color);opacity:1}
+.biblioteca-grid .libro-lomo .texto-lomo{font:600 17px/1.25 Georgia,serif;transform:none;white-space:normal;overflow-wrap:anywhere}.book-author{font-size:12px;color:var(--muted)}
+.modo-estantes .category-books{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;padding:15px;background:#e9dfcf;border-bottom:8px solid #8e6849;border-radius:6px}
+.modo-estantes .libro-lomo{width:34px;height:164px;min-height:0;padding:5px 0;align-items:center;justify-content:center;background:var(--book-color);color:#fff4dd!important;border:1px solid #0003;border-radius:3px;overflow:hidden}
+.modo-estantes .libro-lomo .texto-lomo{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;white-space:nowrap;max-height:150px;overflow:hidden;text-overflow:ellipsis}.modo-estantes .book-author{display:none}
+.modal-contenido{background:#fffdf8;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0003}.modal-contenido h2{font:600 28px Georgia,serif}.modal-contenido h3{color:var(--muted);font-size:15px}.empty-state{padding:30px;color:var(--muted)}
+@media(max-width:600px){.header-nav{gap:10px}.category-books{grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr))}.controles-filtro select{max-width:70vw}}
