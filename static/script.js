@@ -34,7 +34,7 @@ function agruparLibros(libros) {
     const resultado = {};
     let i = 0;
     for (const [genero, lista] of [...grupos].sort(([a], [b]) => a.localeCompare(b, 'es'))) {
-        lista.sort((a,b) => (a.autor || '').localeCompare(b.autor || '', 'es') || a.titulo.localeCompare(b.titulo, 'es'));
+        lista.sort(globalThis.LibraryAuthors.compareBooks);
         for (let j = 0; j < lista.length; j += 12) {
             resultado[String(i++)] = {genero, libros: lista.slice(j,j+12)};
         }
@@ -159,14 +159,27 @@ function construirVista(datosCubiculos) {
         catch(e){resetBulk();bulkStatus.textContent=e.message;setBulkBusy(false);}
     };
 
+    const authorApi=globalThis.LibraryAuthors, authorIndex=new Map();
+    for(const book of libros)for(const author of authorApi.authors(book.autor)){if(!authorIndex.has(author))authorIndex.set(author,[]);authorIndex.get(author).push(book);}
+    let selectedAuthor='';
+    const directory=document.getElementById('authorDirectory'), toggleAuthors=document.getElementById('toggleAuthors'), authorSearch=document.getElementById('authorSearch'), authorList=document.getElementById('authorList');
+    function showAuthors(){
+        const term=normalizar(authorSearch.value.trim());const names=[...authorIndex.keys()].filter(a=>normalizar(a).includes(term)).sort(authorApi.compareNames);
+        authorList.replaceChildren();document.getElementById('authorCount').textContent=names.length+' autores de '+authorIndex.size;
+        let letter='';
+        for(const name of names){const initial=authorApi.key(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').charAt(0).toUpperCase();if(initial!==letter){letter=initial;const heading=document.createElement('h3');heading.textContent=letter;authorList.append(heading);}const btn=document.createElement('button');btn.type='button';btn.textContent=name+' · '+authorIndex.get(name).length;btn.onclick=()=>{selectedAuthor=name;campoBusqueda.value='';filtroGenero.value='todos';estadoFiltro.value='';notesFilter.checked=false;directory.hidden=true;toggleAuthors.setAttribute('aria-expanded','false');render();};authorList.append(btn);}
+    }
+    toggleAuthors.onclick=()=>{directory.hidden=!directory.hidden;toggleAuthors.setAttribute('aria-expanded',String(!directory.hidden));if(!directory.hidden)showAuthors();};
+    authorSearch.oninput=showAuthors;
+    document.getElementById('clearAuthor').onclick=()=>{selectedAuthor='';render();directory.hidden=false;toggleAuthors.setAttribute('aria-expanded','true');showAuthors();};
     let visible=[];
     estadoFiltro.addEventListener('change',render);notesFilter.addEventListener('change',render);
     document.getElementById('randomBook').onclick=()=>{if(visible.length){const b=visible[Math.floor(Math.random()*visible.length)];grid.querySelector('[data-id-libro="'+b.id_libro+'"]')?.click();}};
     function render(){
         const term = normalizar(campoBusqueda.value.trim());
-        const filtered=libros.filter(b=>(filtroGenero.value==='todos'||b.genero===filtroGenero.value)&&normalizar(b.titulo+' '+(b.autor||'')+' '+(b.etiquetas||[]).join(' ')).includes(term)&&(!estadoFiltro.value||(b.estado||'sin_registrar')===estadoFiltro.value)&&(!notesFilter.checked||b.anotacion_url));
+        document.getElementById('authorActive').hidden=!selectedAuthor;document.getElementById('authorActiveName').textContent=selectedAuthor;const filtered=libros.filter(b=>(!selectedAuthor||authorApi.authors(b.autor).includes(selectedAuthor))&&(filtroGenero.value==='todos'||b.genero===filtroGenero.value)&&normalizar(b.titulo+' '+(b.autor||'')+' '+(b.etiquetas||[]).join(' ')).includes(term)&&(!estadoFiltro.value||(b.estado||'sin_registrar')===estadoFiltro.value)&&(!notesFilter.checked||b.anotacion_url));
         visible=filtered;
-        const compare=(a,b)=>orden.value==='reciente'?b.id_libro-a.id_libro:(orden.value==='titulo'?a.titulo.localeCompare(b.titulo,'es'):(a.autor||'').localeCompare(b.autor||'','es'))||a.titulo.localeCompare(b.titulo,'es');
+        const compare=(a,b)=>orden.value==='reciente'?b.id_libro-a.id_libro:(orden.value==='titulo'?a.titulo.localeCompare(b.titulo,'es'):authorApi.compareBooks(a,b))||a.titulo.localeCompare(b.titulo,'es');
         const groups=new Map();
         for(const book of filtered){const g=book.genero||'Sin clasificar';if(!groups.has(g))groups.set(g,[]);groups.get(g).push(book);}
         grid.replaceChildren();
@@ -211,7 +224,7 @@ function construirVista(datosCubiculos) {
     // LÓGICA DE BÚSQUEDA Y FILTRO
     campoBusqueda.addEventListener('input',render);
     btnBuscar.addEventListener('click',render);
-    btnLimpiar.addEventListener('click',()=>{campoBusqueda.value='';filtroGenero.value='todos';estadoFiltro.value='';notesFilter.checked=false;render();});
+    btnLimpiar.addEventListener('click',()=>{selectedAuthor='';campoBusqueda.value='';filtroGenero.value='todos';estadoFiltro.value='';notesFilter.checked=false;render();});
     filtroGenero.addEventListener('change',render);
 
     // LÓGICA DE TOOLTIP (SOLO PARA NO-TÁCTILES)
