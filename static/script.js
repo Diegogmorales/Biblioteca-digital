@@ -66,78 +66,44 @@ function construirVista(datosCubiculos) {
     const btnBuscaLibre = document.getElementById('btnBuscaLibre');
     const btnBorrar = document.getElementById('btnBorrarLibro');
 
-    const todosLosLomos = [];
-    const todosLosCubiculosDivs = {};
-    const layout = [Object.keys(datosCubiculos)];
-    const colores = ['#FFADAD', '#FFD6A5', '#FDFFB6', '#CAFFBF', '#9BF6FF', '#A0C4FF', '#BDB2FF', '#FFC6FF'];
-    const getRandomColor = () => colores[Math.floor(Math.random() * colores.length)];
-    const truncarTitulo = (titulo, max = 22) => titulo.length > max ? titulo.substring(0, max - 3) + "..." : titulo;
-
-    // INICIALIZACIÓN DE LA VISTA
-    btnOpenAdd.style.display = 'none'; // Ocultar botón por defecto
-
-    const generos = new Set(Object.values(datosCubiculos).map(data => data.genero));
-    filtroGenero.innerHTML = '<option value="todos">Todos los Géneros</option>';
-    [...generos].sort().forEach(g => {
-        const opcion = document.createElement('option');
-        opcion.value = g;
-        opcion.textContent = g;
-        filtroGenero.appendChild(opcion);
-    });
-
-    grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(290px, 1fr))';
-    grid.innerHTML = '';
-    layout.forEach((fila, r) => {
-        fila.forEach((celda, c) => {
-            const clave = celda;
-            const cubiculoDiv = document.createElement('div');
-            cubiculoDiv.className = 'cubiculo';
-            todosLosCubiculosDivs[clave] = cubiculoDiv;
-            if (celda !== undefined) {
-                const datosCubiculo = datosCubiculos[clave];
-                if (datosCubiculo && datosCubiculo.libros) {
-                    cubiculoDiv.dataset.genero = datosCubiculo.genero;
-                    cubiculoDiv.style.position = 'relative';
-                    cubiculoDiv.style.paddingTop = '28px';
-                    const etiqueta = document.createElement('strong');
-                    etiqueta.textContent = datosCubiculo.genero;
-                    etiqueta.style.cssText = 'position:absolute;top:5px;left:8px;font-size:13px';
-                    cubiculoDiv.appendChild(etiqueta);
-                    datosCubiculo.libros.forEach(libro => {
-                        const lomoDiv = document.createElement('div');
-                        lomoDiv.className = 'libro-lomo';
-                        lomoDiv.tabIndex = 0;
-                        lomoDiv.setAttribute('role','button');
-                        lomoDiv.setAttribute('aria-label', libro.titulo + ' — ' + (libro.autor || ''));
-                        lomoDiv.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lomoDiv.click(); } });
-                        lomoDiv.style.backgroundColor = colores[libro.id_libro % colores.length];
-                        const texto = document.createElement('span');
-                        texto.className = 'texto-lomo';
-                        texto.textContent = truncarTitulo(libro.titulo);
-                        lomoDiv.appendChild(texto);
-                        lomoDiv.dataset.idLibro = libro.id_libro;
-                        lomoDiv.dataset.titulo = libro.titulo;
-                        lomoDiv.dataset.autor = libro.autor || 'Desconocido';
-                        cubiculoDiv.appendChild(lomoDiv);
-                        todosLosLomos.push(lomoDiv);
-                    });
-                } else { cubiculoDiv.classList.add('vacio'); }
-            } else { cubiculoDiv.classList.add('vacio'); }
-            grid.appendChild(cubiculoDiv);
-        });
-    });
-
+    const libros = Object.values(datosCubiculos).flatMap(g => g.libros);
+    const generos = new Set(libros.map(b => b.genero || 'Sin clasificar'));
     const modoVista = document.getElementById('modoVista');
+    const orden = document.getElementById('ordenLibros');
     const cantidad = document.getElementById('cantidadLibros');
-    cantidad.textContent = todosLosLomos.length + ' libros';
-    modoVista.addEventListener('change', () => {
-        grid.classList.toggle('modo-catalogo', modoVista.value === 'catalogo');
-        for (const lomo of todosLosLomos) {
-            lomo.querySelector('.texto-lomo').textContent = modoVista.value === 'catalogo'
-                ? lomo.dataset.titulo + ' — ' + lomo.dataset.autor : truncarTitulo(lomo.dataset.titulo);
+    const normalizar = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const colores = ['#35594f','#77483c','#4b586c','#77633e','#62536b','#426c70'];
+    filtroGenero.replaceChildren(new Option('Todas las categorías','todos'));
+    for(const g of [...generos].sort((a,b)=>a.localeCompare(b,'es'))) filtroGenero.add(new Option(g,g));
+    function render(){
+        const term = normalizar(campoBusqueda.value.trim());
+        const filtered=libros.filter(b=>(filtroGenero.value==='todos'||b.genero===filtroGenero.value)&&normalizar(b.titulo+' '+(b.autor||'')).includes(term));
+        const compare=(a,b)=>orden.value==='reciente'?b.id_libro-a.id_libro:(orden.value==='titulo'?a.titulo.localeCompare(b.titulo,'es'):(a.autor||'').localeCompare(b.autor||'','es'))||a.titulo.localeCompare(b.titulo,'es');
+        const groups=new Map();
+        for(const book of filtered){const g=book.genero||'Sin clasificar';if(!groups.has(g))groups.set(g,[]);groups.get(g).push(book);}
+        grid.replaceChildren();
+        grid.className='biblioteca-grid '+(modoVista.value==='catalogo'?'modo-catalogo':'modo-estantes');
+        cantidad.textContent=filtered.length+' de '+libros.length+' libros';
+        for(const [genre,items] of [...groups].sort(([a],[b])=>a.localeCompare(b,'es'))){
+            const section=document.createElement('section');section.className='category-section';
+            const heading=document.createElement('h2');heading.textContent=genre+' · '+items.length;section.append(heading);
+            const shelf=document.createElement('div');shelf.className='category-books';section.append(shelf);
+            for(const b of items.sort(compare)){
+                const card=document.createElement('button');card.type='button';card.className='libro-lomo';
+                card.style.setProperty('--book-color',colores[b.id_libro%colores.length]);
+                card.dataset.idLibro=b.id_libro;card.dataset.titulo=b.titulo;card.dataset.autor=b.autor||'Autor no registrado';card.dataset.genero=genre;
+                card.setAttribute('aria-label',b.titulo+' — '+card.dataset.autor);
+                const title=document.createElement('span');title.className='texto-lomo';title.textContent=b.titulo;
+                const author=document.createElement('span');author.className='book-author';author.textContent=card.dataset.autor;
+                card.append(title,author);shelf.append(card);
+            }
+            grid.append(section);
         }
-        gestionarBusqueda();
-    });
+        if(!filtered.length){const msg=document.createElement('p');msg.className='empty-state';msg.textContent='No encontramos libros con esos criterios.';grid.append(msg);}
+    }
+    btnOpenAdd.style.display='none';
+    modoVista.addEventListener('change',render);orden.addEventListener('change',render);
+    render();
 
     // LÓGICA DE LOGIN ADMIN
     adminLoginBtn.addEventListener('click', () => {
@@ -151,37 +117,11 @@ function construirVista(datosCubiculos) {
     });
 
     // LÓGICA DE BÚSQUEDA Y FILTRO
-    const gestionarBusqueda = () => {
-        const termino = campoBusqueda.value.toLowerCase().trim();
-        grid.classList.toggle('busqueda-activa', !!termino);
-        todosLosLomos.forEach(lomo => {
-            const cubiculoPadre = lomo.parentElement;
-            let resalta = false;
-            if (!cubiculoPadre.classList.contains('atenuado') && termino) {
-                const titulo = lomo.dataset.titulo.toLowerCase();
-                const autor = lomo.dataset.autor.toLowerCase();
-                if (titulo.includes(termino) || autor.includes(termino)) resalta = true;
-            }
-            lomo.classList.toggle('resaltado', resalta);
-            lomo.hidden = modoVista.value === 'catalogo' && (!!termino && !resalta || cubiculoPadre.classList.contains('atenuado'));
-        });
-        for (const div of Object.values(todosLosCubiculosDivs)) {
-            div.hidden = modoVista.value === 'catalogo' && ![...div.querySelectorAll('.libro-lomo')].some(l => !l.hidden);
-        }
-        cantidad.textContent = todosLosLomos.filter(l => !l.parentElement.classList.contains('atenuado') && (!termino || l.classList.contains('resaltado'))).length + ' de ' + todosLosLomos.length + ' libros';
-    };
-    const gestionarFiltro = () => {
-        const generoSel = filtroGenero.value;
-        Object.values(todosLosCubiculosDivs).forEach(div => {
-            div.classList.toggle('atenuado', generoSel !== 'todos' && div.dataset.genero !== generoSel);
-        });
-        gestionarBusqueda();
-    };
-    btnBuscar.addEventListener('click', gestionarBusqueda);
-    campoBusqueda.addEventListener('keypress', e => { if (e.key === 'Enter') gestionarBusqueda(); });
-    btnLimpiar.addEventListener('click', () => { campoBusqueda.value = ''; gestionarBusqueda(); });
-    filtroGenero.addEventListener('change', gestionarFiltro);
-    
+    campoBusqueda.addEventListener('input',render);
+    btnBuscar.addEventListener('click',render);
+    btnLimpiar.addEventListener('click',()=>{campoBusqueda.value='';filtroGenero.value='todos';render();});
+    filtroGenero.addEventListener('change',render);
+
     // LÓGICA DE TOOLTIP (SOLO PARA NO-TÁCTILES)
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (!isTouchDevice) {
@@ -256,6 +196,7 @@ function construirVista(datosCubiculos) {
             const titulo = lomo.dataset.titulo;
             modalTitulo.textContent = titulo;
             modalAutor.textContent = lomo.dataset.autor;
+            document.getElementById('modalGeneroLibro').textContent = lomo.dataset.genero;
             
             btnBorrar.style.display = esAdmin ? 'inline-block' : 'none';
 
