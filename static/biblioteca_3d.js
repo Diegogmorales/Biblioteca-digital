@@ -631,6 +631,7 @@ function animate() {
   const targetY = cameraHome.y + pointerNDC.y * 0.18;
   camera.position.x += (targetX - camera.position.x) * speed * 0.6;
   camera.position.y += (targetY - camera.position.y) * speed * 0.6;
+  camera.position.z+=(zoomDistance-camera.position.z)*speed;
   camera.lookAt(0, 0.15, 0);
 
   renderer.render(scene,camera);
