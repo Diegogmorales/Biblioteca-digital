@@ -234,6 +234,27 @@ function construirVista(datosCubiculos) {
             document.getElementById('editEstado').value=b.estado||'sin_registrar';
             document.getElementById('editNotas').value=b.anotacion_url||'';
             document.getElementById('editPortada').value=b.portada_url||'';
+            const results=document.getElementById('coverResults'), status=document.getElementById('coverSearchStatus'), find=document.getElementById('findCover');
+            results.replaceChildren();status.textContent='';find.disabled=false;
+            find.onclick=async()=>{
+                const query=new URLSearchParams({titulo:document.getElementById('editTitulo').value,autor:document.getElementById('editAutor').value});
+                find.disabled=true;results.replaceChildren();status.textContent='Buscando posibles portadas…';
+                const current=Symbol();find.searchToken=current;
+                try{
+                    const res=await fetch('/api/portadas?'+query,{headers:{'X-API-KEY':claveSecreta}});
+                    const data=await res.json();if(find.searchToken!==current)return;if(!res.ok)throw Error(data.error);
+                    status.textContent=data.resultados.length?'Seleccioná una portada solo si corresponde a tu edición. El año indicado corresponde a la obra.':'No se encontraron portadas. Probá otro título o autor.';
+                    for(const candidate of data.resultados){
+                        const item=document.createElement('div'), img=document.createElement('img'), title=document.createElement('span'), choose=document.createElement('button');
+                        img.src=candidate.portada;img.alt='Posible portada de '+candidate.titulo;img.loading='lazy';img.referrerPolicy='no-referrer';
+                        title.textContent=[candidate.titulo,candidate.autor,candidate.anio].filter(Boolean).join(' · ');
+                        choose.type='button';choose.textContent='Elegir';choose.onclick=()=>{document.getElementById('editPortada').value=candidate.portada;status.textContent='Portada seleccionada. Guardá la ficha para confirmar.';};
+                        img.onerror=()=>{choose.disabled=true;img.hidden=true;};
+                        item.append(img,title,choose);if(candidate.fuente){const a=document.createElement('a');a.href=candidate.fuente;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ver obra';item.append(a);}results.append(item);
+                    }
+                }catch(err){if(find.searchToken===current)status.textContent=err.message;}finally{if(find.searchToken===current)find.disabled=false;}
+            };
+            find.searchToken=null;
             document.getElementById('editEtiquetas').value=(b.etiquetas||[]).join(', ');
             mf.onsubmit=async e=>{e.preventDefault();try{const res=await fetch('/api/libros/'+idLibro,{method:'PATCH',headers:{'Content-Type':'application/json','X-API-KEY':claveSecreta},body:JSON.stringify({titulo:document.getElementById('editTitulo').value,autor:document.getElementById('editAutor').value,genero:document.getElementById('editGenero').value,estado:document.getElementById('editEstado').value,anotacion_url:document.getElementById('editNotas').value,portada_url:document.getElementById('editPortada').value,etiquetas:document.getElementById('editEtiquetas').value.split(',').map(t=>t.trim()).filter(Boolean)})});if(!res.ok)throw Error((await res.json()).error);location.href='/?libro='+idLibro;}catch(err){alert(err.message);}};
             btnBorrar.style.display = esAdmin ? 'inline-block' : 'none';
