@@ -35,6 +35,22 @@ jobs:
       - run: node --input-type=module --check < worker/index.js
       - run: npx --yes wrangler@4 d1 execute biblioteca-dev --local --file=catalog-import.sql
       - run: npx --yes wrangler@4 d1 execute biblioteca-dev --local --file=blog-import.sql
+      - name: Smoke test HTTP routes
+        shell: bash
+        run: |
+          npx --yes wrangler@4 dev --local --port 8787 > /tmp/biblioteca-wrangler.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true; cat /tmp/biblioteca-wrangler.log' EXIT
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:8787/ -o /tmp/biblioteca-index.html; then break; fi
+            sleep 1
+          done
+          curl -fsSL --max-redirs 2 --max-time 10 http://127.0.0.1:8787/salas -o /tmp/biblioteca-salas.html
+          grep -q 'Biblioteca por salas' /tmp/biblioteca-salas.html
+          curl -fsSL --max-redirs 2 --max-time 10 'http://127.0.0.1:8787/3d?libro=1' -o /tmp/biblioteca-3d.html
+          grep -q 'genre-filter' /tmp/biblioteca-3d.html
+          curl -fsS --max-time 10 http://127.0.0.1:8787/static/salas.js -o /tmp/biblioteca-salas.js
+          grep -q 'OrbitControls' /tmp/biblioteca-salas.js
       - run: npx --yes wrangler@4 deploy --dry-run
       - uses: actions/upload-artifact@v4
         with:
