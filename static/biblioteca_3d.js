@@ -715,14 +715,30 @@ async function initBooks() {
     const onlyNotes=document.getElementById('notes-only');onlyNotes.checked=params.get('notas')==='1';
     if(onlyNotes.checked)dataBooks=dataBooks.filter(b=>b.anotacion_url);
     if(input.value.trim()) dataBooks=dataBooks.filter(b=>norm(b.titulo+' '+(b.autor||'')).includes(norm(input.value.trim())));
-    dataBooks.sort((a,b)=>(a.genero||'').localeCompare(b.genero||'','es')||(a.autor||'').localeCompare(b.autor||'','es')||a.titulo.localeCompare(b.titulo,'es'));
-    const totalPages = Math.max(1,Math.ceil(dataBooks.length / 12));
-    const requested=params.get('libro');const requestedIndex=dataBooks.findIndex(b=>String(b.id_libro)===requested);
-    const page = requestedIndex>=0?Math.floor(requestedIndex/12)+1:Math.max(1, Math.min(totalPages, Number.parseInt(params.get('pagina'),10) || 1));
-    const navigate = (p,g) => { const q = new URLSearchParams({pagina:String(p)}); if(g) q.set('genero',g); if(onlyNotes.checked)q.set('notas','1'); if(input.value.trim()) q.set('q',input.value.trim()); location.search = q.toString(); };
+    const layout=document.getElementById('shelf-layout');
+    layout.value=['temas','autores','titulos'].includes(params.get('orden'))?params.get('orden'):'temas';
+    const cmp=(a,b)=>String(a||'').localeCompare(String(b||''),'es');
+    const authorTitle=(a,b)=>cmp(a.autor,b.autor)||cmp(a.titulo,b.titulo)||a.id_libro-b.id_libro;
+    const shelves=[];
+    const chunk=(items,label)=>{for(let i=0;i<items.length;i+=12)shelves.push({items:items.slice(i,i+12),label});};
+    if(layout.value==='temas'){
+        const groups=new Map();
+        for(const book of dataBooks){const genre=book.genero||'Sin clasificar';if(!groups.has(genre))groups.set(genre,[]);groups.get(genre).push(book);}
+        for(const [genre,items] of [...groups].sort(([a],[b])=>cmp(a,b)))chunk(items.sort(authorTitle),genre);
+    }else{
+        dataBooks.sort(layout.value==='autores'?authorTitle:(a,b)=>cmp(a.titulo,b.titulo)||authorTitle(a,b));
+        chunk(dataBooks,layout.value==='autores'?'Orden alfabético por autor':'Orden alfabético por título');
+    }
+    if(!shelves.length)shelves.push({items:[],label:'Sin resultados'});
+    const totalPages=shelves.length;
+    const requested=params.get('libro');
+    const requestedPage=shelves.findIndex(s=>s.items.some(b=>String(b.id_libro)===requested));
+    const page=requestedPage>=0?requestedPage+1:Math.max(1,Math.min(totalPages,Number.parseInt(params.get('pagina'),10)||1));
+    const navigate=(p,g)=>{const q=new URLSearchParams({pagina:String(p),orden:layout.value});if(g)q.set('genero',g);if(onlyNotes.checked)q.set('notas','1');if(input.value.trim())q.set('q',input.value.trim());location.search=q.toString();};
+    layout.onchange=()=>navigate(1,select.value);
     select.onchange = () => navigate(1,select.value);
     onlyNotes.onchange=()=>navigate(1,select.value);
-    const jump=document.getElementById('page-jump');for(let i=1;i<=totalPages;i++)jump.add(new Option(String(i),String(i)));jump.value=String(page);jump.onchange=()=>navigate(Number(jump.value),select.value);
+    const jump=document.getElementById('page-jump');for(let i=1;i<=totalPages;i++)jump.add(new Option(i+' · '+shelves[i-1].label,String(i)));jump.value=String(page);jump.onchange=()=>navigate(Number(jump.value),select.value);
     document.getElementById('random-shelf').onclick=()=>navigate(Math.floor(Math.random()*totalPages)+1,select.value);
     document.getElementById('search-form').onsubmit=e=>{e.preventDefault();navigate(1,select.value);};
     document.getElementById('card-close').onclick=()=>setSelected(null);
@@ -732,7 +748,8 @@ async function initBooks() {
     document.getElementById('prev-page').onclick = () => navigate(page-1,select.value);
     document.getElementById('next-page').onclick = () => navigate(page+1,select.value);
     document.getElementById('page-info').textContent = 'Estante ' + page + ' de ' + totalPages + ' · ' + dataBooks.length + ' libros';
-    dataBooks = dataBooks.slice((page-1)*12,page*12);
+    document.getElementById('shelf-topic').textContent=shelves[page-1].label;
+    dataBooks=shelves[page-1].items;
 
     loading.textContent = `Armando ${dataBooks.length} libros…`;
 
@@ -748,7 +765,7 @@ async function initBooks() {
       x += widths[i]/2 + gap;
     });
 
-    if(requestedIndex>=0){const target=books.find(b=>String(b.userData.idLibro)===requested);if(target)setSelected(target);}
+    if(requestedPage>=0){const target=books.find(b=>String(b.userData.idLibro)===requested);if(target)setSelected(target);}
     if(dataBooks.length) loading.style.display = 'none'; else loading.textContent='No hay libros con esos criterios';
   } catch (err) {
     clearTimeout(timeoutId);
