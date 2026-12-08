@@ -15,20 +15,20 @@
             <button id="botonLimpiarBusqueda">Limpiar</button>
         </div>
         <div class="controles-filtro">
-            <label for="filtroGenero">Filtrar:</label>
+            <label for="filtroGenero">Categoría:</label>
             <select id="filtroGenero"><option value="todos">Todos</option></select>
         </div>
         <!-- LÍNEA NUEVA AÑADIDA: -->
         <button id="abrirModalBtn" style="display:none" class="boton-accion">Añadir Libro</button>
     </div>
 
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
-        <label for="modoVista">Vista:</label>
-        <select id="modoVista"><option value="catalogo" selected>Catálogo</option><option value="portadas">Portadas</option><option value="estanterias">Estanterías</option></select>
-        <span id="cantidadLibros" role="status"></span><label for="ordenLibros">Orden:</label><select id="ordenLibros"><option value="autor">Apellido del autor</option><option value="titulo">Título</option><option value="reciente">Últimas incorporaciones (ID)</option></select>
+    <div class="view-order-controls">
+        <div class="view-field"><label for="modoVista">Vista:</label>
+        <select id="modoVista"><option value="catalogo" selected>Catálogo</option><option value="portadas">Portadas</option><option value="estanterias">Estanterías</option></select></div>
+        <span id="cantidadLibros" role="status"></span><div class="order-field"><label for="ordenLibros">Orden:</label><select id="ordenLibros"><option value="autor">Apellido del autor</option><option value="titulo">Título</option><option value="reciente">Últimas incorporaciones (ID)</option></select></div>
     </div>
     <section id="libraryStats" class="library-stats" aria-label="Estadísticas de la colección"></section>
-    <div class="explore-tools"><button id="importCatalog" hidden>Importar correcciones (CSV)</button><button id="toggleAuthors" aria-expanded="false">Índice de autores</button><button id="exportCatalog">Exportar catálogo (CSV)</button><button id="randomBook">Descubrir un libro al azar</button><label for="estadoFiltro">Lectura:</label><select id="estadoFiltro"><option value="">Todos</option><option value="leido">Leídos</option><option value="leyendo">Leyendo</option><option value="pendiente">No leídos</option><option value="sin_registrar">Sin registrar</option></select><label><input type="checkbox" id="notesFilter"> Con anotaciones</label></div>
+    <div class="explore-tools"><button id="importCatalog" hidden>Importar correcciones (CSV)</button><button id="toggleAuthors" aria-expanded="false">Índice de autores</button><button id="exportCatalog">Exportar catálogo (CSV)</button><button id="randomBook">Descubrir un libro al azar</button><div class="reading-field"><label for="estadoFiltro">Lectura:</label><select id="estadoFiltro"><option value="">Todos</option><option value="leido">Leídos</option><option value="leyendo">Leyendo</option><option value="pendiente">No leídos</option><option value="sin_registrar">Sin registrar</option></select></div><label class="notes-field"><input type="checkbox" id="notesFilter"> Con anotaciones</label></div>
     <section id="authorDirectory" hidden aria-label="Índice de autores"><h2>Índice de autores</h2><p>Seleccioná un autor para consultar sus obras en todas las categorías.</p><input id="authorSearch" type="search" placeholder="Buscar un autor…" aria-label="Buscar autor"><p id="authorCount" role="status"></p><div id="authorList"></div></section><div id="authorActive" hidden><strong id="authorActiveName"></strong> <button id="clearAuthor">Ver todos los autores</button></div><div id="bibliotecaGrid" class="biblioteca-grid"></div>
 
     <div id="globalTooltip">
