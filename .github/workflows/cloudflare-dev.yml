@@ -29,6 +29,7 @@ jobs:
       - run: python scripts/export_catalog.py
       - run: python scripts/match_blog.py
       - run: python scripts/build_assets.py
+      - run: node --check static/estadisticas.js
       - run: node --check static/script.js
       - run: node --input-type=module --check < static/biblioteca_3d.js
       - run: node --input-type=module --check < static/salas.js
@@ -53,6 +54,9 @@ jobs:
           grep -q 'genre-filter' /tmp/biblioteca-3d.html
           curl -fsS --max-time 10 http://127.0.0.1:8787/static/salas.js -o /tmp/biblioteca-salas.js
           grep -q 'OrbitControls' /tmp/biblioteca-salas.js
+          curl -fsSL --max-redirs 2 --max-time 10 http://127.0.0.1:8787/estadisticas -o /tmp/biblioteca-estadisticas.html
+          grep -q 'Mi biblioteca en números' /tmp/biblioteca-estadisticas.html
+          curl -fsS --max-time 10 http://127.0.0.1:8787/static/estadisticas.js -o /tmp/biblioteca-estadisticas.js
           python - <<'PY'
           import json, urllib.request, urllib.parse
           class NoRedirect(urllib.request.HTTPRedirectHandler):
