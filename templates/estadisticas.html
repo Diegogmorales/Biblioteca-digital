@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estadísticas · Un Rincón del Universo</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/estadisticas.css"><script defer src="/static/authors.js"></script><script defer src="/static/estadisticas.js"></script></head>
+<body><header class="library-header"><div><p class="eyebrow">UN RINCÓN DEL UNIVERSO</p><h1>Mi biblioteca en números</h1><p class="intro">Una mirada cuantitativa a mi colección y mis lecturas.</p></div><nav class="stats-nav"><a class="boton-accion-link" href="/">Volver al catálogo</a><a href="/salas">Recorrer las salas →</a><a href="https://unrincondeluni.blogspot.com/">Anotaciones ↗</a></nav></header>
+<p id="stats-status" role="status">Cargando el catálogo…</p><main id="dashboard" hidden>
+<section id="stats-kpis" class="stats-kpis" aria-label="Resumen de la colección"></section>
+<div class="stats-grid">
+<section class="stats-panel"><p class="eyebrow">HISTORIAL REGISTRADO</p><h2>Estado de lectura</h2><div id="reading-chart" class="reading-chart"></div><p id="reading-note" class="stats-note"></p></section>
+<section class="stats-panel"><p class="eyebrow">DOCUMENTACIÓN</p><h2>Lecturas y anotaciones</h2><div id="notes-chart"></div><p class="stats-note">Una anotación vinculada no equivale necesariamente a una lectura registrada. Se cuentan por separado.</p></section>
+</div>
+<section class="stats-panel"><p class="eyebrow">COMPOSICIÓN DE LA COLECCIÓN</p><h2>Libros por disciplina</h2><p class="stats-note">Seleccioná una categoría para explorar sus libros.</p><div id="category-chart"></div></section>
+<section class="stats-panel"><p class="eyebrow">LECTURA POR DISCIPLINA</p><h2>Progreso por categoría</h2><div class="stats-legend" id="reading-legend"></div><label for="category-sort">Ordenar por</label> <select id="category-sort"><option value="total">Cantidad de libros</option><option value="ratio">Porcentaje leído</option><option value="read">Cantidad leída</option><option value="name">Nombre</option></select><div id="category-progress"></div></section>
+<section class="stats-panel"><p class="eyebrow">AUTORES Y OBRAS</p><h2>Autores más presentes</h2><label for="author-metric">Mostrar</label> <select id="author-metric"><option value="total">Libros en la colección</option><option value="read">Libros leídos</option><option value="notes">Libros con anotaciones</option></select><div id="author-ranking"></div><p class="stats-note">Cada libro en coautoría cuenta una vez para cada autor identificado. No se deducen autores omitidos bajo «et al.».</p></section>
+<p class="stats-note">Los indicadores describen los ejemplares registrados, no todo el historial de lectura. No se dispone de fechas de lectura para construir una serie cronológica. Los libros sin estado permanecen separados de los no leídos.</p>
+</main></body></html>
