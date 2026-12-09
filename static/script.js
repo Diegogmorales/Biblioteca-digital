@@ -365,6 +365,13 @@ function construirVista(datosCubiculos) {
             modalDetails.style.display = "block";
         }
     });
+    const initialParams=new URLSearchParams(location.search);
+    const initialGenre=initialParams.get('genero'),initialAuthor=initialParams.get('autor'),initialState=initialParams.get('estado');
+    if(initialGenre&&generos.has(initialGenre))filtroGenero.value=initialGenre;
+    if(initialAuthor&&authorIndex.has(initialAuthor))selectedAuthor=initialAuthor;
+    if(initialState&&Object.hasOwn(estados,initialState))estadoFiltro.value=initialState;
+    if(initialParams.get('notas')==='1')notesFilter.checked=true;
+    if(initialGenre||initialAuthor||initialState||initialParams.get('notas'))render();
     const requested = new URLSearchParams(location.search).get('libro');
     if(requested && /^\d+$/.test(requested)) {
         const target = grid.querySelector('[data-id-libro="'+requested+'"]');
