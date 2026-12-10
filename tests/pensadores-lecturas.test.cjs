@@ -72,3 +72,19 @@ test('Montaigne selection maps each current work to its documented historical re
   }
   assert.match(records.find(r=>r.id==='MON-103').title,/Æneis/);
 });
+
+test('Kant reading selection links documented works and keeps commercial links out of historical fichas',()=>{
+  const data=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-kant.json'),'utf8'));
+  const expected={naturaleza:'KAN-I-016',religion:'KAN-X-057',nathan:'KAN-I-014',gusto:'KAN-X-086',fabulas:'KAN-I-001'};
+  assert.equal(api.collections.kant.length,5);
+  for(const w of api.collections.kant){
+    assert.deepEqual(w.records,[expected[w.id]]);
+    const r=data.records.find(r=>r.id===w.records[0]);
+    assert.ok(r);assert.equal(r.author,w.author);
+    assert.ok(new URL(w.availability_source).hostname.includes('buscalibre'));
+    assert.equal(new URL(api.searchUrl(w.query)).searchParams.get('afiliado'),'d121bda5246c64620456');
+  }
+  const script=fs.readFileSync(path.join(root,'static/pensadores/kant.js'),'utf8');
+  assert.ok(!script.toLowerCase().includes('buscalibre'));
+  assert.ok(script.includes('r.source_reference'));
+});

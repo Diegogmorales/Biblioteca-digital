@@ -36,7 +36,7 @@ class ThinkersPortalTests(unittest.TestCase):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)
 
     def test_collection_return_and_download_links_resolve(self):
-        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html'):
+        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html',ROOT/'templates/pensadores/kant/index.html'):
             for href in Links(page.read_text()).hrefs:
                 u=urlsplit(href)
                 if u.scheme or not u.path.startswith('/pensadores/') and not u.path.startswith('/static/pensadores/'):
@@ -85,7 +85,30 @@ class ThinkersPortalTests(unittest.TestCase):
                 self.assertNotIn('buscalibre',detail.lower())
         map_html=(self.output/'pensadores/coincidencias/index.html').read_text()
         self.assertIn('<svg',map_html)
-        self.assertEqual(2,map_html.count('class="shared-work"'))
+        self.assertEqual(len(self.matches),map_html.count('class="shared-work"'))
+
+    def test_kant_catalogue_preserves_sections_and_excludes_nested_edition_links(self):
+        import csv
+        data=json.loads((ROOT/'static/pensadores/catalogo-kant.json').read_text())
+        markup=(ROOT/'templates/pensadores/kant/index.html').read_text()
+        inline=json.loads(re.search(r'<script id="collection-data" type="application/json">(.*?)</script>',markup,re.S)[1])
+        self.assertEqual(data,inline)
+        rows=data['records']
+        self.assertEqual(326,len(rows))
+        self.assertEqual(list(range(1,327)),[r['source_number'] for r in rows])
+        self.assertEqual(326,len({r['id'] for r in rows}))
+        self.assertEqual([28,25,33,17,33,8,28,17,13,124],[s['count'] for s in data['subjects']])
+        for section in data['subjects']:
+            group=[r for r in rows if r['section']==section['section']]
+            self.assertEqual(list(range(1,section['count']+1)),[r['section_number'] for r in group])
+            for r in group:
+                self.assertTrue(r['title'] and r['author'])
+                self.assertEqual(data['source']+'#'+section['anchor'],r['source_url'])
+                self.assertIn(r['source_reference'],(self.output/f'pensadores/kant/libros/{r["id"]}/index.html').read_text())
+        crusius=next(r for r in rows if r['id']=='KAN-X-027')
+        self.assertEqual(('Logica','Crusius'),(crusius['title'],crusius['author']))
+        with (ROOT/'static/pensadores/catalogo-kant.csv').open(encoding='utf-8-sig') as f:
+            self.assertEqual([r['id'] for r in rows],[r['id'] for r in csv.DictReader(f)])
 
     def test_inventory_survives_integration(self):
         path=ROOT/'static/pensadores/catalogo-spinoza.json'

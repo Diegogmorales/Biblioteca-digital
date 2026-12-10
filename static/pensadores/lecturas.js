@@ -20,7 +20,68 @@
     {id:'tragedias',title:'Tragedias',author:'Sófocles',records:['MON-087'],query:'Sófocles Tragedias',topic:'Teatro',source:'https://www.buscalibre.com.ar/libro-tragedias/9789875710627/p/1103412',availability_source:'https://www.buscalibre.com.ar/libro-tragedias/9789875710627/p/1103412'},
     {id:'eneida',title:'Eneida',author:'Virgilio',records:['MON-103'],query:'Virgilio Eneida',topic:'Poesía',note:'La Eneida forma parte del volumen histórico que también reúne Bucólicas y Geórgicas.',source:'https://www.buscalibre.com.ar/libro-la-eneida/9789871187287/p/1403783',availability_source:'https://www.buscalibre.com.ar/libro-la-eneida/9789871187287/p/1403783'},
     {id:'vidas',title:'Vidas paralelas',author:'Plutarco',records:['MON-106'],query:'Plutarco Vidas paralelas',topic:'Historia',source:'https://www.buscalibre.com/int-es/libro-vidas-paralelas/9788413372587/p/52881197',availability_source:'https://www.buscalibre.com.ar/libro-las-vidas-paralelas-de-plutarco-volume-3/9781021245328/p/63933399'}
-  ]};
+  ],kant:[
+  {
+    "id": "naturaleza",
+    "title": "De la naturaleza de las cosas",
+    "author": "Lucrecio",
+    "records": [
+      "KAN-I-016"
+    ],
+    "query": "Lucrecio De la naturaleza de las cosas",
+    "topic": "Filosofía",
+    "source": "https://www.catedra.com/libro/letras-universales/de-la-naturaleza-de-las-cosas-lucrecio-9788437604138/",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/lucrecio"
+  },
+  {
+    "id": "religion",
+    "title": "Diálogos sobre la religión natural",
+    "author": "David Hume",
+    "records": [
+      "KAN-X-057"
+    ],
+    "query": "David Hume Diálogos sobre la religión natural",
+    "topic": "Filosofía",
+    "source": "https://www.tecnos.es/libro/los-esenciales-de-la-filosofia/dialogos-sobre-la-religion-natural-david-hume-9788430941032/",
+    "availability_source": "https://www.buscalibre.com.ar/libros/filosofia-religion/filosofia?fy%5B0%5D=2004"
+  },
+  {
+    "id": "nathan",
+    "title": "Natán el sabio",
+    "author": "Gotthold Ephraim Lessing",
+    "records": [
+      "KAN-I-014"
+    ],
+    "query": "Lessing Natán el sabio",
+    "topic": "Teatro",
+    "source": "https://www.akal.com/libro/nathan-el-sabio_34201/",
+    "availability_source": "https://www.buscalibre.com.ar/mex-summer-books-siglo-xxi_t.html?page=3"
+  },
+  {
+    "id": "gusto",
+    "title": "Ensayo sobre el gusto",
+    "author": "Montesquieu",
+    "records": [
+      "KAN-X-086"
+    ],
+    "query": "Montesquieu Ensayo sobre el gusto",
+    "topic": "Estética",
+    "source": "https://www.siruela.com/catalogo.php?autor=montesquieu&completa=S&id_libro=4908&titulo=ensayo-sobre-el-gusto",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/charles-de-secondat-baron-de-montesquieu"
+  },
+  {
+    "id": "fabulas",
+    "title": "Fábulas",
+    "author": "Esopo",
+    "records": [
+      "KAN-I-001"
+    ],
+    "query": "Esopo Fábulas",
+    "topic": "Literatura",
+    "source": "https://www.buscalibre.com.ar/libro-fabulas-completas/9788412078335/p/56141298",
+    "availability_source": "https://www.buscalibre.com.ar/libro-fabulas-completas/9788412078335/p/56141298"
+  }
+]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');
     url.searchParams.set('q', query);

@@ -13,12 +13,14 @@ def library(slug,rows):
 class MatchingTests(unittest.TestCase):
     def test_reviewed_cross_language_equivalences_have_real_source_records(self):
         matches=find_matches(load_collections(ROOT),json.loads((ROOT/'static/pensadores/equivalencias.json').read_text()))
-        self.assertEqual({'dialogos-de-amor','historia-de-alejandro-magno'},{w['id'] for w in matches})
+        self.assertEqual({'dialogos-de-amor','historia-de-alejandro-magno','de-la-naturaleza'},{w['id'] for w in matches})
         for work in matches:
-            self.assertEqual(['montaigne','spinoza'],work['libraries'])
+            self.assertEqual(['kant','montaigne'] if work['id']=='de-la-naturaleza' else ['montaigne','spinoza'],work['libraries'])
             self.assertEqual('reviewed',work['kind'])
         dialogue=next(w for w in matches if w['id']=='dialogos-de-amor')
         self.assertEqual({'MON-055','SPI-048'},{r['id'] for r in dialogue['members']})
+        lucretius=next(w for w in matches if w['id']=='de-la-naturaleza')
+        self.assertEqual({'KAN-I-016','MON-056'},{r['id'] for r in lucretius['members']})
 
     def test_exact_matching_extends_to_three_libraries_and_deduplicates_presences(self):
         collections=[library('one',[('Filosofía natural','Pérez, María'),('Filosofía natural','Pérez, María')]),library('two',[('FILOSOFIA NATURAL','Maria Perez')]),library('future',[('Filosofía natural!','María Pérez')])]

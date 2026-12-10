@@ -46,6 +46,7 @@ def normalize_records(slug,data):
             'source_url':variants[0]['source_url'],
             'catalog_source':raw.get('catalog_source') or raw.get('inventory_source') or data['source'],
             'digitized_url':raw.get('digitized_url'),
+            'source_reference':raw.get('source_reference',''),
             'url':record_url(slug,raw['id']),
             'source_label':'ATSS · ILIESI–CNR' if 'identifications' in raw else data.get('source_short','MONLOE · Universidad de Tours') if slug=='montaigne' else data.get('source_short','Catálogo de la fuente')})
     return records
@@ -112,7 +113,8 @@ def readable_catalog(collection,matches,collections):
     parts=['<div class="readable-catalog">']
     for r in collection['records']:
         parts.append(f'<article class="readable-entry" id="{escape(r["id"])}"><h3><a href="{r["url"]}">{escape(r["title"])}</a></h3><p>{escape(r["author"])}</p>')
-        parts.append(f'<p class="catalog-source">Fuente: <a href="{escape(r["source_url"],quote=True)}" target="_blank" rel="noopener">{escape(r["source_label"])}</a></p>')
+        reference=(' · '+escape(r['source_reference'])) if r.get('source_reference') else ''
+        parts.append(f'<p class="catalog-source">Fuente: <a href="{escape(r["source_url"],quote=True)}" target="_blank" rel="noopener">{escape(r["source_label"])}</a>{reference}</p>')
         parts.append(badge_links(r,matches,collections)+'</article>')
     parts.append('</div>');return ''.join(parts)
 
@@ -128,6 +130,7 @@ def detail_page(r,collection,matches,collections):
     if r['id']=='MON-063':note='<p>La fuente documenta la cubierta conservada de un libro de cuentas.</p>'
     if r['id']=='MON-091':note='<p>La fuente documenta un fragmento de portada con la firma de Montaigne.</p>'
     source='<p>Fuente que documenta esta entrada en la biblioteca: '+escape(r['source_label'])+'.</p>'
+    if r.get('source_reference'):source+='<p>'+escape(r['source_reference'])+'.</p>'
     related=badge_links(r,matches,collections)
     if related:related='<aside class="record-coincidences"><h2>Esta obra en otras bibliotecas</h2>'+related+'</aside>'
     body=f'''<main class="wrap standalone-record"><p class="breadcrumb"><a href="/pensadores/{collection['id']}/">{escape(collection['title'])}</a> · <a href="/pensadores/{collection['id']}/catalogo/">Catálogo HTML</a></p><article><p class="eyebrow">Entrada documentada</p><h1>{escape(r['title'])}</h1><p class="record-author">{escape(r['author'])}</p><section class="record-source"><h2>Fuente</h2>{source}{note}<div class="downloads">{links}<a href="{escape(r['catalog_source'],quote=True)}" target="_blank" rel="noopener">Consultar catálogo de la fuente</a></div></section>{related}</article></main>'''
