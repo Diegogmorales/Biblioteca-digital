@@ -59,8 +59,11 @@ test('affiliate queries survive accents and punctuation without adding URL param
 test('initial selection offers historical records, and the collection resolves deep links',()=>{
   const portal=fs.readFileSync(path.join(root,'templates/pensadores/index.html'),'utf8');
   const collection=fs.readFileSync(path.join(root,'templates/pensadores/spinoza/index.html'),'utf8');
-  assert.ok(portal.includes('data-reading-selection'));
-  assert.ok(portal.includes('enlaces de afiliado'));
+  assert.ok(!portal.includes('data-reading-selection'));
+  assert.ok(!portal.includes('De sus estantes'));
+  assert.ok(collection.includes('data-reading-selection'));
+  assert.ok(collection.includes('enlaces de afiliado'));
+  assert.ok(collection.indexOf('id="leer-hoy"')<collection.indexOf('id="explorar"'));
   assert.ok(collection.includes('PensadoresLecturas.appendOptions(body,r)'));
   assert.ok(collection.includes("new URLSearchParams(window.location.search).get('libro')"));
 });

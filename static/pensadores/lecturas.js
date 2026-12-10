@@ -33,7 +33,11 @@
     const options=searchOptions(record),work=options[0]?.work;
     const section=node('section','reading-options');section.setAttribute('aria-label','Leer esta obra hoy');
     section.append(node('h3','','Leer esta obra hoy'));
-    if(work){section.append(node('p','reading-current',work.title+' · '+work.author),node('p','reading-note',work.note));}
+    if(work){
+      section.append(node('p','reading-current',work.title+' · '+work.author),node('p','reading-note',work.note));
+      const otherRecords=work.records.filter(id=>id!==record.id);
+      if(otherRecords.length){const links=node('div','reading-related');for(const id of otherRecords)links.append(recordLink(id,'Ver otra entrada de esta obra en el inventario'));section.append(links);}
+    }
     else section.append(node('p','reading-note','La búsqueda usa los títulos y autores de las fichas históricas; todavía no preparamos una equivalencia en español para esta entrada.'));
     for(const o of options){if(options.length>1)section.append(node('p','reading-current',o.title+' · '+o.author));section.append(externalLink(o.reviewed?'Buscar ediciones actuales en BuscaLibre':'Buscar título y autor en BuscaLibre',o.query));}
     section.append(node('p','reading-disclosure','Se abre una búsqueda; la disponibilidad, el idioma y el contenido se consultan en la tienda. Enlace de afiliado.'));
@@ -45,8 +49,8 @@
     for(const [i,w] of works.entries()){
       const card=node('article','reading-card');card.style.setProperty('--reading-cover',['#3d4e42','#665031','#334b55','#6b3c30','#5c3541'][i%5]);
       const cover=node('div','reading-cover');cover.append(node('span','reading-topic',w.topic),node('h3','',w.title),node('p','reading-author',w.author));
-      card.append(cover,node('p','reading-origin','En el inventario de Spinoza'),node('p','reading-note',w.note));
-      const links=node('div','reading-links');for(const id of w.records)links.append(recordLink(id,w.records.length>1?'Ver entrada '+id:'Ver ficha histórica'));
+      card.append(cover);
+      const links=node('div','reading-links');links.append(recordLink(w.records[0],'Ver ficha histórica'));
       card.append(links,externalLink('Buscar en BuscaLibre',w.query));grid.append(card);
     }
   }
