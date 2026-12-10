@@ -1,0 +1,3054 @@
+{
+  "collection": "Biblioteca de Baruch Spinoza",
+  "inventory_date": "1677-03-02",
+  "retrieved_at": "2026-12-10T00:39:00.076129+00:00",
+  "version": "0.1",
+  "source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+  "source_sha256": "77fb9fd1918a724e8ef53ab35726c55646a3d9b8baba52461941a9da6c426747",
+  "counting_note": "159 números distintos presentes en la página, 162 asociaciones a fichas. La numeración ATSS llega a 161 y omite 45 y 69. No se han creado entradas para completar esos saltos. Las asociaciones múltiples pueden ser componentes o alternativas; no equivalen a ejemplares adicionales.",
+  "reconstruction_note": "Reproducción navegable de un inventario histórico. No documenta lectura, aprobación, conservación de ejemplares originales ni distribución física de la habitación. Los títulos y autores de las fichas son identificaciones de ATSS; sus ediciones no fueron verificadas individualmente para este piloto.",
+  "records": [
+    {
+      "id": "SPI-001",
+      "inventory_number_atss": 1,
+      "inventory_number_within_format": "1",
+      "format": "Folio",
+      "inventory_label": "Buxtorfii Biblia twee folumina (sic) cum Tiberiade",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Buxtorf, Johannes",
+          "title": "Biblia Sacra Hebraica cum Masora",
+          "language_source": "ebraico/aramaico",
+          "atss_id": "BuxBib",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BuxBib&titolo=Biblia Sacra Hebraica cum Masora&autore=Buxtorf, Johannes&lingua=ebraico/aramaico&par1=biblioteca_spinoza"
+        },
+        {
+          "author": "Buxtorf, Johannes",
+          "title": "Tiberias",
+          "language_source": "ebraico/latino",
+          "atss_id": "BuxBib2",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BuxBib2&titolo=Tiberias&autore=Buxtorf, Johannes&lingua=ebraico/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-002",
+      "inventory_number_atss": 2,
+      "inventory_number_within_format": "2",
+      "format": "Folio",
+      "inventory_label": "Tremellii N.T. cum interpretatione Syr. Typis Ebr. 1569.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Tremellio, Emanuele",
+          "title": "Testamentum Novum",
+          "language_source": "siriaco in caratteri ebraici/latino",
+          "atss_id": "TreTN",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=TreTN&titolo=Testamentum Novum&autore=Tremellio, Emanuele&lingua=siriaco in caratteri ebraici/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-003",
+      "inventory_number_atss": 3,
+      "inventory_number_within_format": "3",
+      "format": "Folio",
+      "inventory_label": "Lexicon Scapulae 1652 Lugd.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Scapula, Ioannes",
+          "title": "Lexicon Graeco-Latinum",
+          "language_source": "greco/latino",
+          "atss_id": "ScaLGL",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ScaLGL&titolo=Lexicon Graeco-Latinum&autore=Scapula, Ioannes&lingua=greco/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-004",
+      "inventory_number_atss": 4,
+      "inventory_number_within_format": "4",
+      "format": "Folio",
+      "inventory_label": "Tacitus cum notis Lipsii Antverp. 1607",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Tacitus, Cornelius",
+          "title": "C. Cornelii Taciti Opera quae extant",
+          "language_source": "latino",
+          "atss_id": "TacOpe",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=TacOpe&titolo=C. Cornelii Taciti Opera quae extant&autore=Tacitus, Cornelius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-005",
+      "inventory_number_atss": 5,
+      "inventory_number_within_format": "5",
+      "format": "Folio",
+      "inventory_label": "Livius 1609 Aureliae",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Livius, Titus",
+          "title": "Libri omnes superstites",
+          "language_source": "latino",
+          "atss_id": "PHR",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PHR&titolo=Libri omnes superstites&autore=Livius, Titus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-006",
+      "inventory_number_atss": 6,
+      "inventory_number_within_format": "6",
+      "format": "Folio",
+      "inventory_label": "Longomontani Astronomia danica cum appendice de Stellis Novis et Cometi. 1640 Amstel.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Longberg, Christian Sorensen",
+          "title": "Astronomia Danica",
+          "language_source": "latino",
+          "atss_id": "Astr",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Astr&titolo=Astronomia Danica&autore=Longberg, Christian Sorensen&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-007",
+      "inventory_number_atss": 7,
+      "inventory_number_within_format": "7",
+      "format": "Folio",
+      "inventory_label": "Nizolius. 1613. Francof.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Nizzoli, Mario",
+          "title": "Thesaurus Ciceronianus",
+          "language_source": "latino",
+          "atss_id": "TC",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=TC&titolo=Thesaurus Ciceronianus&autore=Nizzoli, Mario&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-008",
+      "inventory_number_atss": 8,
+      "inventory_number_within_format": "8",
+      "format": "Folio",
+      "inventory_label": "Aquinatis dictionarium Ebr. Chald. Talm. Lutet. 1629",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "D'Aquin, Philippe",
+          "title": "Dictionarium absolutissimum Hebraeo-Chaldaeo-Talmudico-Rabbinicum",
+          "language_source": "ebraico/aramaico/latino",
+          "atss_id": "DicAq",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=DicAq&titolo=Dictionarium absolutissimum Hebraeo-Chaldaeo-Talmudico-Rabbinicum&autore=D'Aquin, Philippe&lingua=ebraico/aramaico/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-009",
+      "inventory_number_atss": 9,
+      "inventory_number_within_format": "9",
+      "format": "Folio",
+      "inventory_label": "Diophanti Alexandrini Arithmeticorum Libri 6 Paris. 1621. Gr. Lat.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Diophantus Alexandrinus",
+          "title": "Arithmeticorum libri sex",
+          "language_source": "greco/latino",
+          "atss_id": "Arith",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Arith&titolo=Arithmeticorum libri sex&autore=Diophantus Alexandrinus&lingua=greco/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-010",
+      "inventory_number_atss": 10,
+      "inventory_number_within_format": "10",
+      "format": "Folio",
+      "inventory_label": "Fl. Josephus Basil. 1540",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Iosephus, Flavius",
+          "title": "Antiquitatum Iudaicarum libri viginti",
+          "language_source": "greco",
+          "atss_id": "Antiq",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Antiq&titolo=Antiquitatum Iudaicarum libri viginti&autore=Iosephus, Flavius&lingua=greco&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-011",
+      "inventory_number_atss": 11,
+      "inventory_number_within_format": "11",
+      "format": "Folio",
+      "inventory_label": "Biblia En Lengua Espagnola. V.T.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Usque, Abraham",
+          "title": "Biblia en lengua espanola",
+          "language_source": "spagnolo",
+          "atss_id": "BibEsp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BibEsp&titolo=Biblia en lengua espanola&autore=Usque, Abraham&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-012",
+      "inventory_number_atss": 12,
+      "inventory_number_within_format": "12",
+      "format": "Folio",
+      "inventory_label": "Aristoteles 1548 Vol. 2.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Aristoteles",
+          "title": "Opera, quae in hunc usque diem extant omnia",
+          "language_source": "latino",
+          "atss_id": "Stag",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Stag&titolo=Opera, quae in hunc usque diem extant omnia&autore=Aristoteles&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-013",
+      "inventory_number_atss": 13,
+      "inventory_number_within_format": "13",
+      "format": "Folio",
+      "inventory_label": "Nathanis Concordantiae. Ebr.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "ben Kalonymus, Isaac Nathan",
+          "title": "Sefer yaar netiv ha-niqra’ bela‘az qonqordansiyas",
+          "language_source": "ebraico",
+          "atss_id": "ConHeb",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ConHeb&titolo=Sefer yaar netiv ha-niqra’ bela‘az qonqordansiyas&autore=ben Kalonymus, Isaac Nathan&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-014",
+      "inventory_number_atss": 14,
+      "inventory_number_within_format": "14",
+      "format": "Folio",
+      "inventory_label": "Tesoro de la lengua Castellana. 1611. Madrid.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Covarrubias Horozco, Sebastian de",
+          "title": "Tesoro de la lengua Castellana",
+          "language_source": "spagnolo",
+          "atss_id": "Tes",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Tes&titolo=Tesoro de la lengua Castellana&autore=Covarrubias Horozco, Sebastian de&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-015",
+      "inventory_number_atss": 15,
+      "inventory_number_within_format": "15",
+      "format": "Folio",
+      "inventory_label": "Vieatae opera Matemathica Lugd. 1646.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Viète, François",
+          "title": "Opera mathematica",
+          "language_source": "latino",
+          "atss_id": "OpMat",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=OpMat&titolo=Opera mathematica&autore=Viète, François&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-016",
+      "inventory_number_atss": 16,
+      "inventory_number_within_format": "16",
+      "format": "Folio",
+      "inventory_label": "Hugenii Zulichemii Horologium Oscillatorium. Paris 1673",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Huygens, Christiaan",
+          "title": "Horologium oscillatorium",
+          "language_source": "latino",
+          "atss_id": "Hor",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Hor&titolo=Horologium oscillatorium&autore=Huygens, Christiaan&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-017",
+      "inventory_number_atss": 17,
+      "inventory_number_within_format": "17",
+      "format": "Folio",
+      "inventory_label": "Epitome Augustini Operum omnium. 1539",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Augustinus, Aurelius",
+          "title": "Omnium operum epitome",
+          "language_source": "latino",
+          "atss_id": "Hippo",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Hippo&titolo=Omnium operum epitome&autore=Augustinus, Aurelius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-018",
+      "inventory_number_atss": 18,
+      "inventory_number_within_format": "18",
+      "format": "Folio",
+      "inventory_label": "Pagnini Biblia. 1541",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Pagnini, Sante",
+          "title": "Biblia Sacra iuxta Germanam Hebraici idiomatis proprietatem",
+          "language_source": "ebraico/latino",
+          "atss_id": "BibGH",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BibGH&titolo=Biblia Sacra iuxta Germanam Hebraici idiomatis proprietatem&autore=Pagnini, Sante&lingua=ebraico/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-019",
+      "inventory_number_atss": 19,
+      "inventory_number_within_format": "19",
+      "format": "Folio",
+      "inventory_label": "Moreh Nebochim. Venetiis, Rabb.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Maimonide, Mosè",
+          "title": "Moreh nevukim",
+          "language_source": "ebraico",
+          "atss_id": "MN",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MN&titolo=Moreh nevukim&autore=Maimonide, Mosè&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-020",
+      "inventory_number_atss": 20,
+      "inventory_number_within_format": "20",
+      "format": "Folio",
+      "inventory_label": "Sphaera Johannis de Sacrobosco.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Holywood, John of",
+          "title": "Textus Spherae",
+          "language_source": "latino",
+          "atss_id": "TSnot",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=TSnot&titolo=Textus Spherae&autore=Holywood, John of&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-021",
+      "inventory_number_atss": 21,
+      "inventory_number_within_format": "21",
+      "format": "Folio",
+      "inventory_label": "Idem.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Holywood, John of",
+          "title": "Textus de sphera",
+          "language_source": "latino",
+          "atss_id": "TSint",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=TSint&titolo=Textus de sphera&autore=Holywood, John of&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-022",
+      "inventory_number_atss": 22,
+      "inventory_number_within_format": "22",
+      "format": "Folio",
+      "inventory_label": "Don Johannis a Bononia de Praedestinatione",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Bologni, Giovanni",
+          "title": "De aeterna Dei praedestinatione et reprobatione",
+          "language_source": "latino",
+          "atss_id": "Aet",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Aet&titolo=De aeterna Dei praedestinatione et reprobatione&autore=Bologni, Giovanni&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-023",
+      "inventory_number_atss": 23,
+      "inventory_number_within_format": "23",
+      "format": "Folio",
+      "inventory_label": "Dictionarium Rabbinicum.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Buxtorf, Johannes",
+          "title": "Lexicon Chaldaicum, Talmudicum et Rabbinicum",
+          "language_source": "ebraico/aramaico/latino",
+          "atss_id": "BuxLex",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BuxLex&titolo=Lexicon Chaldaicum, Talmudicum et Rabbinicum&autore=Buxtorf, Johannes&lingua=ebraico/aramaico/latino&par1=biblioteca_spinoza"
+        },
+        {
+          "author": "Nathan ben Jechiel",
+          "title": "Musaf he-‘arukh",
+          "language_source": "ebraico",
+          "atss_id": "Mus",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Mus&titolo=Musaf he-‘arukh&autore=Nathan ben Jechiel&lingua=ebraico&par1=biblioteca_spinoza"
+        },
+        {
+          "author": "Nathan ben Jechiel",
+          "title": "Sefer ‘arukh",
+          "language_source": "ebraico",
+          "atss_id": "Sef",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Sef&titolo=Sefer ‘arukh&autore=Nathan ben Jechiel&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-024",
+      "inventory_number_atss": 24,
+      "inventory_number_within_format": "24",
+      "format": "Folio",
+      "inventory_label": "Precationes Paschales Rabb.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Abravanel, Isaac ben Judah",
+          "title": "Zevach pesach",
+          "language_source": "ebraico",
+          "atss_id": "ZP",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ZP&titolo=Zevach pesach&autore=Abravanel, Isaac ben Judah&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-025",
+      "inventory_number_atss": 25,
+      "inventory_number_within_format": "1",
+      "format": "Cuarto",
+      "inventory_label": "Bibl. Ebr. cum Comment.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Lombroso, Jacob",
+          "title": "Biblia Hebraica",
+          "language_source": "ebraico",
+          "atss_id": "BibHeb",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BibHeb&titolo=Biblia Hebraica&autore=Lombroso, Jacob&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-026",
+      "inventory_number_atss": 26,
+      "inventory_number_within_format": "2",
+      "format": "Cuarto",
+      "inventory_label": "Dictionarium Lat. Gall. Hisp. 1599. Bruxell.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Hornkens, Heinrich",
+          "title": "Recueil de dictionaires françoys, espaignolz et latin",
+          "language_source": "francese/spagnolo/latino",
+          "atss_id": "Rec",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Rec&titolo=Recueil de dictionaires françoys, espaignolz et latin&autore=Hornkens, Heinrich&lingua=francese/spagnolo/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-027",
+      "inventory_number_atss": 27,
+      "inventory_number_within_format": "3",
+      "format": "Cuarto",
+      "inventory_label": "Calvini Institutiones. Hisp. 1597.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Cauvin, Jean",
+          "title": "Institucion de la religion christiana",
+          "language_source": "spagnolo",
+          "atss_id": "RelChr",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=RelChr&titolo=Institucion de la religion christiana&autore=Cauvin, Jean&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-028",
+      "inventory_number_atss": 28,
+      "inventory_number_within_format": "4",
+      "format": "Cuarto",
+      "inventory_label": "Veslingii Syntagma Anatomicum Patavii 1647",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Vesling, Johann",
+          "title": "Syntagma anatomicum",
+          "language_source": "latino",
+          "atss_id": "PatGym",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PatGym&titolo=Syntagma anatomicum&autore=Vesling, Johann&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-029",
+      "inventory_number_atss": 29,
+      "inventory_number_within_format": "5",
+      "format": "Cuarto",
+      "inventory_label": "Biblia Junii et Tremellii.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Tremellio, Emanuele - Junius, Franciscus - di Beza, Teodoro",
+          "title": "Testamenti Veteris Biblia Sacra",
+          "language_source": "latino",
+          "atss_id": "TVbib",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=TVbib&titolo=Testamenti Veteris Biblia Sacra&autore=Tremellio, Emanuele - Junius, Franciscus - di Beza, Teodoro&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-030",
+      "inventory_number_atss": 30,
+      "inventory_number_within_format": "6",
+      "format": "Cuarto",
+      "inventory_label": "Riolani Anatomica. Paris. 1626",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Riolan, Jean",
+          "title": "Anthropographia, et osteologia",
+          "language_source": "latino",
+          "atss_id": "Anth",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Anth&titolo=Anthropographia, et osteologia&autore=Riolan, Jean&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-031",
+      "inventory_number_atss": 31,
+      "inventory_number_within_format": "7",
+      "format": "Cuarto",
+      "inventory_label": "Descartes Brieven.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Descartes, René",
+          "title": "Brieven",
+          "language_source": "nederlandese",
+          "atss_id": "Bri",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Bri&titolo=Brieven&autore=Descartes, René&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-032",
+      "inventory_number_atss": 32,
+      "inventory_number_within_format": "8",
+      "format": "Cuarto",
+      "inventory_label": "Virgilius cum Notis Variorum. 1646. Amstel.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Vergilius Maro, Publius",
+          "title": "P. Virgilii Maronis cum veterum omnium commentariis et selectis recentiorum notis nova editio",
+          "language_source": "latino",
+          "atss_id": "Comm",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Comm&titolo=P. Virgilii Maronis cum veterum omnium commentariis et selectis recentiorum notis nova editio&autore=Vergilius Maro, Publius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-033",
+      "inventory_number_atss": 33,
+      "inventory_number_within_format": "9",
+      "format": "Cuarto",
+      "inventory_label": "Kerckringii Spicilegium anatomicum. 1670",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Kerckring, Theodorus",
+          "title": "Spicilegium anatomicum",
+          "language_source": "latino",
+          "atss_id": "Anat",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Anat&titolo=Spicilegium anatomicum&autore=Kerckring, Theodorus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-034",
+      "inventory_number_atss": 34,
+      "inventory_number_within_format": "10",
+      "format": "Cuarto",
+      "inventory_label": "Descartes Proeven.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Descartes, René",
+          "title": "Proeven der wysbegeerte",
+          "language_source": "nederlandese",
+          "atss_id": "Pro",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Pro&titolo=Proeven der wysbegeerte&autore=Descartes, René&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-035",
+      "inventory_number_atss": 35,
+      "inventory_number_within_format": "11",
+      "format": "Cuarto",
+      "inventory_label": "Politieke discoursen. 1662. Leyden.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Van den Hove, Jan",
+          "title": "Politieke discoursen",
+          "language_source": "nederlandese",
+          "atss_id": "HovPol",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=HovPol&titolo=Politieke discoursen&autore=Van den Hove, Jan&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-036",
+      "inventory_number_atss": 36,
+      "inventory_number_within_format": "12",
+      "format": "Cuarto",
+      "inventory_label": "Obras de Quevedo. Vol. 2. Bruxell. 1660.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Quevedo Villegas, Francisco de",
+          "title": "Obras",
+          "language_source": "spagnolo",
+          "atss_id": "QuevOb",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=QuevOb&titolo=Obras&autore=Quevedo Villegas, Francisco de&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-037",
+      "inventory_number_atss": 37,
+      "inventory_number_within_format": "13",
+      "format": "Cuarto",
+      "inventory_label": "Poesias de Quevedo. 1661.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Quevedo Villegas, Francisco de",
+          "title": "Poesias",
+          "language_source": "spagnolo",
+          "atss_id": "QuevPoe",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=QuevPoe&titolo=Poesias&autore=Quevedo Villegas, Francisco de&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-038",
+      "inventory_number_atss": 38,
+      "inventory_number_within_format": "14",
+      "format": "Cuarto",
+      "inventory_label": "Opere di Machiavelli 1550.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Machiavelli, Niccolò",
+          "title": "Tutte le opere",
+          "language_source": "italiano",
+          "atss_id": "MachOp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MachOp&titolo=Tutte le opere&autore=Machiavelli, Niccolò&lingua=italiano&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-039",
+      "inventory_number_atss": 39,
+      "inventory_number_within_format": "15",
+      "format": "Cuarto",
+      "inventory_label": "Pignorii Mensa Isiaca. Amstel. 1669.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Pignorio, Lorenzo",
+          "title": "Mensa Isiaca",
+          "language_source": "latino",
+          "atss_id": "PignMI",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PignMI&titolo=Mensa Isiaca&autore=Pignorio, Lorenzo&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-040",
+      "inventory_number_atss": 40,
+      "inventory_number_within_format": "16",
+      "format": "Cuarto",
+      "inventory_label": "Corona Gothica. Hisp. 1658.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Saavedra Faxardo, Diego de",
+          "title": "Corona gothica",
+          "language_source": "spagnolo",
+          "atss_id": "SaaCor",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SaaCor&titolo=Corona gothica&autore=Saavedra Faxardo, Diego de&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-041",
+      "inventory_number_atss": 41,
+      "inventory_number_within_format": "17",
+      "format": "Cuarto",
+      "inventory_label": "Grotius de Satisfactione Christi.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Groot, Huig van",
+          "title": "Defensio fidei catholicae",
+          "language_source": "latino",
+          "atss_id": "GrooDef",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=GrooDef&titolo=Defensio fidei catholicae&autore=Groot, Huig van&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-042",
+      "inventory_number_atss": 42,
+      "inventory_number_within_format": "18",
+      "format": "Cuarto",
+      "inventory_label": "Sandii Nucleus Hist. Eccles. 1676 col. cum Tractatu de Script. Vet. Eccles.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Sand, Christopher",
+          "title": "Nucleus historiae ecclesiasticae",
+          "language_source": "greco, latino",
+          "atss_id": "SanNuc",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SanNuc&titolo=Nucleus historiae ecclesiasticae&autore=Sand, Christopher&lingua=greco, latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-043",
+      "inventory_number_atss": 43,
+      "inventory_number_within_format": "19",
+      "format": "Cuarto",
+      "inventory_label": "L'Empereur Clavis Talmudica.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Ha-Levi, Joshua",
+          "title": "Halikot ‘olam ‘im mevo’ hagemara’",
+          "language_source": "ebraico/latino",
+          "atss_id": "HaLHal",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=HaLHal&titolo=Halikot ‘olam ‘im mevo’ hagemara’&autore=Ha-Levi, Joshua&lingua=ebraico/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-044",
+      "inventory_number_atss": 44,
+      "inventory_number_within_format": "20",
+      "format": "Cuarto",
+      "inventory_label": "Renatus Descartes de prima Philosophia.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Descartes, René",
+          "title": "Descartes, René, Meditationes de prima philosophia (Amstelodami, 1654)",
+          "language_source": "latino",
+          "atss_id": "Des1654",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Des1654&titolo=Descartes, René, Meditationes de prima philosophia (Amstelodami, 1654)&autore=Descartes, René&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-046",
+      "inventory_number_atss": 46,
+      "inventory_number_within_format": "21",
+      "format": "Cuarto",
+      "inventory_label": "Renatus Descartes de Philosophia prima.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Descartes, René",
+          "title": "Meditationes de prima philosophia (Amstelodami, 1670)",
+          "language_source": "latino",
+          "atss_id": "Des1670",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Des1670&titolo=Meditationes de prima philosophia (Amstelodami, 1670)&autore=Descartes, René&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-047",
+      "inventory_number_atss": 47,
+      "inventory_number_within_format": null,
+      "format": "Cuarto",
+      "inventory_label": "Blijenbergh tegen Tract. Theol. Polit.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Blyenbergh, Willem van",
+          "title": "De waerheyt van den Christelijke godts-dienst",
+          "language_source": "nederlandese",
+          "atss_id": "BlyWae",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BlyWae&titolo=De waerheyt van den Christelijke godts-dienst&autore=Blyenbergh, Willem van&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-048",
+      "inventory_number_atss": 48,
+      "inventory_number_within_format": "22",
+      "format": "Cuarto",
+      "inventory_label": "Leon Abarbanel dialogos de amor.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Abravanel, Judah ben Isaac",
+          "title": "Los Dialogos de amor",
+          "language_source": "spagnolo",
+          "atss_id": "AbrDia",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=AbrDia&titolo=Los Dialogos de amor&autore=Abravanel, Judah ben Isaac&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-049",
+      "inventory_number_atss": 49,
+      "inventory_number_within_format": "23",
+      "format": "Cuarto",
+      "inventory_label": "Descartes de Geometria.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Descartes, René",
+          "title": "Geometria",
+          "language_source": "latino",
+          "atss_id": "DesGeo",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=DesGeo&titolo=Geometria&autore=Descartes, René&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-050",
+      "inventory_number_atss": 50,
+      "inventory_number_within_format": "24",
+      "format": "Cuarto",
+      "inventory_label": "Descartes opera Philosophica. 1650.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Descartes, René",
+          "title": "Opera philosophica.",
+          "language_source": "latino",
+          "atss_id": "DesOp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=DesOp&titolo=Opera philosophica.&autore=Descartes, René&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-051",
+      "inventory_number_atss": 51,
+      "inventory_number_within_format": "25",
+      "format": "Cuarto",
+      "inventory_label": "Descartes de homine.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Descartes, René",
+          "title": "De homine",
+          "language_source": "latino",
+          "atss_id": "DesDeH",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=DesDeH&titolo=De homine&autore=Descartes, René&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-052",
+      "inventory_number_atss": 52,
+      "inventory_number_within_format": "26",
+      "format": "Cuarto",
+      "inventory_label": "Vossius de arte Grammatica.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Voss, Gerhard Johann",
+          "title": "Aristarchus",
+          "language_source": "latino",
+          "atss_id": "VossAri",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=VossAri&titolo=Aristarchus&autore=Voss, Gerhard Johann&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-053",
+      "inventory_number_atss": 53,
+      "inventory_number_within_format": "27",
+      "format": "Cuarto",
+      "inventory_label": "a Schooten Exercitationes Mathematicae.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Schooten, Frans van",
+          "title": "Exercitationum mathematicarum libri quinque",
+          "language_source": "latino",
+          "atss_id": "SchoEM",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SchoEM&titolo=Exercitationum mathematicarum libri quinque&autore=Schooten, Frans van&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-054",
+      "inventory_number_atss": 54,
+      "inventory_number_within_format": "28",
+      "format": "Cuarto",
+      "inventory_label": "Praeadamitae. 1655.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "La Peyrère, Isaac: de",
+          "title": "Praeadamitae. Sive Exercitatio",
+          "language_source": "latino",
+          "atss_id": "PeyPra",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PeyPra&titolo=Praeadamitae. Sive Exercitatio&autore=La Peyrère, Isaac: de&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-055",
+      "inventory_number_atss": 55,
+      "inventory_number_within_format": "29",
+      "format": "Cuarto",
+      "inventory_label": "Sepher Tabnith Haical.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Templo, Jacob Judah Aryeh Leon",
+          "title": "Retrato del Templo de Selomoh",
+          "language_source": "ebraico",
+          "atss_id": "TemRetr",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=TemRetr&titolo=Retrato del Templo de Selomoh&autore=Templo, Jacob Judah Aryeh Leon&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-056",
+      "inventory_number_atss": 56,
+      "inventory_number_within_format": "30",
+      "format": "Cuarto",
+      "inventory_label": "Joseph del medico abscondita sapientiae.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Delmedigo, Joseph Solomon",
+          "title": "Sefer ta‘alumot hokhmah",
+          "language_source": "ebraico",
+          "atss_id": "DelSTH",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=DelSTH&titolo=Sefer ta‘alumot hokhmah&autore=Delmedigo, Joseph Solomon&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-057",
+      "inventory_number_atss": 57,
+      "inventory_number_within_format": "31",
+      "format": "Cuarto",
+      "inventory_label": "Een Rabbinsch Mathematisch boeck.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Aldabi, Meir",
+          "title": "Schevile Emunah",
+          "language_source": "ebraico",
+          "atss_id": "AldSE",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=AldSE&titolo=Schevile Emunah&autore=Aldabi, Meir&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-058",
+      "inventory_number_atss": 58,
+      "inventory_number_within_format": "32",
+      "format": "Cuarto",
+      "inventory_label": "Explicatio 5 libr. Mosis.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Recanati, Menahem ben Benjamin",
+          "title": "Perush ‘al ha-Torah: b‘al derekh ha-emet",
+          "language_source": "ebraico",
+          "atss_id": "RecPer",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=RecPer&titolo=Perush ‘al ha-Torah: b‘al derekh ha-emet&autore=Recanati, Menahem ben Benjamin&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-059",
+      "inventory_number_atss": 59,
+      "inventory_number_within_format": "33",
+      "format": "Cuarto",
+      "inventory_label": "Sepher dikduck.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Kimchi, Moses",
+          "title": "Sefer diqduq",
+          "language_source": "ebraico",
+          "atss_id": "KimDiq",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=KimDiq&titolo=Sefer diqduq&autore=Kimchi, Moses&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-060",
+      "inventory_number_atss": 60,
+      "inventory_number_within_format": "34",
+      "format": "Cuarto",
+      "inventory_label": "Mori Utopia.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "More, Thomas",
+          "title": "Utopia",
+          "language_source": "latino",
+          "atss_id": "MorUto",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MorUto&titolo=Utopia&autore=More, Thomas&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-061",
+      "inventory_number_atss": 61,
+      "inventory_number_within_format": "35",
+      "format": "Cuarto",
+      "inventory_label": "Snellii Tiphys Batavus.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Snel Van Royen, Willebrord",
+          "title": "Tiphys Batavus",
+          "language_source": "latino",
+          "atss_id": "SneTiph",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SneTiph&titolo=Tiphys Batavus&autore=Snel Van Royen, Willebrord&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-062",
+      "inventory_number_atss": 62,
+      "inventory_number_within_format": "36",
+      "format": "Cuarto",
+      "inventory_label": "Gregorii Optica Promota. Lond. 1663.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Gregory, James",
+          "title": "Optica promota",
+          "language_source": "latino",
+          "atss_id": "GregOpt",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=GregOpt&titolo=Optica promota&autore=Gregory, James&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-063",
+      "inventory_number_atss": 63,
+      "inventory_number_within_format": "37",
+      "format": "Cuarto",
+      "inventory_label": "Todas Las obras de de Gongora. Madrid 1633.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Góngora y Argote, Luis de",
+          "title": "Todas las obras 1633",
+          "language_source": "spagnolo",
+          "atss_id": "Gon1633",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Gon1633&titolo=Todas las obras 1633&autore=Góngora y Argote, Luis de&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-064",
+      "inventory_number_atss": 64,
+      "inventory_number_within_format": "38",
+      "format": "Cuarto",
+      "inventory_label": "a Schooten Principia Matheseos Univers. 1651.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Schooten, Frans van",
+          "title": "Principia matheseos universalis",
+          "language_source": "latino",
+          "atss_id": "SchoPM",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SchoPM&titolo=Principia matheseos universalis&autore=Schooten, Frans van&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-065",
+      "inventory_number_atss": 65,
+      "inventory_number_within_format": "39",
+      "format": "Cuarto",
+      "inventory_label": "Comedia Famosa del Perez de Montalvan.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Montalván, Juan Pérez de",
+          "title": "Comedia famosa. El divino nazareno Sanson",
+          "language_source": "spagnolo",
+          "atss_id": "MonCom",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MonCom&titolo=Comedia famosa. El divino nazareno Sanson&autore=Montalván, Juan Pérez de&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-066",
+      "inventory_number_atss": 66,
+      "inventory_number_within_format": "40",
+      "format": "Cuarto",
+      "inventory_label": "Lansbergii Comm. in Motum Terrae, Middelb. 1630.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Lansberge, Johan Philip",
+          "title": "Commentationes in motum Terrae",
+          "language_source": "latino",
+          "atss_id": "LansMot",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=LansMot&titolo=Commentationes in motum Terrae&autore=Lansberge, Johan Philip&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-067",
+      "inventory_number_atss": 67,
+      "inventory_number_within_format": "41",
+      "format": "Cuarto",
+      "inventory_label": "Mansvelt adversus anonymum Theol.-Pol.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Mansvelt, Regnier de",
+          "title": "Adversus anonymum theologo-politicum liber singularis",
+          "language_source": "latino",
+          "atss_id": "ManATP",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ManATP&titolo=Adversus anonymum theologo-politicum liber singularis&autore=Mansvelt, Regnier de&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-068",
+      "inventory_number_atss": 68,
+      "inventory_number_within_format": "42",
+      "format": "Cuarto",
+      "inventory_label": "Stenon de Solido. Flor. 1669.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Steensen, Niels",
+          "title": "De solido intra solidum naturaliter contento",
+          "language_source": "latino",
+          "atss_id": "StenSol",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=StenSol&titolo=De solido intra solidum naturaliter contento&autore=Steensen, Niels&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-070",
+      "inventory_number_atss": 70,
+      "inventory_number_within_format": "44",
+      "format": "Cuarto",
+      "inventory_label": "Lansbergii Cyclometria nova.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Lansberge, Johan Philip",
+          "title": "Cyclometriae novae libri duo",
+          "language_source": "latino",
+          "atss_id": "LansCyc",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=LansCyc&titolo=Cyclometriae novae libri duo&autore=Lansberge, Johan Philip&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-071",
+      "inventory_number_atss": 71,
+      "inventory_number_within_format": "45",
+      "format": "Cuarto",
+      "inventory_label": "Fabricii Mannemium et Lutrea Caesaria.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Fabricius, Johann Seobald",
+          "title": "Manheimium et Lutrea Caesarea",
+          "language_source": "latino",
+          "atss_id": "FabMan",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=FabMan&titolo=Manheimium et Lutrea Caesarea&autore=Fabricius, Johann Seobald&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-072",
+      "inventory_number_atss": 72,
+      "inventory_number_within_format": "46",
+      "format": "Cuarto",
+      "inventory_label": "Algebra door Kinckhuysen.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Kinckhuysen, Gerard",
+          "title": "Algebra",
+          "language_source": "nederlandese",
+          "atss_id": "KinAlg",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=KinAlg&titolo=Algebra&autore=Kinckhuysen, Gerard&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-073",
+      "inventory_number_atss": 73,
+      "inventory_number_within_format": "47",
+      "format": "Cuarto",
+      "inventory_label": "Gront der meetkunst door Kinckhuysen.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Kinckhuysen, Gerard",
+          "title": "De grondt der meet-konst",
+          "language_source": "nederlandese",
+          "atss_id": "KinGron",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=KinGron&titolo=De grondt der meet-konst&autore=Kinckhuysen, Gerard&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-074",
+      "inventory_number_atss": 74,
+      "inventory_number_within_format": "48",
+      "format": "Cuarto",
+      "inventory_label": "De Meetkunst door Kineckhuysen.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Kinckhuysen, Gerard",
+          "title": "Geometria",
+          "language_source": "nederlandese",
+          "atss_id": "KinGeom",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=KinGeom&titolo=Geometria&autore=Kinckhuysen, Gerard&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-075",
+      "inventory_number_atss": 75,
+      "inventory_number_within_format": "49",
+      "format": "Cuarto",
+      "inventory_label": "Scheiner Refractiones Caelestes.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Scheiner, Christoph",
+          "title": "Refractiones coelestes",
+          "language_source": "latino",
+          "atss_id": "ScheRef",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ScheRef&titolo=Refractiones coelestes&autore=Scheiner, Christoph&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-076",
+      "inventory_number_atss": 76,
+      "inventory_number_within_format": "50",
+      "format": "Cuarto",
+      "inventory_label": "Lansbergii Progymnasmata astron. Restituta.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Lansberge, Johan Philip",
+          "title": "Progymnasmatum astronomiae restitutae",
+          "language_source": "latino",
+          "atss_id": "LansPro",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=LansPro&titolo=Progymnasmatum astronomiae restitutae&autore=Lansberge, Johan Philip&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-077",
+      "inventory_number_atss": 77,
+      "inventory_number_within_format": "51",
+      "format": "Cuarto",
+      "inventory_label": "J. Lansbergii Apologia pro P. Lansbergio.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Lansberge, Jacob van",
+          "title": "Apologia pro commentationibus Philippi Lansbergii in motum terrae",
+          "language_source": "latino",
+          "atss_id": "LansJAp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=LansJAp&titolo=Apologia pro commentationibus Philippi Lansbergii in motum terrae&autore=Lansberge, Jacob van&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-078",
+      "inventory_number_atss": 78,
+      "inventory_number_within_format": "52",
+      "format": "Cuarto",
+      "inventory_label": "Wouter Verstap, arithmetica.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Verstap, Wouter",
+          "title": "Arithmetica philosophica",
+          "language_source": "nederlandese",
+          "atss_id": "VersAri",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=VersAri&titolo=Arithmetica philosophica&autore=Verstap, Wouter&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-079",
+      "inventory_number_atss": 79,
+      "inventory_number_within_format": "53",
+      "format": "Cuarto",
+      "inventory_label": "Bartholini dioristice.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Bartholin, Rasmus",
+          "title": "Dioristice",
+          "language_source": "latino",
+          "atss_id": "RBarDio",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=RBarDio&titolo=Dioristice&autore=Bartholin, Rasmus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-080",
+      "inventory_number_atss": 80,
+      "inventory_number_within_format": "54",
+      "format": "Cuarto",
+      "inventory_label": "Keppleri Eclogae Chronicae.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Kepler, Johannes",
+          "title": "Eclogae chronicae",
+          "language_source": "latino",
+          "atss_id": "KepEcl",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=KepEcl&titolo=Eclogae chronicae&autore=Kepler, Johannes&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-081",
+      "inventory_number_atss": 81,
+      "inventory_number_within_format": "55",
+      "format": "Cuarto",
+      "inventory_label": "Calepinus 9 Ling.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Calepio, Ambrogio",
+          "title": "Linguarum novem dictionarium",
+          "language_source": "latino, greco, ebraico, francese, italiano, tedesco, spagnolo, inglese, nederlandese",
+          "atss_id": "CalDict9",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=CalDict9&titolo=Linguarum novem dictionarium&autore=Calepio, Ambrogio&lingua=latino, greco, ebraico, francese, italiano, tedesco, spagnolo, inglese, nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-082",
+      "inventory_number_atss": 82,
+      "inventory_number_within_format": "1",
+      "format": "Octavo",
+      "inventory_label": "Chidushim",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Gerondi, Nissim ben Reuben",
+          "title": "Chidushe ha-Rav rabenu Nisim zal",
+          "language_source": "ebraico",
+          "atss_id": "GerChi",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=GerChi&titolo=Chidushe ha-Rav rabenu Nisim zal&autore=Gerondi, Nissim ben Reuben&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-083",
+      "inventory_number_atss": 83,
+      "inventory_number_within_format": "2",
+      "format": "Octavo",
+      "inventory_label": "Sefer she’erit Yosef.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "‘ibn Werga, Yosef",
+          "title": "Sefer she‘erit Yosef",
+          "language_source": "ebraico",
+          "atss_id": "IbnWShe",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=IbnWShe&titolo=Sefer she‘erit Yosef&autore=‘ibn Werga, Yosef&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-084",
+      "inventory_number_atss": 84,
+      "inventory_number_within_format": "3",
+      "format": "Octavo",
+      "inventory_label": "Sefer panim chadashot.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Jesurun, Isaac ben Abraham Hayyim",
+          "title": "Sefer Panim chadashot",
+          "language_source": "ebraico",
+          "atss_id": "JesPan",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=JesPan&titolo=Sefer Panim chadashot&autore=Jesurun, Isaac ben Abraham Hayyim&lingua=ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-085",
+      "inventory_number_atss": 85,
+      "inventory_number_within_format": "4",
+      "format": "Octavo",
+      "inventory_label": "Lexicon Schrevelii 1654. Gr. Lat.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Schrevel, Cornelis",
+          "title": "Lexicon manuale Graeco-Latinum et Latino-Graecum",
+          "language_source": "greco, latino",
+          "atss_id": "SchrLex",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SchrLex&titolo=Lexicon manuale Graeco-Latinum et Latino-Graecum&autore=Schrevel, Cornelis&lingua=greco, latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-086",
+      "inventory_number_atss": 86,
+      "inventory_number_within_format": "5",
+      "format": "Octavo",
+      "inventory_label": "Bartholini anatomia 1651.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Bartholin, Thomas",
+          "title": "Anatomia",
+          "language_source": "latino",
+          "atss_id": "BartAna",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BartAna&titolo=Anatomia&autore=Bartholin, Thomas&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-087",
+      "inventory_number_atss": 87,
+      "inventory_number_within_format": "6",
+      "format": "Octavo",
+      "inventory_label": "Machiavel. Basil.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Machiavelli, Niccolò",
+          "title": "Princeps",
+          "language_source": "latino",
+          "atss_id": "MachPri",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MachPri&titolo=Princeps&autore=Machiavelli, Niccolò&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-088",
+      "inventory_number_atss": 88,
+      "inventory_number_within_format": "7",
+      "format": "Octavo",
+      "inventory_label": "Hippocrates 2 vol. 1554.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Hippocrates",
+          "title": "Opera quae ad nos extant omnia",
+          "language_source": "latino",
+          "atss_id": "HipOp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=HipOp&titolo=Opera quae ad nos extant omnia&autore=Hippocrates&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-089",
+      "inventory_number_atss": 89,
+      "inventory_number_within_format": "8",
+      "format": "Octavo",
+      "inventory_label": "Epicteti Enchiridion cum tab. Cebetis cum Wolfii annot.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Epictetus",
+          "title": "Encheiridion",
+          "language_source": "latino",
+          "atss_id": "EpiEnc",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=EpiEnc&titolo=Encheiridion&autore=Epictetus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-090",
+      "inventory_number_atss": 90,
+      "inventory_number_within_format": "9",
+      "format": "Octavo",
+      "inventory_label": "Franciosini Vocabolario Ital. e Spagn.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Franciosini, Lorenzo",
+          "title": "Vocabolario italiano, e spagnolo",
+          "language_source": "italiano/spagnolo",
+          "atss_id": "FrancVocIS",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=FrancVocIS&titolo=Vocabolario italiano, e spagnolo&autore=Franciosini, Lorenzo&lingua=italiano/spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-091",
+      "inventory_number_atss": 91,
+      "inventory_number_within_format": "10",
+      "format": "Octavo",
+      "inventory_label": "Arrianus de Expedit. Alex. M. Amst. 1668.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Arrianus,  Flavius",
+          "title": "De expeditione Alexandri Magni",
+          "language_source": "greco, latino",
+          "atss_id": "ArrAlex",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ArrAlex&titolo=De expeditione Alexandri Magni&autore=Arrianus,  Flavius&lingua=greco, latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-092",
+      "inventory_number_atss": 92,
+      "inventory_number_within_format": "11",
+      "format": "Octavo",
+      "inventory_label": "Politycke Weegschael door V. H. 1661.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Van den Hove, Jan",
+          "title": "Consideratien van Staat ofte polityke Weegschaal ",
+          "language_source": "nederlandese",
+          "atss_id": "HovCons",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=HovCons&titolo=Consideratien van Staat ofte polityke Weegschaal &autore=Van den Hove, Jan&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-093",
+      "inventory_number_atss": 93,
+      "inventory_number_within_format": "12",
+      "format": "Octavo",
+      "inventory_label": "Buxtorfii Thesaurus gramm.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Buxtorf, Johannes",
+          "title": "Thesaurus grammaticus linguae sanctae Hebraeae",
+          "language_source": "latino/ebraico",
+          "atss_id": "BuxGra",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BuxGra&titolo=Thesaurus grammaticus linguae sanctae Hebraeae&autore=Buxtorf, Johannes&lingua=latino/ebraico&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-094",
+      "inventory_number_atss": 94,
+      "inventory_number_within_format": "13",
+      "format": "Octavo",
+      "inventory_label": "Dictionarium Lat. Belg.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Binnart, Martin",
+          "title": "Biglotton amplificatum",
+          "language_source": "latino/tedesco",
+          "atss_id": "BinBigl",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BinBigl&titolo=Biglotton amplificatum&autore=Binnart, Martin&lingua=latino/tedesco&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-095",
+      "inventory_number_atss": 95,
+      "inventory_number_within_format": "14",
+      "format": "Octavo",
+      "inventory_label": "Petronius Arbiter cum Comm. 1669 Amstel.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Petronius Arbiter, Titus",
+          "title": "Satyricon",
+          "language_source": "latino",
+          "atss_id": "PetrSat",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PetrSat&titolo=Satyricon&autore=Petronius Arbiter, Titus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-096",
+      "inventory_number_atss": 96,
+      "inventory_number_within_format": "15",
+      "format": "Octavo",
+      "inventory_label": "Metii Alcmariani Instit. astron. libri 3.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Adriaanszoon, Adriaan",
+          "title": "Universae astronomiae brevis, dilucida et facilis Institutio",
+          "language_source": "latino",
+          "atss_id": "AdrAst",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=AdrAst&titolo=Universae astronomiae brevis, dilucida et facilis Institutio&autore=Adriaanszoon, Adriaan&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-097",
+      "inventory_number_atss": 97,
+      "inventory_number_within_format": "16",
+      "format": "Octavo",
+      "inventory_label": "Novellas Exemplares de Savedra.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Cervantes Saavedra, Miguel de",
+          "title": "Novelas exemplares",
+          "language_source": "spagnolo",
+          "atss_id": "CervNov",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=CervNov&titolo=Novelas exemplares&autore=Cervantes Saavedra, Miguel de&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-098",
+      "inventory_number_atss": 98,
+      "inventory_number_within_format": "17",
+      "format": "Octavo",
+      "inventory_label": "Las Obras de Perez. 1644.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Pérez, Antonio",
+          "title": "Las obras y relaciones",
+          "language_source": "spagnolo",
+          "atss_id": "PerObRe",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PerObRe&titolo=Las obras y relaciones&autore=Pérez, Antonio&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-099",
+      "inventory_number_atss": 99,
+      "inventory_number_within_format": "18",
+      "format": "Octavo",
+      "inventory_label": "Tulpii Observationes Med. 1672.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Tulp, Nicolaes",
+          "title": "Observationes medicae",
+          "language_source": "latino",
+          "atss_id": "TulpObs",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=TulpObs&titolo=Observationes medicae&autore=Tulp, Nicolaes&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-100",
+      "inventory_number_atss": 100,
+      "inventory_number_within_format": "19",
+      "format": "Octavo",
+      "inventory_label": "Boyle de Elatere et gravitate aeris. 1663. Lond.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Boyle, Robert",
+          "title": "Defensio doctrinae de elatere et gravitate aeris",
+          "language_source": "latino",
+          "atss_id": "BoyDef",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BoyDef&titolo=Defensio doctrinae de elatere et gravitate aeris&autore=Boyle, Robert&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-101",
+      "inventory_number_atss": 101,
+      "inventory_number_within_format": "20",
+      "format": "Octavo",
+      "inventory_label": "Luciani mortuorum dialogi.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Lucianus Samosatensis",
+          "title": "Dialogi selecti",
+          "language_source": "greco, latino",
+          "atss_id": "LucDia",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=LucDia&titolo=Dialogi selecti&autore=Lucianus Samosatensis&lingua=greco, latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-102",
+      "inventory_number_atss": 102,
+      "inventory_number_within_format": "21",
+      "format": "Octavo",
+      "inventory_label": "Pererius in Danielem. 1602. Lugd.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Pereira, Bento",
+          "title": "Commentariorum in Danielem prophetam libri sexdecim",
+          "language_source": "latino",
+          "atss_id": "PerComm",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PerComm&titolo=Commentariorum in Danielem prophetam libri sexdecim&autore=Pereira, Bento&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-103",
+      "inventory_number_atss": 103,
+      "inventory_number_within_format": "22",
+      "format": "Octavo",
+      "inventory_label": "Julius Caesar.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Iulius Caesar, Caius",
+          "title": "C. Iulii Caesaris quae exstant",
+          "language_source": "latino",
+          "atss_id": "CaesExst",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=CaesExst&titolo=C. Iulii Caesaris quae exstant&autore=Iulius Caesar, Caius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-104",
+      "inventory_number_atss": 104,
+      "inventory_number_within_format": "23",
+      "format": "Octavo",
+      "inventory_label": "Sandii Nucleus Hist. Eccles.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Sand, Christopher",
+          "title": "Nucleus historiae ecclesiasticae",
+          "language_source": "greco, latino",
+          "atss_id": "SanNuc",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SanNuc&titolo=Nucleus historiae ecclesiasticae&autore=Sand, Christopher&lingua=greco, latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-105",
+      "inventory_number_atss": 105,
+      "inventory_number_within_format": "24",
+      "format": "Octavo",
+      "inventory_label": "De brieven van Seneca.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Seneca, Lucius Annaeus",
+          "title": "Alle de brieven van L. Annaeus Seneka, aan Lucilius geschreven",
+          "language_source": "nederlandese",
+          "atss_id": "SenBri",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SenBri&titolo=Alle de brieven van L. Annaeus Seneka, aan Lucilius geschreven&autore=Seneca, Lucius Annaeus&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-106",
+      "inventory_number_atss": 106,
+      "inventory_number_within_format": "25",
+      "format": "Octavo",
+      "inventory_label": "Kekkermani Logica.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Keckermann, Bartholomaeus",
+          "title": "Systema logicae",
+          "language_source": "latino",
+          "atss_id": "KecSysL",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=KecSysL&titolo=Systema logicae&autore=Keckermann, Bartholomaeus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-107",
+      "inventory_number_atss": 107,
+      "inventory_number_within_format": "26",
+      "format": "Octavo",
+      "inventory_label": "Munsteri Gramm. Ebr. Eliae Levitae.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Elia Levita",
+          "title": "Grammatica Hebraea",
+          "language_source": "latino",
+          "atss_id": "ELevGraH",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ELevGraH&titolo=Grammatica Hebraea&autore=Elia Levita&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-108",
+      "inventory_number_atss": 108,
+      "inventory_number_within_format": "27",
+      "format": "Octavo",
+      "inventory_label": "Pinto Delgado Poema de la Reyna Ester.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Pinto Delgado, João",
+          "title": "Poema de la reyna Ester",
+          "language_source": "portoghese",
+          "atss_id": "PiDeEst",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PiDeEst&titolo=Poema de la reyna Ester&autore=Pinto Delgado, João&lingua=portoghese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-109",
+      "inventory_number_atss": 109,
+      "inventory_number_within_format": "28",
+      "format": "Octavo",
+      "inventory_label": "Rhenii Tyrocinium Ling. Gr.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Rhenius, Johannes",
+          "title": "Tirocinium linguae Graecae",
+          "language_source": "greco, latino",
+          "atss_id": "RhenTir",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=RhenTir&titolo=Tirocinium linguae Graecae&autore=Rhenius, Johannes&lingua=greco, latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-110",
+      "inventory_number_atss": 110,
+      "inventory_number_within_format": "29",
+      "format": "Octavo",
+      "inventory_label": "Vossii Instit. L. G.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Cleynaerts, Nicolaes",
+          "title": "Institutiones linguae graecae",
+          "language_source": "greco/latino",
+          "atss_id": "CleInst",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=CleInst&titolo=Institutiones linguae graecae&autore=Cleynaerts, Nicolaes&lingua=greco/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-111",
+      "inventory_number_atss": 111,
+      "inventory_number_within_format": "30",
+      "format": "Octavo",
+      "inventory_label": "Scioppii Grammatica Philos.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Schoppe, Caspar",
+          "title": "Grammatica philosophica",
+          "language_source": "latino",
+          "atss_id": "SchGrPh",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SchGrPh&titolo=Grammatica philosophica&autore=Schoppe, Caspar&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-112",
+      "inventory_number_atss": 112,
+      "inventory_number_within_format": "31",
+      "format": "Octavo",
+      "inventory_label": "Grotius de Imperio Summarum Potestatum circa Sacra.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Groot, Huig van",
+          "title": "De imperio summarum potestatum circa sacra",
+          "language_source": "latino",
+          "atss_id": "GrooImp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=GrooImp&titolo=De imperio summarum potestatum circa sacra&autore=Groot, Huig van&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-113",
+      "inventory_number_atss": 113,
+      "inventory_number_within_format": "32",
+      "format": "Octavo",
+      "inventory_label": "Metii Astrolabium.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Adriaanszoon, Adriaan",
+          "title": "Fundamentale onderwysinghe",
+          "language_source": "nederlandese",
+          "atss_id": "AdrFund",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=AdrFund&titolo=Fundamentale onderwysinghe&autore=Adriaanszoon, Adriaan&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-114",
+      "inventory_number_atss": 114,
+      "inventory_number_within_format": "33",
+      "format": "Octavo",
+      "inventory_label": "De Graefs driehoeksmeting.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Graaf, Abraham de",
+          "title": "Vier boeken",
+          "language_source": "nederlandese",
+          "atss_id": "GraaVier",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=GraaVier&titolo=Vier boeken&autore=Graaf, Abraham de&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-115",
+      "inventory_number_atss": 115,
+      "inventory_number_within_format": "34",
+      "format": "Octavo",
+      "inventory_label": "El Criticon. Vol. 3",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Gracián y Morales, Baltasar",
+          "title": "El Criticón (3)",
+          "language_source": "spagnolo",
+          "atss_id": "GracCrit3",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=GracCrit3&titolo=El Criticón (3)&autore=Gracián y Morales, Baltasar&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-116",
+      "inventory_number_atss": 116,
+      "inventory_number_within_format": "35",
+      "format": "Octavo",
+      "inventory_label": "Vossii Rud. Gr.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Voss, Gerhard Johann",
+          "title": "Rudimenta linguae Graecae",
+          "language_source": "greco, latino",
+          "atss_id": "VossRud",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=VossRud&titolo=Rudimenta linguae Graecae&autore=Voss, Gerhard Johann&lingua=greco, latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-117",
+      "inventory_number_atss": 117,
+      "inventory_number_within_format": "36",
+      "format": "Octavo",
+      "inventory_label": "Raetken Spaense Grammatica.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Raetken, Ulrick",
+          "title": "Gramatica [de] la léngua españòla",
+          "language_source": "spagnolo",
+          "atss_id": "RaeGram",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=RaeGram&titolo=Gramatica [de] la léngua españòla&autore=Raetken, Ulrick&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-118",
+      "inventory_number_atss": 118,
+      "inventory_number_within_format": "37",
+      "format": "Octavo",
+      "inventory_label": "Ben Israel Esperanca de Israel.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Menasseh ben Israel",
+          "title": "Esperança de Israel",
+          "language_source": "spagnolo",
+          "atss_id": "MenEsp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MenEsp&titolo=Esperança de Israel&autore=Menasseh ben Israel&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-119",
+      "inventory_number_atss": 119,
+      "inventory_number_within_format": "38",
+      "format": "Octavo",
+      "inventory_label": "Homeri Iliad. Gr.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Homerus",
+          "title": "Ilias",
+          "language_source": "greco/latino",
+          "atss_id": "HomIli",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=HomIli&titolo=Ilias&autore=Homerus&lingua=greco/latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-120",
+      "inventory_number_atss": 120,
+      "inventory_number_within_format": "39",
+      "format": "Octavo",
+      "inventory_label": "Dialogues Francois.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Sin atribución en la fuente",
+          "title": "Colloquia et dictionariolum octo linguarum",
+          "language_source": "latino, francese, nederlandese, tedesco, spagnolo, italiano, inglese, portoghese",
+          "atss_id": "AnonColl",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=AnonColl&titolo=Colloquia et dictionariolum octo linguarum&autore=&lingua=latino, francese, nederlandese, tedesco, spagnolo, italiano, inglese, portoghese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-121",
+      "inventory_number_atss": 121,
+      "inventory_number_within_format": "1",
+      "format": "Duodécimo",
+      "inventory_label": "Klauberghs uytbreiding van Descartes.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Clauberg, Johann",
+          "title": "Defensio Cartesiana",
+          "language_source": "latino",
+          "atss_id": "ClauDef",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ClauDef&titolo=Defensio Cartesiana&autore=Clauberg, Johann&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-122",
+      "inventory_number_atss": 122,
+      "inventory_number_within_format": "2",
+      "format": "Duodécimo",
+      "inventory_label": "Velthusius de Liene et Generatione.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Velthuysen, Lambert",
+          "title": "Tractatus duo medico-physici",
+          "language_source": "latino",
+          "atss_id": "VeltMed",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=VeltMed&titolo=Tractatus duo medico-physici&autore=Velthuysen, Lambert&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-123",
+      "inventory_number_atss": 123,
+      "inventory_number_within_format": "3",
+      "format": "Duodécimo",
+      "inventory_label": "Neri ars vitraria 1668. Amst. cum fig.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Neri, Antonio",
+          "title": "De arte vitraria",
+          "language_source": "latino",
+          "atss_id": "NerVitr",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=NerVitr&titolo=De arte vitraria&autore=Neri, Antonio&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-124",
+      "inventory_number_atss": 124,
+      "inventory_number_within_format": "4",
+      "format": "Duodécimo",
+      "inventory_label": "Salustius.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Sallustius  Crispus, C.",
+          "title": "C. Sallustius Crispus cum veterum historicorum fragmentis",
+          "language_source": "latino",
+          "atss_id": "SalFrag",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SalFrag&titolo=C. Sallustius Crispus cum veterum historicorum fragmentis&autore=Sallustius  Crispus, C.&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-125",
+      "inventory_number_atss": 125,
+      "inventory_number_within_format": "5",
+      "format": "Duodécimo",
+      "inventory_label": "Logique ou l'art de penser.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Arnauld, Antoine - Nicole, Pierre",
+          "title": "La logique ou l’art de penser",
+          "language_source": "francese",
+          "atss_id": "ArnNicLog",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ArnNicLog&titolo=La logique ou l’art de penser&autore=Arnauld, Antoine - Nicole, Pierre&lingua=francese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-126",
+      "inventory_number_atss": 126,
+      "inventory_number_within_format": "6",
+      "format": "Duodécimo",
+      "inventory_label": "Voyage d'Espagne. 1666.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Aerssen, François van",
+          "title": "Voyage d’Espagne",
+          "language_source": "francese",
+          "atss_id": "AersVoy",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=AersVoy&titolo=Voyage d’Espagne&autore=Aerssen, François van&lingua=francese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-127",
+      "inventory_number_atss": 127,
+      "inventory_number_within_format": "7",
+      "format": "Duodécimo",
+      "inventory_label": "Claubergii Logica.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Clauberg, Johann",
+          "title": "Logica vetus et nova",
+          "language_source": "latino",
+          "atss_id": "ClauLog",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ClauLog&titolo=Logica vetus et nova&autore=Clauberg, Johann&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-128",
+      "inventory_number_atss": 128,
+      "inventory_number_within_format": "8",
+      "format": "Duodécimo",
+      "inventory_label": "Senecae Epistolae.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Seneca, Lucius Annaeus",
+          "title": "Epistolae",
+          "language_source": "latino",
+          "atss_id": "SenEp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SenEp&titolo=Epistolae&autore=Seneca, Lucius Annaeus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-129",
+      "inventory_number_atss": 129,
+      "inventory_number_within_format": "9",
+      "format": "Duodécimo",
+      "inventory_label": "Hobbes Elementa Philosophica.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Hobbes, Thomas",
+          "title": "Elementa philosophica de cive",
+          "language_source": "latino",
+          "atss_id": "HobEPh",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=HobEPh&titolo=Elementa philosophica de cive&autore=Hobbes, Thomas&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-130",
+      "inventory_number_atss": 130,
+      "inventory_number_within_format": "10",
+      "format": "Duodécimo",
+      "inventory_label": "Clapmarius de arcanis Rerumpp.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Clapmar, Arnold",
+          "title": "De arcanis rerumpublicarum",
+          "language_source": "No indicada",
+          "atss_id": "ClaArcR",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=ClaArcR&titolo=De arcanis rerumpublicarum&autore=Clapmar, Arnold&lingua=&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-131",
+      "inventory_number_atss": 131,
+      "inventory_number_within_format": "11",
+      "format": "Duodécimo",
+      "inventory_label": "Kerkring in currum Triumphalem.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Kerckring, Theodorus",
+          "title": "Commentarius in Currum triumphalem antimonii",
+          "language_source": "latino",
+          "atss_id": "KerCur",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=KerCur&titolo=Commentarius in Currum triumphalem antimonii&autore=Kerckring, Theodorus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-132",
+      "inventory_number_atss": 132,
+      "inventory_number_within_format": "12",
+      "format": "Duodécimo",
+      "inventory_label": "Boyle Paradoxa Hydrostatica.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Boyle, Robert",
+          "title": "Paradoxa hydrostatica",
+          "language_source": "latino",
+          "atss_id": "BoyPH",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BoyPH&titolo=Paradoxa hydrostatica&autore=Boyle, Robert&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-133",
+      "inventory_number_atss": 133,
+      "inventory_number_within_format": "13",
+      "format": "Duodécimo",
+      "inventory_label": "Baudii Epist. et Orationes.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Baudier, Dominique",
+          "title": "Epistolae semicenturia auctae",
+          "language_source": "latino",
+          "atss_id": "BauEp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BauEp&titolo=Epistolae semicenturia auctae&autore=Baudier, Dominique&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-134",
+      "inventory_number_atss": 134,
+      "inventory_number_within_format": "14",
+      "format": "Duodécimo",
+      "inventory_label": "Martialis cum notis Farnabii.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Martialis, M. Valerius",
+          "title": "Epigrammata, cum notis Th. Farnabii",
+          "language_source": "latino",
+          "atss_id": "MartEpig",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MartEpig&titolo=Epigrammata, cum notis Th. Farnabii&autore=Martialis, M. Valerius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-135",
+      "inventory_number_atss": 135,
+      "inventory_number_within_format": "15",
+      "format": "Duodécimo",
+      "inventory_label": "Wolzogen de Scripturarum interprete.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Wolzogen, Johann Ludwig von",
+          "title": "De scripturarum interprete",
+          "language_source": "latino",
+          "atss_id": "WolSI",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=WolSI&titolo=De scripturarum interprete&autore=Wolzogen, Johann Ludwig von&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-136",
+      "inventory_number_atss": 136,
+      "inventory_number_within_format": "16",
+      "format": "Duodécimo",
+      "inventory_label": "Plinii Secundi Epistolae cum Panegyricis.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Plinius Caecilius Secundus, Caius",
+          "title": "Epistolarum libri novem",
+          "language_source": "latino",
+          "atss_id": "PlinEp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PlinEp&titolo=Epistolarum libri novem&autore=Plinius Caecilius Secundus, Caius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-137",
+      "inventory_number_atss": 137,
+      "inventory_number_within_format": "17",
+      "format": "Duodécimo",
+      "inventory_label": "Senecae Tragediae.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Seneca, Lucius Annaeus",
+          "title": "Tragoediae",
+          "language_source": "latino",
+          "atss_id": "SenTrag",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=SenTrag&titolo=Tragoediae&autore=Seneca, Lucius Annaeus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-138",
+      "inventory_number_atss": 138,
+      "inventory_number_within_format": "18",
+      "format": "Duodécimo",
+      "inventory_label": "Mostarts Sendbriefschrijver.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Mostaert, Daniël",
+          "title": "Nederduytse secretaris oft zendbriefschryver",
+          "language_source": "nederlandese",
+          "atss_id": "MostNeSe",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MostNeSe&titolo=Nederduytse secretaris oft zendbriefschryver&autore=Mostaert, Daniël&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-139",
+      "inventory_number_atss": 139,
+      "inventory_number_within_format": "19",
+      "format": "Duodécimo",
+      "inventory_label": "Johannis Secundi Opera.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Everaerts, Jan",
+          "title": "Iohannis Secundi Opera",
+          "language_source": "latino",
+          "atss_id": "EveSec",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=EveSec&titolo=Iohannis Secundi Opera&autore=Everaerts, Jan&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-140",
+      "inventory_number_atss": 140,
+      "inventory_number_within_format": "20",
+      "format": "Duodécimo",
+      "inventory_label": "Ovidius 3 vol.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Ovidius Naso, Publius",
+          "title": "Opera 3 voll.",
+          "language_source": "latino",
+          "atss_id": "Ovid3",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Ovid3&titolo=Opera 3 voll.&autore=Ovidius Naso, Publius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-141",
+      "inventory_number_atss": 141,
+      "inventory_number_within_format": "21",
+      "format": "Duodécimo",
+      "inventory_label": "Verulamii Sermones fideles.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Bacon, Francis",
+          "title": "Sermones fideles",
+          "language_source": "latino",
+          "atss_id": "BacSerm",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BacSerm&titolo=Sermones fideles&autore=Bacon, Francis&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-142",
+      "inventory_number_atss": 142,
+      "inventory_number_within_format": "22",
+      "format": "Duodécimo",
+      "inventory_label": "Le Visioni Politique.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Leti, Gregorio",
+          "title": "Le visioni politiche",
+          "language_source": "italiano",
+          "atss_id": "LetiVis",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=LetiVis&titolo=Le visioni politiche&autore=Leti, Gregorio&lingua=italiano&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-143",
+      "inventory_number_atss": 143,
+      "inventory_number_within_format": "23",
+      "format": "Duodécimo",
+      "inventory_label": "Curtius.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Curtius Rufus, Quintus",
+          "title": "Historiarum libri",
+          "language_source": "latino",
+          "atss_id": "CurtHist",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=CurtHist&titolo=Historiarum libri&autore=Curtius Rufus, Quintus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-144",
+      "inventory_number_atss": 144,
+      "inventory_number_within_format": "24",
+      "format": "Duodécimo",
+      "inventory_label": "Virgilius.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Vergilius Maro, Publius",
+          "title": "Opera studio Pulmanni",
+          "language_source": "latino",
+          "atss_id": "VergPulm",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=VergPulm&titolo=Opera studio Pulmanni&autore=Vergilius Maro, Publius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-145",
+      "inventory_number_atss": 145,
+      "inventory_number_within_format": "25",
+      "format": "Duodécimo",
+      "inventory_label": "Plautus 1652.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Plautus, T. Maccius",
+          "title": "Comoediae superstites viginti",
+          "language_source": "latino",
+          "atss_id": "PlauCom",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PlauCom&titolo=Comoediae superstites viginti&autore=Plautus, T. Maccius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-146",
+      "inventory_number_atss": 146,
+      "inventory_number_within_format": "26",
+      "format": "Duodécimo",
+      "inventory_label": "Ciceronis Epistolae.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Cicero, Marcus Tullius",
+          "title": "Epistolae ad Atticum, Brutum, et Q. Fratem",
+          "language_source": "latino",
+          "atss_id": "CicEpABQ",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=CicEpABQ&titolo=Epistolae ad Atticum, Brutum, et Q. Fratem&autore=Cicero, Marcus Tullius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-147",
+      "inventory_number_atss": 147,
+      "inventory_number_within_format": "27",
+      "format": "Duodécimo",
+      "inventory_label": "Petrarcha de Vita Solitaria.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Petrarca, Francesco",
+          "title": "De vita solitaria",
+          "language_source": "latino",
+          "atss_id": "PetrSol",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=PetrSol&titolo=De vita solitaria&autore=Petrarca, Francesco&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-148",
+      "inventory_number_atss": 148,
+      "inventory_number_within_format": "28",
+      "format": "Duodécimo",
+      "inventory_label": "Justinianus.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Iustinianus, Flavius Petrus Sabbatius",
+          "title": "Institutionum libri quattuor",
+          "language_source": "latino",
+          "atss_id": "IustIst",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=IustIst&titolo=Institutionum libri quattuor&autore=Iustinianus, Flavius Petrus Sabbatius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-149",
+      "inventory_number_atss": 149,
+      "inventory_number_within_format": "29",
+      "format": "Duodécimo",
+      "inventory_label": "Velthusius de Usu rationis in Theologia.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Velthuysen, Lambert",
+          "title": "Dissertatio de usu rationis in theologia",
+          "language_source": "latino",
+          "atss_id": "VelltDiss",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=VelltDiss&titolo=Dissertatio de usu rationis in theologia&autore=Velthuysen, Lambert&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-150",
+      "inventory_number_atss": 150,
+      "inventory_number_within_format": "30",
+      "format": "Duodécimo",
+      "inventory_label": "Euclides.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Melder, Christianus",
+          "title": "Euclidis libri quindecim",
+          "language_source": "latino",
+          "atss_id": "MelEucl",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MelEucl&titolo=Euclidis libri quindecim&autore=Melder, Christianus&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-151",
+      "inventory_number_atss": 151,
+      "inventory_number_within_format": "31",
+      "format": "Duodécimo",
+      "inventory_label": "Ovidii Metam. Tom. Il.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Ovidius Naso, Publius",
+          "title": "Opera",
+          "language_source": "latino",
+          "atss_id": "OvOp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=OvOp&titolo=Opera&autore=Ovidius Naso, Publius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-152",
+      "inventory_number_atss": 152,
+      "inventory_number_within_format": "32",
+      "format": "Duodécimo",
+      "inventory_label": "Obra devota la Cuna.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Quevedo Villegas, Francisco de",
+          "title": "La cuna y sepultura",
+          "language_source": "spagnolo",
+          "atss_id": "QuevCuna",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=QuevCuna&titolo=La cuna y sepultura&autore=Quevedo Villegas, Francisco de&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-153",
+      "inventory_number_atss": 153,
+      "inventory_number_within_format": "33",
+      "format": "Duodécimo",
+      "inventory_label": "Stenonis Observ. anat.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Steensen, Niels",
+          "title": "Observationes anatomicae",
+          "language_source": "latino",
+          "atss_id": "StenObs",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=StenObs&titolo=Observationes anatomicae&autore=Steensen, Niels&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-154",
+      "inventory_number_atss": 154,
+      "inventory_number_within_format": "34",
+      "format": "Duodécimo",
+      "inventory_label": "Phrases Virgil. et Horat.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Sin atribución en la fuente",
+          "title": "Phrases Virgil. et Horat.",
+          "language_source": "latino",
+          "atss_id": "Phras",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Phras&titolo=Phrases Virgil. et Horat.&autore=&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-155",
+      "inventory_number_atss": 155,
+      "inventory_number_within_format": "35",
+      "format": "Duodécimo",
+      "inventory_label": "Virgilius.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Vergilius Maro, Publius",
+          "title": "Opera",
+          "language_source": "latino",
+          "atss_id": "VergOp",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=VergOp&titolo=Opera&autore=Vergilius Maro, Publius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-156",
+      "inventory_number_atss": 156,
+      "inventory_number_within_format": "36",
+      "format": "Duodécimo",
+      "inventory_label": "Ephemerides.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Mizauld, Antoine",
+          "title": "Ephemerides aeris perpetuae",
+          "language_source": "latino",
+          "atss_id": "MizEph",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=MizEph&titolo=Ephemerides aeris perpetuae&autore=Mizauld, Antoine&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-157",
+      "inventory_number_atss": 157,
+      "inventory_number_within_format": "37",
+      "format": "Duodécimo",
+      "inventory_label": "Pharmacopea Amstelred.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Sin atribución en la fuente",
+          "title": "Pharmacopoea Amstelredamensis",
+          "language_source": "latino",
+          "atss_id": "Pharm",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=Pharm&titolo=Pharmacopoea Amstelredamensis&autore=&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-158",
+      "inventory_number_atss": 158,
+      "inventory_number_within_format": "38",
+      "format": "Duodécimo",
+      "inventory_label": "Historie van Karel de II.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Bos, Lambert van den",
+          "title": "De Historie van sijn majesteyt Karel de II.",
+          "language_source": "nederlandese",
+          "atss_id": "BosHist",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BosHist&titolo=De Historie van sijn majesteyt Karel de II.&autore=Bos, Lambert van den&lingua=nederlandese&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-159",
+      "inventory_number_atss": 159,
+      "inventory_number_within_format": "39",
+      "format": "Duodécimo",
+      "inventory_label": "Tacitus.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Tacitus, Cornelius",
+          "title": "Tacitus, et in eum Boxhornii observationes",
+          "language_source": "latino",
+          "atss_id": "TacMZBObs",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=TacMZBObs&titolo=Tacitus, et in eum Boxhornii observationes&autore=Tacitus, Cornelius&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-160",
+      "inventory_number_atss": 160,
+      "inventory_number_within_format": "40",
+      "format": "Duodécimo",
+      "inventory_label": "Elementa Physica.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Nylandt, Franz Wilhelm de",
+          "title": "Elementa physica",
+          "language_source": "latino",
+          "atss_id": "NylElPh",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=NylElPh&titolo=Elementa physica&autore=Nylandt, Franz Wilhelm de&lingua=latino&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    },
+    {
+      "id": "SPI-161",
+      "inventory_number_atss": 161,
+      "inventory_number_within_format": "41",
+      "format": "Duodécimo",
+      "inventory_label": "Obras de Gongora.",
+      "evidence": "Entrada del inventario de 1677, según la transcripción ATSS",
+      "inventory_source": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?inventario=riew&operatore=uguale&par1=biblioteca_spinoza&par2=si&scelta=inventario",
+      "identifications": [
+        {
+          "author": "Góngora y Argote, Luis de",
+          "title": "Todas las obras",
+          "language_source": "spagnolo",
+          "atss_id": "GonTod",
+          "source_url": "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=GonTod&titolo=Todas las obras&autore=Góngora y Argote, Luis de&lingua=spagnolo&par1=biblioteca_spinoza"
+        }
+      ],
+      "edition_review": "Pendiente: las fichas ATSS pueden proponer ediciones alternativas."
+    }
+  ]
+}

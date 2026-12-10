@@ -1,0 +1,33 @@
+name: Publish thinkers portal
+on:
+  push:
+    branches: [cloudflare-dev]
+    paths:
+      - 'templates/pensadores/**'
+      - 'static/pensadores/**'
+      - '.github/workflows/pensadores-publish.yml'
+permissions:
+  contents: read
+concurrency:
+  group: biblioteca-cloudflare-dev
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install flask flask-cors
+      - run: python scripts/build_assets.py
+      - run: python -m unittest discover -s tests -v
+      - run: node --input-type=module --check < worker/index.js
+      # Publish interfaces only: the active D1 catalog is never imported or seeded.
+      - run: npx --yes wrangler@4 deploy
