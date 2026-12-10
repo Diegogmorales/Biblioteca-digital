@@ -56,7 +56,8 @@
         "Titi Lucretii Cari De rerum natura libri sex : ad optimorum exemplarium sidem recensiti : accesserunt variae lectiones : quae in libris mss. & eruditorum commentariis notatu digniores occurrunt",
         "T. Lucretii Cari, De rerum natura libri sex",
         "Titi Lucretii Cari De rerum natura libri sex",
-        "On the Nature of Things"
+        "On the Nature of Things",
+        "Das Wesen der Dinge"
       ],
       "authors": [
         "Lucrecio",
@@ -68,16 +69,18 @@
         "adam-smith/SMI-1055",
         "adam-smith/SMI-1056",
         "adam-smith/SMI-1057",
-        "borges/BOR-040-03"
+        "borges/BOR-040-03",
+        "nietzsche/NIE-333725972"
       ],
-      "review_note": "Kant’s Books, Warda I.16, y MONLOE, entrada 56, registran De rerum natura de Lucrecio. Se vincula la obra, sin equiparar sus ediciones de Cambridge 1686 y París 1563. Se agregan ASL 1055, 1056 y 1057: tres registros de De rerum natura en el catálogo de Smith; cuentan como una presencia de la obra en esa biblioteca. Se agrega On the Nature of Things, traducción de Cyril Bailey (Oxford, 1936), documentada en Borges lector, p. 40. La fuente indica sello de donación de octubre de 1973.",
+      "review_note": "Kant’s Books, Warda I.16, y MONLOE, entrada 56, registran De rerum natura de Lucrecio. Se vincula la obra, sin equiparar sus ediciones de Cambridge 1686 y París 1563. Se agregan ASL 1055, 1056 y 1057: tres registros de De rerum natura en el catálogo de Smith; cuentan como una presencia de la obra en esa biblioteca. Se agrega On the Nature of Things, traducción de Cyril Bailey (Oxford, 1936), documentada en Borges lector, p. 40. La fuente indica sello de donación de octubre de 1973. Se añade HAAB 333725972 de la biblioteca de Nietzsche: Das Wesen der Dinge (1865), traducción de Gustaf Bossart-Oerden. La propia ficha consigna De rerum natura <dt.> como título de obra.",
       "sources": [
         "https://publish.uwo.ca/~cdyck5/UWOKRG/kantsbooks.html#lang",
         "https://montaigne.univ-tours.fr/lucrece-rerum-natura-paris-lyon-rouille-1563/",
         "https://adamsmithslibrary.gla.ac.uk/book/1055",
         "https://adamsmithslibrary.gla.ac.uk/book/1056",
         "https://adamsmithslibrary.gla.ac.uk/book/1057",
-        "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=42"
+        "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=42",
+        "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/333725972"
       ]
     },
     {
@@ -165,6 +168,37 @@
         "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BacSerm&titolo=Sermones fideles&autore=Bacon, Francis&lingua=latino&par1=biblioteca_spinoza",
         "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=46",
         "https://philological.cal.bham.ac.uk/bibliography/bacon.html"
+      ]
+    },
+    {
+      "id": "mundo-voluntad-representacion",
+      "title": "El mundo como voluntad y representación",
+      "author": "Arthur Schopenhauer",
+      "titles": [
+        "Arthur Schopenhauers sämtliche Werke v. 1. Die Welt als Wille und Vorstellung v. 1",
+        "Arthur Schopenhauers sämtliche Werke v. 2. Die Welt als Wille und Vorstellung v. 2",
+        "Arthur Schopenhauers sämtliche Werke. Historisch- kritische Ausgabe nebst dem handschriftlichen Nachlass und den gesammelten Briefen v. 2. Die Welt als Wille und Vorstellung v. 2",
+        "Die Welt als Wille und Vorstellung — Ergänzungen zu den vier Büchern des ersten Bandes",
+        "Die Welt als Wille und Vorstellung — Vier Bücher, nebst einem Anhang"
+      ],
+      "authors": [
+        "Arthur Schopenhauer"
+      ],
+      "references": [
+        "borges/BOR-042-03",
+        "borges/BOR-042-04",
+        "borges/BOR-042-05",
+        "borges/BOR-043-01",
+        "nietzsche/NIE-30261799X",
+        "nietzsche/NIE-302619151"
+      ],
+      "review_note": "Se vinculan únicamente los volúmenes que las fuentes identifican como Die Welt als Wille und Vorstellung: Borges lector pp. 42–43 y HAAB 30261799X / 302619151. Las fichas HAAB incluyen ese título en partOf y alternative, y Nietzsche liest documenta el volumen de complementos (1873, C 321-c). No se equiparan recopilaciones genéricas de obras ni otros títulos de Schopenhauer.",
+      "sources": [
+        "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=44",
+        "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=45",
+        "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/302619151",
+        "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/30261799X",
+        "https://ausstellungen.deutsche-digitale-bibliothek.de/nietzsche-liest"
       ]
     }
   ]

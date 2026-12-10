@@ -207,6 +207,68 @@
     "source": "https://www.buscalibre.com.ar/libros/autor/schopenhauer",
     "availability_source": "https://www.buscalibre.com.ar/libros/autor/schopenhauer"
   }
+],nietzsche:[
+  {
+    "id": "naturaleza",
+    "title": "De la naturaleza de las cosas",
+    "author": "Lucrecio",
+    "records": [
+      "NIE-333725972"
+    ],
+    "query": "Lucrecio De la naturaleza de las cosas",
+    "topic": "Filosofía",
+    "source": "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/333725972",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/lucrecio"
+  },
+  {
+    "id": "poetica",
+    "title": "Poética",
+    "author": "Aristóteles",
+    "records": [
+      "NIE-211288209"
+    ],
+    "query": "Aristóteles Poética",
+    "topic": "Poética",
+    "source": "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/211288209",
+    "availability_source": "https://www.buscalibre.com.ar/libro-poetica/9789505630080/p/1238833"
+  },
+  {
+    "id": "voluntad",
+    "title": "El mundo como voluntad y representación",
+    "author": "Arthur Schopenhauer",
+    "records": [
+      "NIE-30261799X",
+      "NIE-302619151"
+    ],
+    "query": "Arthur Schopenhauer El mundo como voluntad y representación",
+    "topic": "Filosofía",
+    "source": "https://ausstellungen.deutsche-digitale-bibliothek.de/nietzsche-liest",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/schopenhauer"
+  },
+  {
+    "id": "ensayos-emerson",
+    "title": "Ensayos",
+    "author": "Ralph Waldo Emerson",
+    "records": [
+      "NIE-236387502"
+    ],
+    "query": "Ralph Waldo Emerson Ensayos",
+    "topic": "Ensayo",
+    "source": "https://ausstellungen.deutsche-digitale-bibliothek.de/nietzsche-liest",
+    "availability_source": "https://www.buscalibre.com.ar/libro-ensayos/9788437632841/p/43180169"
+  },
+  {
+    "id": "ensayos-montaigne",
+    "title": "Ensayos",
+    "author": "Michel de Montaigne",
+    "records": [
+      "NIE-338071512"
+    ],
+    "query": "Michel de Montaigne Ensayos",
+    "topic": "Filosofía",
+    "source": "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/338071512",
+    "availability_source": "https://www.buscalibre.com.ar/libro-ensayos-edicion-integra-3-tomos/9789506141721/p/65168916"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');

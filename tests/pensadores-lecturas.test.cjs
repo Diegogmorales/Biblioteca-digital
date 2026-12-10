@@ -119,3 +119,18 @@ test('Borges reading bridges use documented copies, with Lucretius and both volu
   const script=fs.readFileSync(path.join(root,'static/pensadores/borges.js'),'utf8');
   assert.ok(!script.toLowerCase().includes('buscalibre'));
 });
+
+test('Nietzsche recommendations link real historical records, with no commercial links in fichas',()=>{
+  const data=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-nietzsche.json'),'utf8'));
+  const selection=api.collections.nietzsche;
+  assert.equal(selection.length,5);
+  for(const work of selection){
+    assert.ok(work.availability_source.startsWith('https://www.buscalibre.com.ar/'));
+    for(const id of work.records)assert.ok(data.records.some(r=>r.id===id));
+    const url=new URL(api.searchUrl(work.query));
+    assert.equal(url.searchParams.get('afiliado'),'d121bda5246c64620456');
+  }
+  const script=fs.readFileSync(path.join(root,'static/pensadores/nietzsche.js'),'utf8');
+  assert.ok(!script.toLowerCase().includes('buscalibre'));
+  assert.ok(!script.includes('Borges lector'));
+});

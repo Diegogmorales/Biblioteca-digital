@@ -17,11 +17,12 @@ class MatchingTests(unittest.TestCase):
         expected_libraries={
             'dialogos-de-amor':['montaigne','spinoza'],
             'historia-de-alejandro-magno':['montaigne','spinoza'],
-            'de-la-naturaleza':['adam-smith','borges','kant','montaigne'],
+            'de-la-naturaleza':['adam-smith','borges','kant','montaigne','nietzsche'],
             'dialogos-religion-natural':['adam-smith','kant'],
             'historia-sociedad-civil':['adam-smith','kant'],
             'religion-limites-razon':['borges','kant'],
             'ensayos-bacon':['borges','spinoza'],
+            'mundo-voluntad-representacion':['borges','nietzsche'],
         }
         self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})
         for work in reviewed:
@@ -30,7 +31,7 @@ class MatchingTests(unittest.TestCase):
         dialogue=next(w for w in matches if w['id']=='dialogos-de-amor')
         self.assertEqual({'MON-055','SPI-048'},{r['id'] for r in dialogue['members']})
         lucretius=next(w for w in matches if w['id']=='de-la-naturaleza')
-        self.assertEqual({'KAN-I-016','MON-056','SMI-1055','SMI-1056','SMI-1057','BOR-040-03'},{r['id'] for r in lucretius['members']})
+        self.assertEqual({'KAN-I-016','MON-056','SMI-1055','SMI-1056','SMI-1057','BOR-040-03','NIE-333725972'},{r['id'] for r in lucretius['members']})
         hobbes=next(w for w in matches if w['title']=='Elementa philosophica de cive')
         self.assertEqual(['adam-smith','spinoza'],hobbes['libraries'])
         self.assertEqual('exact',hobbes['kind'])
@@ -50,5 +51,9 @@ class MatchingTests(unittest.TestCase):
         one=library('one',[('Filosofía natural','María Pérez')]);one['records'][0]['ambiguous']=True
         two=library('two',[('Filosofía natural','María Pérez')])
         self.assertEqual([],find_matches([one,two],{'works':[]}))
+
+    def test_collected_tragedies_and_german_works_need_reviewed_equivalences(self):
+        rows=[('Sophoclis tragoediae','Sophocles'),('Goethes sämmtliche Werke','Goethe')]
+        self.assertEqual([],find_matches([library('one',rows),library('two',rows)],{'works':[]}))
 
 if __name__=='__main__':unittest.main()

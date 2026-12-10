@@ -25,6 +25,10 @@ def author_key(value):
 
 def specific_title(value):
     title=norm(value)
+    # A classical author's collected tragedies or German collected works do not
+    # identify an individual work without a reviewed equivalence.
+    if re.fullmatch(r'\w+ (?:tragoediae|opera)',title) or re.search(r'\b(?:samtliche|sammtliche|gesammelte) werke\b',title):
+        return False
     return bool(title) and not re.match(r'^(opera|obras|obra|epistolae|epistolas|cartas|poesias|poemas|tragedias|tragoediae|comoediae|comedias|commentarii|comentarios|works|letters|biblia|bible)( |$)',title)
 
 

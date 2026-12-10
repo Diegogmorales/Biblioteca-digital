@@ -36,7 +36,7 @@ class ThinkersPortalTests(unittest.TestCase):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)
 
     def test_collection_return_and_download_links_resolve(self):
-        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html',ROOT/'templates/pensadores/kant/index.html',ROOT/'templates/pensadores/adam-smith/index.html',ROOT/'templates/pensadores/borges/index.html'):
+        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html',ROOT/'templates/pensadores/kant/index.html',ROOT/'templates/pensadores/adam-smith/index.html',ROOT/'templates/pensadores/borges/index.html',ROOT/'templates/pensadores/nietzsche/index.html'):
             for href in Links(page.read_text()).hrefs:
                 u=urlsplit(href)
                 if u.scheme or not u.path.startswith('/pensadores/') and not u.path.startswith('/static/pensadores/'):
@@ -108,6 +108,27 @@ class ThinkersPortalTests(unittest.TestCase):
         crusius=next(r for r in rows if r['id']=='KAN-X-027')
         self.assertEqual(('Logica','Crusius'),(crusius['title'],crusius['author']))
         with (ROOT/'static/pensadores/catalogo-kant.csv').open(encoding='utf-8-sig') as f:
+            self.assertEqual([r['id'] for r in rows],[r['id'] for r in csv.DictReader(f)])
+
+    def test_nietzsche_keeps_source_records_and_distinguishes_authors_from_contributors(self):
+        import csv
+        data=json.loads((ROOT/'static/pensadores/catalogo-nietzsche.json').read_text())
+        rows=data['records']
+        self.assertEqual(1399,len(rows))
+        self.assertEqual(1399,len({r['ppn'] for r in rows}))
+        self.assertEqual(1399,sum(p['records'] for p in data['source_pages']))
+        self.assertEqual(list(range(1,48)),[p['page'] for p in data['source_pages']])
+        for r in rows:
+            self.assertEqual('NIE-'+r['ppn'],r['id'])
+            self.assertEqual('https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/'+r['ppn'],r['source_url'])
+            self.assertTrue(r['title'] and r['author'])
+            if not r['author_source']:
+                self.assertEqual('Autor no indicado en la fuente',r['author'])
+        aristotle=next(r for r in rows if r['ppn']=='211288209')
+        self.assertEqual('Aristóteles',aristotle['author'])
+        self.assertIn('Ueberweg',aristotle['title_source'])
+        self.assertEqual('Lucrecio',next(r for r in rows if r['ppn']=='333725972')['author'])
+        with (ROOT/'static/pensadores/catalogo-nietzsche.csv').open(encoding='utf-8-sig') as f:
             self.assertEqual([r['id'] for r in rows],[r['id'] for r in csv.DictReader(f)])
 
     def test_inventory_survives_integration(self):
