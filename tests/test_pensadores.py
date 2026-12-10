@@ -1,4 +1,7 @@
 import json
+import shutil
+import tempfile
+from scripts.pensadores_build import build
 import re
 import unittest
 from html.parser import HTMLParser
@@ -16,6 +19,18 @@ class Links(HTMLParser):
             if a.get('href') or a.get('src'):self.hrefs.append(a.get('href') or a['src'])
 
 class ThinkersPortalTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp=tempfile.TemporaryDirectory()
+        cls.output=Path(cls.temp.name)
+        shutil.copytree(ROOT/'templates/pensadores',cls.output/'pensadores')
+        (cls.output/'static/pensadores').mkdir(parents=True)
+        cls.collections,cls.matches=build(ROOT,cls.output)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
     def test_personal_library_entry_points(self):
         for name in ('index.html','salas.html','biblioteca_3d.html','estadisticas.html'):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)
@@ -28,6 +43,8 @@ class ThinkersPortalTests(unittest.TestCase):
                     continue
                 target=ROOT/('static' if u.path.startswith('/static/') else 'templates')/u.path.lstrip('/').removeprefix('static/')
                 if target.is_dir():target=target/'index.html'
+                if not target.exists() and u.path.startswith('/pensadores/'):
+                    target=self.output/u.path.lstrip('/')/'index.html'
                 self.assertTrue(target.is_file(),f'{page.name}: {href}')
         spinoza=(ROOT/'templates/pensadores/spinoza/index.html').read_text()
         self.assertIn('/pensadores/',Links(spinoza).hrefs)
@@ -51,6 +68,24 @@ class ThinkersPortalTests(unittest.TestCase):
             csv_rows=list(csv.DictReader(f))
         self.assertEqual([r['id'] for r in rows],[r['id'] for r in csv_rows])
         self.assertEqual('Bernardino Ochino',rows[-1]['author'])
+
+    def test_catalogues_and_all_detail_pages_exist_as_html_without_javascript(self):
+        for collection in self.collections:
+            slug=collection['id']
+            homepage=(self.output/f'pensadores/{slug}/index.html').read_text()
+            catalogue=(self.output/f'pensadores/{slug}/catalogo/index.html').read_text()
+            for markup in (homepage,catalogue):
+                self.assertEqual(len(collection['records']),markup.count('class="readable-entry"'))
+                self.assertNotIn('<!-- CATALOG_HTML -->',markup)
+            for record in collection['records']:
+                target=self.output/(record['url'].lstrip('/')+'index.html')
+                detail=target.read_text()
+                self.assertIn('<h1>',detail)
+                self.assertIn(record['source_url'],Links(detail).hrefs)
+                self.assertNotIn('buscalibre',detail.lower())
+        map_html=(self.output/'pensadores/coincidencias/index.html').read_text()
+        self.assertIn('<svg',map_html)
+        self.assertEqual(2,map_html.count('class="shared-work"'))
 
     def test_inventory_survives_integration(self):
         path=ROOT/'static/pensadores/catalogo-spinoza.json'

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "note": "Equivalencias de obra revisadas contra las fichas citadas; no identifican la misma edición ni el mismo ejemplar.",
+  "works": [
+    {
+      "id": "dialogos-de-amor",
+      "title": "Diálogos de amor",
+      "author": "León Hebreo",
+      "titles": ["Diálogos de amor", "Los Dialogos de amor", "Dialoghi di amore"],
+      "authors": ["León Hebreo", "Abravanel, Judah ben Isaac", "Judah Abravanel", "Leone Ebreo", "Leo Hebraeus"],
+      "references": ["spinoza/SPI-048", "montaigne/MON-055"],
+      "review_note": "ATSS identifica Los Dialogos de amor de Leon Abarbanel; MONLOE registra Dialoghi di amore de Léon l’Hébreu. Se vinculan como traducciones de la misma obra."
+    },
+    {
+      "id": "historia-de-alejandro-magno",
+      "title": "Historia de Alejandro Magno",
+      "author": "Quinto Curcio Rufo",
+      "titles": ["Historia de Alejandro Magno", "Historias de Alejandro Magno", "Historiarum libri", "De rebus gestis Alexandri Magni regis Macedoniae Opus"],
+      "authors": ["Quinto Curcio Rufo", "Curtius Rufus, Quintus", "Quinte-Curce", "Quintus Curtius Rufus"],
+      "references": ["spinoza/SPI-143", "montaigne/MON-082"],
+      "review_note": "Se vinculan los Historiarum libri de Quinto Curcio identificados por ATSS con el De rebus gestis Alexandri Magni de MONLOE. Las fichas describen ediciones distintas de su historia de Alejandro."
+    }
+  ]
+}

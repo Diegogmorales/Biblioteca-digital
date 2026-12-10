@@ -5,6 +5,8 @@ on:
     paths:
       - 'templates/pensadores/**'
       - 'static/pensadores/**'
+      - 'scripts/build_assets.py'
+      - 'scripts/pensadores_build.py'
       - '.github/workflows/pensadores-publish.yml'
 permissions:
   contents: read

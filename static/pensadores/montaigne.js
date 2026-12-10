@@ -24,13 +24,15 @@
     const links=el('div','downloads');links.append(external('Consultar ficha MONLOE',r.source_url),external('Consultar catálogo de la fuente',DATA.source));
     if(r.digitized_url)links.append(external('Ver ejemplar digitalizado',r.digitized_url));
     body.append(links);
+    if(window.PensadoresCruces)PensadoresCruces.appendRelated(body,r.id);
+    const permalink=el('a','record-permalink','Abrir ficha individual');permalink.href='/pensadores/montaigne/libros/'+r.id+'/';body.append(permalink);
     const url=new URL(window.location.href);url.searchParams.set('libro',r.id);history.replaceState(null,'',url);
     if(!$('#detail').open)$('#detail').showModal();
   }
   function book(r){
     const n=el('button','book');n.type='button';n.style.setProperty('--cover',colors[r.source_number%colors.length]);n.style.setProperty('--height',(166+(r.source_number*13)%36)+'px');
     n.setAttribute('aria-label',r.title+', '+r.author+'. Abrir ficha');n.title=r.title+' · '+r.author;
-    n.append(el('span','book-author',r.author),el('span','book-title',r.title),el('span','book-number',r.id));n.addEventListener('click',()=>openRecord(r));return n;
+    n.append(el('span','book-author',r.author),el('span','book-title',r.title),el('span','book-number',r.id));if(window.PensadoresCruces)PensadoresCruces.markBook(n,r.id);n.addEventListener('click',()=>openRecord(r));return n;
   }
   function render(){
     const rows=filtered(),max=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,max-1);
@@ -43,7 +45,7 @@
       const shelves=el('div','shelves');const perShelf=window.innerWidth<=700?4:window.innerWidth<=1050?8:10;
       for(let i=0;i<visible.length;i+=perShelf){const row=el('div','shelf');for(const r of visible.slice(i,i+perShelf))row.append(book(r));shelves.append(row);}holder.append(shelves);
     }else{
-      const grid=el('div','catalog');for(const r of visible){const n=el('button','entry');n.type='button';n.append(el('span','author',r.author),el('h3','',r.title),el('small','',r.id+' · MONLOE'));n.onclick=()=>openRecord(r);grid.append(n);}holder.append(grid);
+      const grid=el('div','catalog');for(const r of visible){const n=el('button','entry');n.type='button';n.append(el('span','author',r.author),el('h3','',r.title),el('small','',r.id+' · MONLOE'));if(window.PensadoresCruces)PensadoresCruces.markCard(n,r.id);n.onclick=()=>openRecord(r);grid.append(n);}holder.append(grid);
     }
   }
   for(const s of ['#q','#availability','#order'])$(s).addEventListener(s==='#q'?'input':'change',()=>{page=0;render();});
@@ -56,4 +58,5 @@
   $('#detail').addEventListener('close',()=>{const url=new URL(window.location.href);url.searchParams.delete('libro');history.replaceState(null,'',url);});
   let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(render,100);});
   render();const initial=DATA.records.find(r=>r.id===new URLSearchParams(window.location.search).get('libro'));if(initial)openRecord(initial);
+  for(const c of document.querySelectorAll('[data-js-control]'))c.hidden=false;
 })();

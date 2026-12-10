@@ -30,7 +30,7 @@
   function workForRecord(recordId) { return works.find(w=>w.records.includes(recordId)) || null; }
   function node(tag,cls,text) {const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
   function externalLink(label,query) {const a=node('a','reading-search',label);a.href=searchUrl(query);a.target='_blank';a.rel='sponsored noopener';return a;}
-  function recordLink(id,label,collection='spinoza') {const a=node('a','reading-record',label);a.href='/pensadores/'+collection+'/?libro='+encodeURIComponent(id);return a;}
+  function recordLink(id,label,collection='spinoza') {const a=node('a','reading-record',label);a.href='/pensadores/'+collection+'/libros/'+encodeURIComponent(id)+'/';return a;}
   function renderSelection() {
     const grid=document.querySelector('[data-reading-selection]');if(!grid)return;
     const collection=grid.dataset.readingSelection||'spinoza';
