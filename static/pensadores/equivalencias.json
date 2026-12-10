@@ -55,7 +55,8 @@
         "De rerum natura Libri sex",
         "Titi Lucretii Cari De rerum natura libri sex : ad optimorum exemplarium sidem recensiti : accesserunt variae lectiones : quae in libris mss. & eruditorum commentariis notatu digniores occurrunt",
         "T. Lucretii Cari, De rerum natura libri sex",
-        "Titi Lucretii Cari De rerum natura libri sex"
+        "Titi Lucretii Cari De rerum natura libri sex",
+        "On the Nature of Things"
       ],
       "authors": [
         "Lucrecio",
@@ -66,15 +67,17 @@
         "montaigne/MON-056",
         "adam-smith/SMI-1055",
         "adam-smith/SMI-1056",
-        "adam-smith/SMI-1057"
+        "adam-smith/SMI-1057",
+        "borges/BOR-040-03"
       ],
-      "review_note": "Kant’s Books, Warda I.16, y MONLOE, entrada 56, registran De rerum natura de Lucrecio. Se vincula la obra, sin equiparar sus ediciones de Cambridge 1686 y París 1563. Se agregan ASL 1055, 1056 y 1057: tres registros de De rerum natura en el catálogo de Smith; cuentan como una presencia de la obra en esa biblioteca.",
+      "review_note": "Kant’s Books, Warda I.16, y MONLOE, entrada 56, registran De rerum natura de Lucrecio. Se vincula la obra, sin equiparar sus ediciones de Cambridge 1686 y París 1563. Se agregan ASL 1055, 1056 y 1057: tres registros de De rerum natura en el catálogo de Smith; cuentan como una presencia de la obra en esa biblioteca. Se agrega On the Nature of Things, traducción de Cyril Bailey (Oxford, 1936), documentada en Borges lector, p. 40. La fuente indica sello de donación de octubre de 1973.",
       "sources": [
         "https://publish.uwo.ca/~cdyck5/UWOKRG/kantsbooks.html#lang",
         "https://montaigne.univ-tours.fr/lucrece-rerum-natura-paris-lyon-rouille-1563/",
         "https://adamsmithslibrary.gla.ac.uk/book/1055",
         "https://adamsmithslibrary.gla.ac.uk/book/1056",
-        "https://adamsmithslibrary.gla.ac.uk/book/1057"
+        "https://adamsmithslibrary.gla.ac.uk/book/1057",
+        "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=42"
       ]
     },
     {
@@ -117,6 +120,51 @@
       "sources": [
         "https://publish.uwo.ca/~cdyck5/UWOKRG/kantsbooks.html#hist",
         "https://adamsmithslibrary.gla.ac.uk/book/624"
+      ]
+    },
+    {
+      "id": "religion-limites-razon",
+      "title": "La religión dentro de los límites de la mera razón",
+      "author": "Immanuel Kant",
+      "titles": [
+        "Die Religion innerhalb der Grenzen der bloszen Vernunft. Zweyte vermehrte Auflage",
+        "Die Religion innerhalb der grenzen der blossen Vernunft"
+      ],
+      "authors": [
+        "Immanuel Kant",
+        "Immanuel Kant"
+      ],
+      "references": [
+        "kant/KAN-X-069",
+        "borges/BOR-046-06"
+      ],
+      "review_note": "El registro de Warda X.69 y Borges lector, p.46, identifican Die Religion innerhalb der Grenzen der bloßen Vernunft. Se revisan las grafías bloszen/blossen; corresponden a ediciones distintas de la misma obra.",
+      "sources": [
+        "https://publish.uwo.ca/~cdyck5/UWOKRG/kantsbooks.html#phil",
+        "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=48"
+      ]
+    },
+    {
+      "id": "ensayos-bacon",
+      "title": "Ensayos",
+      "author": "Francis Bacon",
+      "titles": [
+        "Sermones fideles",
+        "The Essayes or Counsels Civill & Morall"
+      ],
+      "authors": [
+        "Bacon, Francis",
+        "Francis Bacon"
+      ],
+      "references": [
+        "spinoza/SPI-141",
+        "borges/BOR-044-01"
+      ],
+      "review_note": "Sermones fideles es la versión latina de los Essays de Bacon. Se cotejan ATSS SPI-141, Borges lector p.44 y The Philological Museum, que vincula el texto latino con los Essays en inglés. No se agregan recopilaciones genéricas de obras de Bacon.",
+      "sources": [
+        "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BacSerm&titolo=Sermones fideles&autore=Bacon, Francis&lingua=latino&par1=biblioteca_spinoza",
+        "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=46",
+        "https://philological.cal.bham.ac.uk/bibliography/bacon.html"
       ]
     }
   ]

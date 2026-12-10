@@ -143,6 +143,70 @@
     "source": "https://www.buscalibre.com.ar/libro-de-los-delitos-y-de-las-penas/9791388115028/p/65792563",
     "availability_source": "https://www.buscalibre.com.ar/libro-de-los-delitos-y-de-las-penas/9791388115028/p/65792563"
   }
+],borges:[
+  {
+    "id": "naturaleza",
+    "title": "De la naturaleza de las cosas",
+    "author": "Lucrecio",
+    "records": [
+      "BOR-040-03"
+    ],
+    "query": "Lucrecio De la naturaleza de las cosas",
+    "topic": "Filosofía",
+    "source": "https://www.catedra.com/libro/letras-universales/de-la-naturaleza-de-las-cosas-lucrecio-9788437604138/",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/lucrecio"
+  },
+  {
+    "id": "karamazov",
+    "title": "Los hermanos Karamazov",
+    "author": "Fiódor Dostoievski",
+    "records": [
+      "BOR-024-03"
+    ],
+    "query": "Dostoievski Los hermanos Karamazov",
+    "topic": "Literatura",
+    "source": "https://www.buscalibre.com.ar/libro-los-hermanos-karamazov/9788437606385/p/1774579",
+    "availability_source": "https://www.buscalibre.com.ar/libro-los-hermanos-karamazov/9788437606385/p/1774579"
+  },
+  {
+    "id": "hamlet",
+    "title": "Hamlet",
+    "author": "William Shakespeare",
+    "records": [
+      "BOR-026-04"
+    ],
+    "query": "William Shakespeare Hamlet",
+    "topic": "Teatro",
+    "source": "https://www.buscalibre.com.ar/libro-hamlet/9789872140250/p/1256135",
+    "availability_source": "https://www.buscalibre.com.ar/libro-hamlet/9789872140250/p/1256135"
+  },
+  {
+    "id": "moby-dick",
+    "title": "Moby Dick",
+    "author": "Herman Melville",
+    "records": [
+      "BOR-029-03"
+    ],
+    "query": "Herman Melville Moby Dick",
+    "topic": "Literatura",
+    "source": "https://www.buscalibre.com.ar/libro-moby-dick/9789507545320/p/47345841",
+    "availability_source": "https://www.buscalibre.com.ar/libro-moby-dick/9789507545320/p/47345841"
+  },
+  {
+    "id": "voluntad",
+    "title": "El mundo como voluntad y representación",
+    "author": "Arthur Schopenhauer",
+    "records": [
+      "BOR-042-03",
+      "BOR-042-04",
+      "BOR-042-05",
+      "BOR-043-01"
+    ],
+    "query": "Arthur Schopenhauer El mundo como voluntad y representación",
+    "topic": "Filosofía",
+    "source": "https://www.buscalibre.com.ar/libros/autor/schopenhauer",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/schopenhauer"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');

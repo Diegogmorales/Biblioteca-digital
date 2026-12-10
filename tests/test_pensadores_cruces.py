@@ -14,15 +14,23 @@ class MatchingTests(unittest.TestCase):
     def test_reviewed_cross_language_equivalences_have_real_source_records(self):
         matches=find_matches(load_collections(ROOT),json.loads((ROOT/'static/pensadores/equivalencias.json').read_text()))
         reviewed=[w for w in matches if w['kind']=='reviewed']
-        self.assertEqual({'dialogos-de-amor','historia-de-alejandro-magno','de-la-naturaleza','dialogos-religion-natural','historia-sociedad-civil'},{w['id'] for w in reviewed})
+        expected_libraries={
+            'dialogos-de-amor':['montaigne','spinoza'],
+            'historia-de-alejandro-magno':['montaigne','spinoza'],
+            'de-la-naturaleza':['adam-smith','borges','kant','montaigne'],
+            'dialogos-religion-natural':['adam-smith','kant'],
+            'historia-sociedad-civil':['adam-smith','kant'],
+            'religion-limites-razon':['borges','kant'],
+            'ensayos-bacon':['borges','spinoza'],
+        }
+        self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})
         for work in reviewed:
-            expected=['adam-smith','kant','montaigne'] if work['id']=='de-la-naturaleza' else ['adam-smith','kant'] if work['id'] in ('dialogos-religion-natural','historia-sociedad-civil') else ['montaigne','spinoza']
-            self.assertEqual(expected,work['libraries'])
+            self.assertEqual(expected_libraries[work['id']],work['libraries'])
             self.assertEqual('reviewed',work['kind'])
         dialogue=next(w for w in matches if w['id']=='dialogos-de-amor')
         self.assertEqual({'MON-055','SPI-048'},{r['id'] for r in dialogue['members']})
         lucretius=next(w for w in matches if w['id']=='de-la-naturaleza')
-        self.assertEqual({'KAN-I-016','MON-056','SMI-1055','SMI-1056','SMI-1057'},{r['id'] for r in lucretius['members']})
+        self.assertEqual({'KAN-I-016','MON-056','SMI-1055','SMI-1056','SMI-1057','BOR-040-03'},{r['id'] for r in lucretius['members']})
         hobbes=next(w for w in matches if w['title']=='Elementa philosophica de cive')
         self.assertEqual(['adam-smith','spinoza'],hobbes['libraries'])
         self.assertEqual('exact',hobbes['kind'])

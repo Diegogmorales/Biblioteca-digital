@@ -36,7 +36,7 @@ class ThinkersPortalTests(unittest.TestCase):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)
 
     def test_collection_return_and_download_links_resolve(self):
-        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html',ROOT/'templates/pensadores/kant/index.html',ROOT/'templates/pensadores/adam-smith/index.html'):
+        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html',ROOT/'templates/pensadores/kant/index.html',ROOT/'templates/pensadores/adam-smith/index.html',ROOT/'templates/pensadores/borges/index.html'):
             for href in Links(page.read_text()).hrefs:
                 u=urlsplit(href)
                 if u.scheme or not u.path.startswith('/pensadores/') and not u.path.startswith('/static/pensadores/'):
@@ -144,5 +144,32 @@ class ThinkersPortalTests(unittest.TestCase):
         script=(ROOT/'static/pensadores/adam-smith.js').read_text()
         self.assertIn('if(!response.ok)',script)
         self.assertIn("r.location.toLowerCase()==='unknown'",script)
+
+    def test_borges_selection_preserves_volumes_and_links_to_exact_source_pages(self):
+        import csv
+        data=json.loads((ROOT/'static/pensadores/catalogo-borges.json').read_text())
+        rows=data['records']
+        self.assertEqual(153,len(rows))
+        self.assertEqual(153,len({r['id'] for r in rows}))
+        self.assertEqual(153,sum(s['count'] for s in data['subjects']))
+        self.assertEqual(19,len(data['subjects']))
+        for r in rows:
+            self.assertFalse(r['author_source'].startswith('Borges,'))
+            self.assertGreaterEqual(r['printed_page'],18)
+            self.assertLessEqual(r['printed_page'],59)
+            self.assertEqual(r['printed_page']+2,r['pdf_page'])
+            self.assertEqual(data['source_pdf']+f'#page={r["pdf_page"]}',r['source_url'])
+            self.assertEqual(data['source'],r['catalog_source'])
+            self.assertGreater(len(r['citation']),80)
+        self.assertEqual(3,sum(len(r.get('additional_source_pages',[])) for r in rows))
+        lucretius=next(r for r in rows if r['id']=='BOR-040-03')
+        self.assertEqual(('Lucrecio','On the Nature of Things',42),(lucretius['author'],lucretius['title'],lucretius['pdf_page']))
+        self.assertIn('1973',lucretius['ownership_evidence'])
+        self.assertEqual(2,len([r for r in rows if r['author']=='John Donne']))
+        with (ROOT/'static/pensadores/catalogo-borges.csv').open(encoding='utf-8-sig') as f:
+            self.assertEqual([r['id'] for r in rows],[r['id'] for r in csv.DictReader(f)])
+        page=(self.output/'pensadores/borges/index.html').read_text()
+        self.assertIn('Mercedes Dip',page)
+        self.assertIn('Biblioteca personal',page)
 
 if __name__=='__main__':unittest.main()

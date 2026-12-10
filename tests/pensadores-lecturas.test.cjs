@@ -104,3 +104,18 @@ test('Adam Smith selection offers five sourced works and preserves duplicate his
   const script=fs.readFileSync(path.join(root,'static/pensadores/adam-smith.js'),'utf8');
   assert.ok(!script.toLowerCase().includes('buscalibre'));
 });
+
+test('Borges reading bridges use documented copies, with Lucretius and both volumes of Schopenhauer',()=>{
+  const data=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-borges.json'),'utf8'));
+  const selection=api.collections.borges;
+  assert.equal(selection.length,5);
+  const expected={naturaleza:['BOR-040-03'],karamazov:['BOR-024-03'],hamlet:['BOR-026-04'],'moby-dick':['BOR-029-03'],voluntad:['BOR-042-03','BOR-042-04','BOR-042-05','BOR-043-01']};
+  for(const work of selection){
+    assert.deepEqual(work.records,expected[work.id]);
+    for(const id of work.records)assert.equal(data.records.find(r=>r.id===id).author,work.author);
+    assert.ok(new URL(work.availability_source).hostname.includes('buscalibre'));
+    assert.equal(new URL(api.searchUrl(work.query)).searchParams.get('afiliado'),'d121bda5246c64620456');
+  }
+  const script=fs.readFileSync(path.join(root,'static/pensadores/borges.js'),'utf8');
+  assert.ok(!script.toLowerCase().includes('buscalibre'));
+});
