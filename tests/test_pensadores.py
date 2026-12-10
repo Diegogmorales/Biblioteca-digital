@@ -21,16 +21,15 @@ class ThinkersPortalTests(unittest.TestCase):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)
 
     def test_collection_return_and_download_links_resolve(self):
-        dist=ROOT/'dist'
-        for page in (dist/'pensadores/index.html',dist/'pensadores/spinoza/index.html'):
+        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html'):
             for href in Links(page.read_text()).hrefs:
                 u=urlsplit(href)
                 if u.scheme or not u.path.startswith('/pensadores/') and not u.path.startswith('/static/pensadores/'):
                     continue
-                target=dist/u.path.lstrip('/')
+                target=ROOT/('static' if u.path.startswith('/static/') else 'templates')/u.path.lstrip('/').removeprefix('static/')
                 if target.is_dir():target=target/'index.html'
                 self.assertTrue(target.is_file(),f'{page.name}: {href}')
-        spinoza=(dist/'pensadores/spinoza/index.html').read_text()
+        spinoza=(ROOT/'templates/pensadores/spinoza/index.html').read_text()
         self.assertIn('/pensadores/',Links(spinoza).hrefs)
         self.assertIn('id="fuentes"',spinoza)
 
