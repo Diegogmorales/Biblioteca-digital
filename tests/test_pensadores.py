@@ -36,7 +36,7 @@ class ThinkersPortalTests(unittest.TestCase):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)
 
     def test_collection_return_and_download_links_resolve(self):
-        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html',ROOT/'templates/pensadores/kant/index.html'):
+        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html',ROOT/'templates/pensadores/kant/index.html',ROOT/'templates/pensadores/adam-smith/index.html'):
             for href in Links(page.read_text()).hrefs:
                 u=urlsplit(href)
                 if u.scheme or not u.path.startswith('/pensadores/') and not u.path.startswith('/static/pensadores/'):
@@ -123,5 +123,26 @@ class ThinkersPortalTests(unittest.TestCase):
         for row in rows:
             for ident in row['identifications']:
                 self.assertEqual('www.iliesi.cnr.it',urlsplit(ident['source_url']).hostname)
+
+    def test_smith_preserves_asl_identifiers_locations_and_full_html_fallback(self):
+        import csv
+        data=json.loads((ROOT/'static/pensadores/catalogo-adam-smith.json').read_text())
+        rows=data['records']
+        self.assertEqual(1870,len(rows))
+        self.assertEqual(1870,len({r['asl_id'] for r in rows}))
+        self.assertEqual(list(range(1,95)),[p['page'] for p in data['source_pages']])
+        self.assertEqual(402,sum(r['location'].lower()=='unknown' for r in rows))
+        for r in rows:
+            self.assertEqual(f'SMI-{r["asl_id"]:04}',r['id'])
+            self.assertEqual(f'https://adamsmithslibrary.gla.ac.uk/book/{r["asl_id"]}',r['source_url'])
+            self.assertEqual(f'ASL {r["asl_id"]}',r['source_reference'])
+            self.assertTrue(r['title'] and r['author'])
+        with (ROOT/'static/pensadores/catalogo-adam-smith.csv').open(encoding='utf-8-sig') as f:
+            self.assertEqual([r['id'] for r in rows],[r['id'] for r in csv.DictReader(f)])
+        page=(self.output/'pensadores/adam-smith/index.html').read_text()
+        self.assertIn('ASL 323',page)
+        script=(ROOT/'static/pensadores/adam-smith.js').read_text()
+        self.assertIn('if(!response.ok)',script)
+        self.assertIn("r.location.toLowerCase()==='unknown'",script)
 
 if __name__=='__main__':unittest.main()

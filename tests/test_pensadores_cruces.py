@@ -13,14 +13,19 @@ def library(slug,rows):
 class MatchingTests(unittest.TestCase):
     def test_reviewed_cross_language_equivalences_have_real_source_records(self):
         matches=find_matches(load_collections(ROOT),json.loads((ROOT/'static/pensadores/equivalencias.json').read_text()))
-        self.assertEqual({'dialogos-de-amor','historia-de-alejandro-magno','de-la-naturaleza'},{w['id'] for w in matches})
-        for work in matches:
-            self.assertEqual(['kant','montaigne'] if work['id']=='de-la-naturaleza' else ['montaigne','spinoza'],work['libraries'])
+        reviewed=[w for w in matches if w['kind']=='reviewed']
+        self.assertEqual({'dialogos-de-amor','historia-de-alejandro-magno','de-la-naturaleza','dialogos-religion-natural','historia-sociedad-civil'},{w['id'] for w in reviewed})
+        for work in reviewed:
+            expected=['adam-smith','kant','montaigne'] if work['id']=='de-la-naturaleza' else ['adam-smith','kant'] if work['id'] in ('dialogos-religion-natural','historia-sociedad-civil') else ['montaigne','spinoza']
+            self.assertEqual(expected,work['libraries'])
             self.assertEqual('reviewed',work['kind'])
         dialogue=next(w for w in matches if w['id']=='dialogos-de-amor')
         self.assertEqual({'MON-055','SPI-048'},{r['id'] for r in dialogue['members']})
         lucretius=next(w for w in matches if w['id']=='de-la-naturaleza')
-        self.assertEqual({'KAN-I-016','MON-056'},{r['id'] for r in lucretius['members']})
+        self.assertEqual({'KAN-I-016','MON-056','SMI-1055','SMI-1056','SMI-1057'},{r['id'] for r in lucretius['members']})
+        hobbes=next(w for w in matches if w['title']=='Elementa philosophica de cive')
+        self.assertEqual(['adam-smith','spinoza'],hobbes['libraries'])
+        self.assertEqual('exact',hobbes['kind'])
 
     def test_exact_matching_extends_to_three_libraries_and_deduplicates_presences(self):
         collections=[library('one',[('Filosofía natural','Pérez, María'),('Filosofía natural','Pérez, María')]),library('two',[('FILOSOFIA NATURAL','Maria Perez')]),library('future',[('Filosofía natural!','María Pérez')])]

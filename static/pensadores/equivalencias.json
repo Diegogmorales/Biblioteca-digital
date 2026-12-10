@@ -52,7 +52,10 @@
       "author": "Lucrecio",
       "titles": [
         "De rerum natura libri sex. Quibus additae sunt conjecurae et emendationes Tan(aquil) Fabri cum notulis perpetuis. Et praeterea Oberti Gifanii vita Lucretii et de gente Memmia ejusdem prolegomena. Item D. Lambini index pequam necessarius.",
-        "De rerum natura Libri sex"
+        "De rerum natura Libri sex",
+        "Titi Lucretii Cari De rerum natura libri sex : ad optimorum exemplarium sidem recensiti : accesserunt variae lectiones : quae in libris mss. & eruditorum commentariis notatu digniores occurrunt",
+        "T. Lucretii Cari, De rerum natura libri sex",
+        "Titi Lucretii Cari De rerum natura libri sex"
       ],
       "authors": [
         "Lucrecio",
@@ -60,12 +63,60 @@
       ],
       "references": [
         "kant/KAN-I-016",
-        "montaigne/MON-056"
+        "montaigne/MON-056",
+        "adam-smith/SMI-1055",
+        "adam-smith/SMI-1056",
+        "adam-smith/SMI-1057"
       ],
-      "review_note": "Kant’s Books, Warda I.16, y MONLOE, entrada 56, registran De rerum natura de Lucrecio. Se vincula la obra, sin equiparar sus ediciones de Cambridge 1686 y París 1563.",
+      "review_note": "Kant’s Books, Warda I.16, y MONLOE, entrada 56, registran De rerum natura de Lucrecio. Se vincula la obra, sin equiparar sus ediciones de Cambridge 1686 y París 1563. Se agregan ASL 1055, 1056 y 1057: tres registros de De rerum natura en el catálogo de Smith; cuentan como una presencia de la obra en esa biblioteca.",
       "sources": [
         "https://publish.uwo.ca/~cdyck5/UWOKRG/kantsbooks.html#lang",
-        "https://montaigne.univ-tours.fr/lucrece-rerum-natura-paris-lyon-rouille-1563/"
+        "https://montaigne.univ-tours.fr/lucrece-rerum-natura-paris-lyon-rouille-1563/",
+        "https://adamsmithslibrary.gla.ac.uk/book/1055",
+        "https://adamsmithslibrary.gla.ac.uk/book/1056",
+        "https://adamsmithslibrary.gla.ac.uk/book/1057"
+      ]
+    },
+    {
+      "id": "dialogos-religion-natural",
+      "title": "Diálogos sobre la religión natural",
+      "author": "David Hume",
+      "titles": [
+        "Gespräche über natürliche Religion. Nebst einem Gespräch über den Atheismus von Ernst Platner",
+        "Dialogues concerning natural religion"
+      ],
+      "authors": [
+        "David Hume"
+      ],
+      "references": [
+        "kant/KAN-X-057",
+        "adam-smith/SMI-0851"
+      ],
+      "review_note": "Se revisan los títulos de ambas fuentes como traducciones de la misma obra. No se equiparan ediciones ni ejemplares.",
+      "sources": [
+        "https://publish.uwo.ca/~cdyck5/UWOKRG/kantsbooks.html#phil",
+        "https://adamsmithslibrary.gla.ac.uk/book/851"
+      ]
+    },
+    {
+      "id": "historia-sociedad-civil",
+      "title": "Ensayo sobre la historia de la sociedad civil",
+      "author": "Adam Ferguson",
+      "titles": [
+        "Versuch über die Geschichte der bürgerlichen Gesellschaft. Aus dem Englischen übersetzt",
+        "Ferguson's Essay on the History of Civil Society"
+      ],
+      "authors": [
+        "Adam Ferguson"
+      ],
+      "references": [
+        "kant/KAN-II-010",
+        "adam-smith/SMI-0624"
+      ],
+      "review_note": "Se revisan los títulos de ambas fuentes como traducciones de la misma obra. No se equiparan ediciones ni ejemplares.",
+      "sources": [
+        "https://publish.uwo.ca/~cdyck5/UWOKRG/kantsbooks.html#hist",
+        "https://adamsmithslibrary.gla.ac.uk/book/624"
       ]
     }
   ]

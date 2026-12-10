@@ -88,3 +88,19 @@ test('Kant reading selection links documented works and keeps commercial links o
   assert.ok(!script.toLowerCase().includes('buscalibre'));
   assert.ok(script.includes('r.source_reference'));
 });
+
+test('Adam Smith selection offers five sourced works and preserves duplicate historical records',()=>{
+  const records=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-adam-smith.json'),'utf8')).records;
+  const selection=api.collections['adam-smith'];
+  assert.equal(selection.length,5);
+  const expected={comercio:['SMI-0323'],'naturaleza-humana':['SMI-0860','SMI-0859'],leyes:['SMI-1200'],'sociedad-civil':['SMI-0624'],delitos:['SMI-0156']};
+  for(const work of selection){
+    assert.deepEqual(work.records,expected[work.id]);
+    for(const id of work.records)assert.equal(records.find(r=>r.id===id).author,work.author);
+    assert.ok(new URL(work.availability_source).hostname.includes('buscalibre'));
+    assert.equal(new URL(api.searchUrl(work.query)).searchParams.get('afiliado'),'d121bda5246c64620456');
+  }
+  assert.equal(records.length,1870);
+  const script=fs.readFileSync(path.join(root,'static/pensadores/adam-smith.js'),'utf8');
+  assert.ok(!script.toLowerCase().includes('buscalibre'));
+});

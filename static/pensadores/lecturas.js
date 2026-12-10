@@ -81,6 +81,68 @@
     "source": "https://www.buscalibre.com.ar/libro-fabulas-completas/9788412078335/p/56141298",
     "availability_source": "https://www.buscalibre.com.ar/libro-fabulas-completas/9788412078335/p/56141298"
   }
+],"adam-smith":[
+  {
+    "id": "comercio",
+    "title": "Ensayo sobre la naturaleza del comercio en general",
+    "author": "Richard Cantillon",
+    "records": [
+      "SMI-0323"
+    ],
+    "query": "Cantillon Ensayo sobre la naturaleza del comercio en general",
+    "topic": "Economía",
+    "source": "https://www.buscalibre.com.ar/libros/editorial/union-editorial?page=1",
+    "availability_source": "https://www.buscalibre.com.ar/libros/editorial/union-editorial?page=1"
+  },
+  {
+    "id": "naturaleza-humana",
+    "title": "Tratado de la naturaleza humana",
+    "author": "David Hume",
+    "records": [
+      "SMI-0860",
+      "SMI-0859"
+    ],
+    "query": "David Hume Tratado de la naturaleza humana",
+    "topic": "Filosofía",
+    "source": "https://stage.buscalibre.com.ar/libro-tratado-de-la-naturaleza-humana/9788430942596/p/1515111",
+    "availability_source": "https://stage.buscalibre.com.ar/libro-tratado-de-la-naturaleza-humana/9788430942596/p/1515111"
+  },
+  {
+    "id": "leyes",
+    "title": "Del espíritu de las leyes",
+    "author": "Montesquieu",
+    "records": [
+      "SMI-1200"
+    ],
+    "query": "Montesquieu Del espíritu de las leyes",
+    "topic": "Política",
+    "source": "https://editoriallosada.com/libro/del-espiritu-de-las-leyes/",
+    "availability_source": "https://www.buscalibre.com.ar/libro-del-espiritu-de-las-leyes-2-tomos/9789506142162/p/65168923"
+  },
+  {
+    "id": "sociedad-civil",
+    "title": "Ensayo sobre la historia de la sociedad civil",
+    "author": "Adam Ferguson",
+    "records": [
+      "SMI-0624"
+    ],
+    "query": "Adam Ferguson Ensayo sobre la historia de la sociedad civil",
+    "topic": "Historia",
+    "source": "https://www.akal.com/libro/ensayo-sobre-la-historia-de-la-sociedad-civil_34537/",
+    "availability_source": "https://www.buscalibre.com.ar/libro-ensayo-sobre-la-historia-de-la-sociedad-civil/9788446026938/p/3397079"
+  },
+  {
+    "id": "delitos",
+    "title": "De los delitos y de las penas",
+    "author": "Cesare Beccaria",
+    "records": [
+      "SMI-0156"
+    ],
+    "query": "Cesare Beccaria De los delitos y de las penas",
+    "topic": "Derecho",
+    "source": "https://www.buscalibre.com.ar/libro-de-los-delitos-y-de-las-penas/9791388115028/p/65792563",
+    "availability_source": "https://www.buscalibre.com.ar/libro-de-los-delitos-y-de-las-penas/9791388115028/p/65792563"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');
