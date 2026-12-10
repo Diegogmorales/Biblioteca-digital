@@ -24,30 +24,18 @@ test('each curated work is traceable to actual inventory entries and identificat
   assert.equal(api.workForRecord('SPI-105'),api.workForRecord('SPI-128'));
 });
 
-test('every entry has explicit search options with the correct affiliate, without mutating history',()=>{
+test('only curated works offer affiliate searches, without mutating history',()=>{
   const before=JSON.stringify(data);
-  for(const r of data.records){
-    const options=api.searchOptions(r);assert.ok(options.length);
-    for(const o of options){
-      const u=new URL(api.searchUrl(o.query));
-      assert.equal(u.origin,'https://www.buscalibre.com.ar');
-      assert.equal(u.pathname,'/libros/search');
-      assert.equal(u.searchParams.get('afiliado'),'d121bda5246c64620456');
-      assert.equal(u.searchParams.get('q'),o.query);
-    }
+  for(const w of api.works){
+    const u=new URL(api.searchUrl(w.query));
+    assert.equal(u.origin,'https://www.buscalibre.com.ar');
+    assert.equal(u.pathname,'/libros/search');
+    assert.equal(u.searchParams.get('afiliado'),'d121bda5246c64620456');
+    assert.equal(u.searchParams.get('q'),w.query);
   }
+  assert.equal(api.workForRecord('SPI-013'),null);
   assert.equal(JSON.stringify(data),before);
   assert.equal(data.records.length,159);
-});
-
-test('unreviewed and ambiguous entries keep separate original-title searches',()=>{
-  const r=data.records.find(r=>r.id==='SPI-023');
-  const options=api.searchOptions(r);
-  assert.equal(options.length,3);
-  assert.ok(options.every(o=>o.reviewed===false));
-  assert.ok(options[0].query.includes(r.identifications[0].title));
-  const anonymous=data.records.find(r=>r.identifications.some(c=>c.author==='Sin atribución en la fuente'));
-  assert.ok(api.searchOptions(anonymous).every(o=>!o.query.includes('Sin atribución')));
 });
 
 test('affiliate queries survive accents and punctuation without adding URL parameters',()=>{
@@ -64,6 +52,7 @@ test('initial selection offers historical records, and the collection resolves d
   assert.ok(collection.includes('data-reading-selection'));
   assert.ok(collection.includes('enlaces de afiliado'));
   assert.ok(collection.indexOf('id="leer-hoy"')<collection.indexOf('id="explorar"'));
-  assert.ok(collection.includes('PensadoresLecturas.appendOptions(body,r)'));
+  assert.ok(!collection.includes('PensadoresLecturas.appendOptions'));
+  assert.ok(collection.includes("sourceLink('Consultar inventario',r.inventory_source)"));
   assert.ok(collection.includes("new URLSearchParams(window.location.search).get('libro')"));
 });

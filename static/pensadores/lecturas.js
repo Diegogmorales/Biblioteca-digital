@@ -21,29 +21,9 @@
     return url.href;
   }
   function workForRecord(recordId) { return works.find(w=>w.records.includes(recordId)) || null; }
-  function searchOptions(record) {
-    const work=workForRecord(record.id);
-    if(work) return [{title:work.title,author:work.author,query:work.query,reviewed:true,work}];
-    return record.identifications.map(c=>({title:c.title,author:c.author,query:[c.title,c.author==='Sin atribución en la fuente'?'':c.author].filter(Boolean).join(' '),reviewed:false}));
-  }
   function node(tag,cls,text) {const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
   function externalLink(label,query) {const a=node('a','reading-search',label);a.href=searchUrl(query);a.target='_blank';a.rel='sponsored noopener';return a;}
   function recordLink(id,label) {const a=node('a','reading-record',label);a.href='/pensadores/spinoza/?libro='+encodeURIComponent(id);return a;}
-  function appendOptions(container,record) {
-    const options=searchOptions(record),work=options[0]?.work;
-    const section=node('section','reading-options');section.setAttribute('aria-label','Leer esta obra hoy');
-    section.append(node('h3','','Leer esta obra hoy'));
-    if(work){
-      section.append(node('p','reading-current',work.title+' · '+work.author),node('p','reading-note',work.note));
-      const otherRecords=work.records.filter(id=>id!==record.id);
-      if(otherRecords.length){const links=node('div','reading-related');for(const id of otherRecords)links.append(recordLink(id,'Ver otra entrada de esta obra en el inventario'));section.append(links);}
-    }
-    else section.append(node('p','reading-note','La búsqueda usa los títulos y autores de las fichas históricas; todavía no preparamos una equivalencia en español para esta entrada.'));
-    for(const o of options){if(options.length>1)section.append(node('p','reading-current',o.title+' · '+o.author));section.append(externalLink(o.reviewed?'Buscar ediciones actuales en BuscaLibre':'Buscar título y autor en BuscaLibre',o.query));}
-    section.append(node('p','reading-disclosure','Se abre una búsqueda; la disponibilidad, el idioma y el contenido se consultan en la tienda. Enlace de afiliado.'));
-    if(work){const a=node('a','reading-reference','Referencia del título actual');a.href=work.source;a.target='_blank';a.rel='noopener';section.append(a);}
-    container.append(section);
-  }
   function renderSelection() {
     const grid=document.querySelector('[data-reading-selection]');if(!grid)return;
     for(const [i,w] of works.entries()){
@@ -54,7 +34,7 @@
       card.append(links,externalLink('Buscar en BuscaLibre',w.query));grid.append(card);
     }
   }
-  const api={works,searchUrl,workForRecord,searchOptions,appendOptions,renderSelection};
+  const api={works,searchUrl,workForRecord,renderSelection};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.PensadoresLecturas=api;
   if(typeof document!=='undefined'){
