@@ -14,6 +14,13 @@
     {id:'criticon',title:'El Criticón',author:'Baltasar Gracián',records:['SPI-115'],atss:['GracCrit3'],query:'Baltasar Gracián El Criticón',topic:'Literatura',note:'La identificación de ATSS indica la tercera parte. La búsqueda actual puede ofrecer las tres partes reunidas.',source:'https://www.catedra.com/libro/letras-hispanicas/el-criticon-baltasar-gracian-9788437602578/'},
     {id:'tragedias',title:'Tragedias',author:'Séneca',records:['SPI-137'],atss:['SenTrag'],query:'Séneca Tragedias',topic:'Teatro',note:'La composición de las recopilaciones puede variar. Revisá qué tragedias contiene cada edición.',source:'https://www.catedra.com/libro/letras-universales/tragedias-completas-lucio-anneo-seneca-9788437630038/'}
   ];
+  const collections={spinoza:works,montaigne:[
+    {id:'naturaleza',title:'De la naturaleza de las cosas',author:'Lucrecio',records:['MON-056'],query:'Lucrecio De la naturaleza de las cosas',topic:'Filosofía',source:'https://www.catedra.com/libro/letras-universales/de-la-naturaleza-de-las-cosas-lucrecio-9788437604138/',availability_source:'https://www.buscalibre.com.ar/libros/autor/lucrecio'},
+    {id:'filosofos',title:'Vidas y opiniones de los filósofos ilustres',author:'Diógenes Laercio',records:['MON-027'],query:'Diógenes Laercio Vidas opiniones filósofos ilustres',topic:'Filosofía',source:'https://www.alianzaeditorial.es/libro/clasicos-de-grecia-y-roma/vidas-y-opiniones-de-los-filosofos-ilustres-diogenes-laercio-9788420676975/',availability_source:'https://www.buscalibre.com.ar/libros/autor/diogenes-laercio'},
+    {id:'tragedias',title:'Tragedias',author:'Sófocles',records:['MON-087'],query:'Sófocles Tragedias',topic:'Teatro',source:'https://www.buscalibre.com.ar/libro-tragedias/9789875710627/p/1103412',availability_source:'https://www.buscalibre.com.ar/libro-tragedias/9789875710627/p/1103412'},
+    {id:'eneida',title:'Eneida',author:'Virgilio',records:['MON-103'],query:'Virgilio Eneida',topic:'Poesía',note:'La Eneida forma parte del volumen histórico que también reúne Bucólicas y Geórgicas.',source:'https://www.buscalibre.com.ar/libro-la-eneida/9789871187287/p/1403783',availability_source:'https://www.buscalibre.com.ar/libro-la-eneida/9789871187287/p/1403783'},
+    {id:'vidas',title:'Vidas paralelas',author:'Plutarco',records:['MON-106'],query:'Plutarco Vidas paralelas',topic:'Historia',source:'https://www.buscalibre.com/int-es/libro-vidas-paralelas/9788413372587/p/52881197',availability_source:'https://www.buscalibre.com.ar/libro-las-vidas-paralelas-de-plutarco-volume-3/9781021245328/p/63933399'}
+  ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');
     url.searchParams.set('q', query);
@@ -23,18 +30,19 @@
   function workForRecord(recordId) { return works.find(w=>w.records.includes(recordId)) || null; }
   function node(tag,cls,text) {const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
   function externalLink(label,query) {const a=node('a','reading-search',label);a.href=searchUrl(query);a.target='_blank';a.rel='sponsored noopener';return a;}
-  function recordLink(id,label) {const a=node('a','reading-record',label);a.href='/pensadores/spinoza/?libro='+encodeURIComponent(id);return a;}
+  function recordLink(id,label,collection='spinoza') {const a=node('a','reading-record',label);a.href='/pensadores/'+collection+'/?libro='+encodeURIComponent(id);return a;}
   function renderSelection() {
     const grid=document.querySelector('[data-reading-selection]');if(!grid)return;
-    for(const [i,w] of works.entries()){
+    const collection=grid.dataset.readingSelection||'spinoza';
+    for(const [i,w] of (collections[collection]||[]).entries()){
       const card=node('article','reading-card');card.style.setProperty('--reading-cover',['#3d4e42','#665031','#334b55','#6b3c30','#5c3541'][i%5]);
       const cover=node('div','reading-cover');cover.append(node('span','reading-topic',w.topic),node('h3','',w.title),node('p','reading-author',w.author));
       card.append(cover);
-      const links=node('div','reading-links');links.append(recordLink(w.records[0],'Ver ficha histórica'));
+      const links=node('div','reading-links');links.append(recordLink(w.records[0],'Ver ficha histórica',collection));
       card.append(links,externalLink('Buscar en BuscaLibre',w.query));grid.append(card);
     }
   }
-  const api={works,searchUrl,workForRecord,renderSelection};
+  const api={works,collections,searchUrl,workForRecord,renderSelection};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.PensadoresLecturas=api;
   if(typeof document!=='undefined'){

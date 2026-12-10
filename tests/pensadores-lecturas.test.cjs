@@ -56,3 +56,19 @@ test('initial selection offers historical records, and the collection resolves d
   assert.ok(collection.includes("sourceLink('Consultar inventario',r.inventory_source)"));
   assert.ok(collection.includes("new URLSearchParams(window.location.search).get('libro')"));
 });
+
+
+test('Montaigne selection maps each current work to its documented historical record',()=>{
+  const records=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-montaigne.json'),'utf8')).records;
+  assert.equal(api.collections.montaigne.length,5);
+  const expected={'naturaleza':'MON-056','filosofos':'MON-027','tragedias':'MON-087','eneida':'MON-103','vidas':'MON-106'};
+  for(const w of api.collections.montaigne){
+    assert.deepEqual(w.records,[expected[w.id]]);
+    const record=records.find(r=>r.id===w.records[0]);
+    assert.equal(record.author,w.author);
+    assert.ok(w.query.includes(w.author));
+    assert.ok(new URL(w.availability_source).hostname.includes('buscalibre'));
+    assert.equal(new URL(api.searchUrl(w.query)).searchParams.get('afiliado'),'d121bda5246c64620456');
+  }
+  assert.match(records.find(r=>r.id==='MON-103').title,/Æneis/);
+});

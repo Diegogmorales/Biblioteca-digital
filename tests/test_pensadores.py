@@ -21,7 +21,7 @@ class ThinkersPortalTests(unittest.TestCase):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)
 
     def test_collection_return_and_download_links_resolve(self):
-        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html'):
+        for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html'):
             for href in Links(page.read_text()).hrefs:
                 u=urlsplit(href)
                 if u.scheme or not u.path.startswith('/pensadores/') and not u.path.startswith('/static/pensadores/'):
@@ -32,6 +32,25 @@ class ThinkersPortalTests(unittest.TestCase):
         spinoza=(ROOT/'templates/pensadores/spinoza/index.html').read_text()
         self.assertIn('/pensadores/',Links(spinoza).hrefs)
         self.assertIn('id="fuentes"',spinoza)
+
+    def test_montaigne_catalogue_provenance(self):
+        import csv
+        data=json.loads((ROOT/'static/pensadores/catalogo-montaigne.json').read_text())
+        html=(ROOT/'templates/pensadores/montaigne/index.html').read_text()
+        inline=json.loads(re.search(r'<script id="collection-data" type="application/json">(.*?)</script>',html,re.S)[1])
+        self.assertEqual(data,inline)
+        rows=data['records']
+        self.assertEqual([f'MON-{n:03}' for n in range(1,109)],[r['id'] for r in rows])
+        self.assertEqual(list(range(1,109)),[r['source_number'] for r in rows])
+        self.assertEqual(108,len({r['source_url'] for r in rows}))
+        for row in rows:
+            self.assertTrue(row['title'] and row['author'])
+            self.assertEqual('montaigne.univ-tours.fr',urlsplit(row['source_url']).hostname)
+            self.assertEqual(data['source'],row['catalog_source'])
+        with (ROOT/'static/pensadores/catalogo-montaigne.csv').open(encoding='utf-8-sig') as f:
+            csv_rows=list(csv.DictReader(f))
+        self.assertEqual([r['id'] for r in rows],[r['id'] for r in csv_rows])
+        self.assertEqual('Bernardino Ochino',rows[-1]['author'])
 
     def test_inventory_survives_integration(self):
         path=ROOT/'static/pensadores/catalogo-spinoza.json'
