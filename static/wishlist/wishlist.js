@@ -10,7 +10,12 @@
     if (/^WIS-\d{3}$/.test(id || '')) url.hash = id;
     return url.href;
   }
-  const api = { normalize, matches, shareUrl };
+  function chooseRandom(items, previousId, random = Math.random) {
+    const alternatives = items.filter(item => item.id !== previousId);
+    const pool = alternatives.length ? alternatives : items;
+    return pool.length ? pool[Math.floor(random() * pool.length)] : null;
+  }
+  const api = { normalize, matches, shareUrl, chooseRandom };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root.document) return;
   const doc = root.document;
@@ -19,7 +24,8 @@
   const category = doc.getElementById('category');
   const cards = Array.from(doc.querySelectorAll('.book'));
   const groups = Array.from(doc.querySelectorAll('.category'));
-  let timer;
+  const randomButton = doc.getElementById('random-book');
+  let previousRandomId, timer;
   function announce(message) {
     const toast = doc.getElementById('toast');
     clearTimeout(timer); toast.textContent = message; toast.hidden = false;
@@ -35,6 +41,7 @@
     });
     doc.getElementById('results').textContent = `${count} de ${cards.length} libros`;
     doc.getElementById('empty').hidden = count !== 0;
+    randomButton.disabled = count === 0;
   }
   function revealHash() {
     const id = root.location.hash.slice(1);
@@ -61,6 +68,20 @@
     if (typeof dialog.showModal === 'function') { dialog.showModal(); input.focus(); input.select(); }
     else root.prompt('Copiá este enlace para compartirlo:', url);
   }
+  randomButton.hidden = false;
+  randomButton.addEventListener('click', () => {
+    const card = chooseRandom(cards.filter(card => !card.hidden), previousRandomId);
+    if (!card) return;
+    previousRandomId = card.id;
+    cards.forEach(item => item.classList.remove('is-random'));
+    card.classList.add('is-random');
+    root.history.replaceState(null, '', '#' + card.id);
+    card.tabIndex = -1;
+    card.focus({ preventScroll: true });
+    const reducedMotion = root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'auto' : 'smooth' });
+    announce('Elegido al azar: ' + card.dataset.title + ' · ' + card.dataset.author);
+  });
   form.hidden = false;
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', filter);
