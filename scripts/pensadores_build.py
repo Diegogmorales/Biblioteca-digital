@@ -51,6 +51,8 @@ def normalize_records(slug,data):
             'catalog_source':raw.get('catalog_source') or raw.get('inventory_source') or data['source'],
             'digitized_url':raw.get('digitized_url'),
             'source_reference':raw.get('source_reference',''),
+            'author_label':raw.get('author_label',''),
+            'matching_eligible':raw.get('matching_eligible',True),
             'url':record_url(slug,raw['id']),
             'source_label':'ATSS · ILIESI–CNR' if 'identifications' in raw else data.get('source_short','MONLOE · Universidad de Tours') if slug=='montaigne' else data.get('source_short','Catálogo de la fuente')})
     return records
@@ -85,7 +87,7 @@ def find_matches(collections,equivalences):
     for c in collections:
         for r in c['records']:
             # Several candidate identifications are not asserted to be one work.
-            if r['ambiguous']:continue
+            if r['ambiguous'] or not r.get('matching_eligible', True):continue
             v=r['variants'][0];title=norm(v['title']);author=author_key(v['author'])
             rule=aliases.get((title,author))
             if rule:
@@ -137,7 +139,8 @@ def detail_page(r,collection,matches,collections):
     if r.get('source_reference'):source+='<p>'+escape(r['source_reference'])+'.</p>'
     related=badge_links(r,matches,collections)
     if related:related='<aside class="record-coincidences"><h2>Esta obra en otras bibliotecas</h2>'+related+'</aside>'
-    body=f'''<main class="wrap standalone-record"><p class="breadcrumb"><a href="/pensadores/{collection['id']}/">{escape(collection['title'])}</a> · <a href="/pensadores/{collection['id']}/catalogo/">Catálogo HTML</a></p><article><p class="eyebrow">Entrada documentada</p><h1>{escape(r['title'])}</h1><p class="record-author">{escape(r['author'])}</p><section class="record-source"><h2>Fuente</h2>{source}{note}<div class="downloads">{links}<a href="{escape(r['catalog_source'],quote=True)}" target="_blank" rel="noopener">Consultar catálogo de la fuente</a></div></section>{related}</article></main>'''
+    author_label = f'<p class="eyebrow">{escape(r["author_label"])}</p>' if r.get('author_label') else ''
+    body=f'''<main class="wrap standalone-record"><p class="breadcrumb"><a href="/pensadores/{collection['id']}/">{escape(collection['title'])}</a> · <a href="/pensadores/{collection['id']}/catalogo/">Catálogo HTML</a></p><article><p class="eyebrow">Entrada documentada</p><h1>{escape(r['title'])}</h1>{author_label}<p class="record-author">{escape(r['author'])}</p><section class="record-source"><h2>Fuente</h2>{source}{note}<div class="downloads">{links}<a href="{escape(r['catalog_source'],quote=True)}" target="_blank" rel="noopener">Consultar catálogo de la fuente</a></div></section>{related}</article></main>'''
     return layout(r['title'],body)
 
 
@@ -211,6 +214,45 @@ def hayek_source_pages(root, dist):
         target.write_text(layout('Listado de Salzburgo · Hayek', ''.join(parts), extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css">'))
 
 
+def mises_source_pages(root, dist):
+    path = root / 'static/pensadores/catalogo-mises.json'
+    if not path.exists():
+        return
+    data = json.loads(path.read_text())
+    all_records = sorted(data['records'] + data['review_records'], key=lambda r: r['source_number'])
+    compact_fields = ('id', 'source_number', 'title', 'author', 'author_label', 'title_source', 'year', 'material', 'source_reference', 'source_url')
+    compact = {'source': data['source'], 'records': [{k:r[k] for k in compact_fields} for r in data['records']]}
+    (dist / 'static/pensadores/mises-ui.json').write_text(json.dumps(compact, ensure_ascii=False, separators=(',', ':')) + '\n')
+    groups = defaultdict(list)
+    for r in all_records:
+        groups[(r['source_number'] - 1) // 100 + 1].append(r)
+    labels = {'TY':'Tipo RIS', 'T1':'Título completo', 'AU':'Personas y entidades', 'Y1':'Fecha', 'ID':'Identificador', 'PB':'Editorial', 'CY':'Lugar', 'KW':'Materias y otras etiquetas', 'ET':'Edición', 'N1':'Notas', 'N2':'Resumen', 'T3':'Serie', 'SN':'ISBN / ISSN', 'ER':'Fin de registro'}
+    for number, records in sorted(groups.items()):
+        nav = '<nav class="source-pager" aria-label="Páginas de la fuente">'
+        if number > 1:
+            nav += f'<a href="/pensadores/mises/fuente/{number-1:04}/">Página anterior</a>'
+        nav += f'<span>Página {number} de {max(groups)}</span>'
+        if number < max(groups):
+            nav += f'<a href="/pensadores/mises/fuente/{number+1:04}/">Página siguiente</a>'
+        nav += '</nav>'
+        parts = [f'''<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/mises/">Biblioteca de Mises</a> · <a href="/pensadores/mises/por-revisar/">Registros por revisar</a></p><div class="source-intro"><p class="eyebrow">Transcripción de la exportación recibida</p><h1>Registros de Hillsdale</h1><p>Transcribimos los campos del archivo <em>{escape(data['provenance']['filename'])}</em>, facilitado por el personal de Mossey Library para la ubicación <em>Mises Library</em>, recibido el 11 de diciembre de 2026. Esta página es parte de nuestra reconstrucción; no es una página institucional.</p><p>La exportación contiene 2.268 registros bibliográficos distintos. La reconstrucción principal incluye 2.261; siete con fechas posteriores a 1973 se conservan por revisar, sin afirmar que esas ediciones pertenecieran a Mises. Un registro bibliográfico puede describir varios ejemplares o volúmenes y mencionar otras colecciones.</p><p>AU no distingue siempre autores, editores, traductores y otras personas relacionadas. Conservamos las entradas repetidas del RIS. La inclusión en el conjunto procede del filtro por ubicación comunicado por la biblioteca, no de la presencia de una etiqueta KW.</p><p>SHA-256 del archivo recibido: <code>{escape(data['provenance']['sha256'])}</code></p><div class="downloads"><a href="{escape(data['source'],quote=True)}" target="_blank" rel="noopener">Colecciones de Mossey Library</a><a href="/static/pensadores/fuente-mises.ris" download>Descargar RIS original · 2.268 registros</a><a href="/static/pensadores/catalogo-mises.json" download>Catálogo y revisión · JSON</a></div></div>''', nav]
+        for r in records:
+            values = ''.join(f'<dt>{escape(k)} · {escape(labels.get(k,k))}</dt><dd>'+('<br>'.join(escape(v) for v in vs) if any(vs) else '<span class="source-empty">Sin valor</span>')+'</dd>' for k,vs in r['source_fields'].items())
+            status = '<p class="review-note">Por revisar: '+escape(r['review_reason'])+'</p>' if r['inclusion_status'] == 'por_revisar' else '<p>Incluido en la reconstrucción por su asignación a la ubicación Mises Library.</p>'
+            dest = '/pensadores/mises/por-revisar/#'+r['id'] if r['inclusion_status'] == 'por_revisar' else record_url('mises',r['id'])
+            parts.append(f'<article class="source-record" id="registro-{r["alma_id"]}"><p class="eyebrow">Entrada RIS {r["source_number"]} · {escape(r["alma_id"])}</p><h2>{escape(r["title"])}</h2>{status}<dl>{values}</dl><a href="{dest}">Ver ficha o estado del registro</a></article>')
+        parts.extend([nav,'</main>'])
+        target = dist / f'pensadores/mises/fuente/{number:04}/index.html'
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(layout('Fuente RIS · Mises', ''.join(parts), extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css"><link rel="stylesheet" href="/static/pensadores/mises.css">'))
+    body = '<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/mises/">Volver a la biblioteca de Mises</a></p><p class="eyebrow">Fuera de la reconstrucción principal</p><h1>Siete registros por revisar</h1><p>Estos registros están en la exportación institucional, pero su fecha RIS es posterior a 1973. Se conservan para revisión sin incorporarlos a los estantes, las recomendaciones o las coincidencias. No se decide aquí si la fecha es un error, una descripción compartida o una incorporación posterior.</p>'
+    for r in data['review_records']:
+        body += f'<article class="source-record" id="{r["id"]}"><p class="eyebrow">{escape(r["year"])} · {escape(r["alma_id"])}</p><h2>{escape(r["title"])}</h2><p>{escape(r["author"])}</p><p>{escape(r["review_reason"])}</p><a href="{escape(r["source_url"],quote=True)}">Consultar registro RIS transcrito</a></article>'
+    body += '</main>'
+    target = dist / 'pensadores/mises/por-revisar/index.html'; target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(layout('Registros por revisar · Mises', body, extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css"><link rel="stylesheet" href="/static/pensadores/mises.css">'))
+
+
 def build(root,dist):
     collections=load_collections(root)
     equivalences=json.loads((root/'static/pensadores/equivalencias.json').read_text())
@@ -244,5 +286,6 @@ def build(root,dist):
     body=f'''<section class="hero"><div class="wrap"><p class="eyebrow">Bibliotecas de pensadores</p><h1>Libros que<br><em>conectan bibliotecas.</em></h1><p class="intro">Explorá las obras que aparecen en dos o más colecciones y seguí sus vínculos hasta las fichas y las fuentes.</p></div></section><main class="wrap matches-page"><div class="map-controls" data-js-control hidden><label>Buscá una obra o autor<input id="match-search" type="search" placeholder="Título o autor…"></label><label>Biblioteca<select id="match-library"><option value="">Todas las bibliotecas</option>{options}</select></label><label>Presencia<select id="match-minimum">{minimum}</select></label></div><p class="map-summary" id="match-count" aria-live="polite">{len(matches)} obras compartidas entre {len(collections)} bibliotecas</p><div class="map-container" id="map">{map_svg(matches,collections)}</div><p class="map-caption" id="map-caption">Cada línea conecta una biblioteca con una obra. Las coincidencias se refieren a obras; las ediciones, traducciones y ejemplares pueden ser distintos.</p><div id="shared-works">{work_cards(matches,collections)}</div><p id="no-matches" class="map-empty" hidden>No hay obras compartidas con estos filtros. Probá otra búsqueda o biblioteca.</p><section class="match-method"><h2>Cómo encontramos las coincidencias</h2><p>Comparamos títulos y autores, normalizando mayúsculas, acentos y puntuación. Las equivalencias entre idiomas se incorporan cuando fueron revisadas contra las fuentes. Marcamos cada cruce como «Equivalencia revisada» o «Título y autor coincidentes».</p><p>Un mismo autor o un título genérico como «Obras», «Cartas» o «Tragedias» no bastan para unir registros automáticamente. Varias entradas de una misma biblioteca cuentan como una sola presencia. Las identificaciones alternativas quedan fuera del cruce automático.</p><p>El mapa se recalcula al incorporar nuevas bibliotecas. No es una lista exhaustiva de todas las obras en común: puede haber equivalencias todavía sin revisar.</p></section></main>'''
     map_page.write_text(layout('Mapa de coincidencias',body,scripts=data_script+'<script src="/static/pensadores/coincidencias-map.js"></script>'))
     hayek_source_pages(root, dist)
+    mises_source_pages(root, dist)
     print(f'Catálogos HTML: {sum(len(c["records"]) for c in collections)} fichas; {len(matches)} obras compartidas')
     return collections,matches

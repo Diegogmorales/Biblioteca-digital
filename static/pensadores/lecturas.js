@@ -339,6 +339,74 @@
     "availability_source": "https://www.buscalibre.com.ar/libro-etica/9789871187386/p/1255197",
     "availability_checked_at": "2026-12-11"
   }
+],mises:[
+  {
+    "id": "riqueza",
+    "title": "La riqueza de las naciones",
+    "author": "Adam Smith",
+    "records": [
+      "MIS-991001750089707081"
+    ],
+    "query": "Adam Smith La riqueza de las naciones",
+    "topic": "Economía",
+    "source": "/pensadores/mises/fuente/0021/#registro-alma991001750089707081",
+    "availability_source": "https://www.buscalibre.com.ar/libro-la-riqueza-de-las-naciones/9788420650968/p/4142149",
+    "availability_checked_at": "2026-12-11"
+  },
+  {
+    "id": "principios",
+    "title": "Principios de economía política",
+    "author": "Carl Menger",
+    "records": [
+      "MIS-991001800239707081",
+      "MIS-991001800279707081",
+      "MIS-991001800289707081"
+    ],
+    "query": "Carl Menger Principios de economía política",
+    "topic": "Economía",
+    "source": "/pensadores/mises/fuente/0003/#registro-alma991001800239707081",
+    "availability_source": "https://www.buscalibre.com.ar/libros/editorial/union-editorial?condition=new&page=2",
+    "availability_checked_at": "2026-12-11"
+  },
+  {
+    "id": "teoria-general",
+    "title": "Teoría general de la ocupación, el interés y el dinero",
+    "author": "John Maynard Keynes",
+    "records": [
+      "MIS-991001751999707081"
+    ],
+    "query": "John Maynard Keynes Teoría general de la ocupación, el interés y el dinero",
+    "topic": "Economía",
+    "source": "/pensadores/mises/fuente/0015/#registro-alma991001751999707081",
+    "availability_source": "https://www.buscalibre.com.ar/libro-teoria-general-de-la-ocupacion-el-interes-y-el-dinero/9789681668419/p/1036910",
+    "availability_checked_at": "2026-12-11"
+  },
+  {
+    "id": "risa",
+    "title": "La risa",
+    "author": "Henri Bergson",
+    "records": [
+      "MIS-991002297579707081"
+    ],
+    "query": "Henri Bergson La risa",
+    "topic": "Filosofía",
+    "source": "/pensadores/mises/fuente/0004/#registro-alma991002297579707081",
+    "availability_source": "https://www.buscalibre.com.ar/libro-la-risa/9788491043386/p/47335220",
+    "availability_checked_at": "2026-12-11"
+  },
+  {
+    "id": "bovary",
+    "title": "Madame Bovary",
+    "author": "Gustave Flaubert",
+    "records": [
+      "MIS-991002299179707081"
+    ],
+    "query": "Gustave Flaubert Madame Bovary",
+    "topic": "Literatura",
+    "source": "/pensadores/mises/fuente/0017/#registro-alma991002299179707081",
+    "availability_source": "https://www.buscalibre.com.ar/libro-madame-bovary-spanish-edition/9788491055242/p/53700989",
+    "availability_checked_at": "2026-12-11"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');

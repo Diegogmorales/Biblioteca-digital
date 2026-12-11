@@ -85,11 +85,11 @@ class HayekTest(unittest.TestCase):
         self.assertEqual('Human action', by_id['HAY-DA6678907']['title'])
         matches = find_matches(load_collections(ROOT), json.loads((ROOT / 'static/pensadores/equivalencias.json').read_text()))
         wealth = next(w for w in matches if w['id'] == 'riqueza-de-las-naciones')
-        self.assertEqual(['adam-smith', 'hayek'], wealth['libraries'])
+        self.assertEqual(['adam-smith', 'hayek', 'mises'], wealth['libraries'])
         self.assertEqual(8, len([r for r in wealth['members'] if r['collection'] == 'hayek']))
         self.assertNotIn('HAY-DF7980870X', {r['id'] for r in wealth['members']})
         self.assertTrue(any(w['libraries'] == ['borges', 'hayek'] for w in matches))
-        self.assertTrue(any(w['libraries'] == ['hayek', 'nietzsche'] for w in matches))
+        self.assertTrue(any({'hayek', 'nietzsche'} <= set(w['libraries']) for w in matches))
 
 
 if __name__ == '__main__':

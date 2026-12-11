@@ -23,7 +23,7 @@ class MatchingTests(unittest.TestCase):
             'religion-limites-razon':['borges','kant'],
             'ensayos-bacon':['borges','hayek','spinoza'],
             'mundo-voluntad-representacion':['borges','nietzsche'],
-            'riqueza-de-las-naciones':['adam-smith','hayek'],
+            'riqueza-de-las-naciones':['adam-smith','hayek','mises'],
         }
         self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})
         for work in reviewed:

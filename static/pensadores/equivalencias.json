@@ -239,7 +239,8 @@
         "hayek/HAY-DF77251701",
         "hayek/HAY-DF77251804",
         "hayek/HAY-DF77247606",
-        "hayek/HAY-DF77247709"
+        "hayek/HAY-DF77247709",
+        "mises/MIS-991001750089707081"
       ],
       "sources": [
         "https://adamsmithslibrary.gla.ac.uk/book/1561",
@@ -255,9 +256,10 @@
         "/pensadores/hayek/fuente/0058/#fila-5746",
         "/pensadores/hayek/fuente/0058/#fila-5747",
         "/pensadores/hayek/fuente/0058/#fila-5748",
-        "/pensadores/hayek/fuente/0058/#fila-5749"
+        "/pensadores/hayek/fuente/0058/#fila-5749",
+        "/pensadores/mises/fuente/0021/#registro-alma991001750089707081"
       ],
-      "review_note": "Se vinculan los títulos inglés, francés y alemán de la obra, conservando cada registro y volumen. La atribución se coteja con el título completo y el encabezamiento del listado de Salzburgo y las fichas ASL. No se incorpora Von den Elementen des National-Reichthums: el título completo lo atribuye a una exposición de Georg Sartorius basada en Smith. Tampoco se incorpora The money game, homónimo catalogado bajo Adam Smith."
+      "review_note": "Se vinculan los títulos inglés, francés y alemán de la obra, conservando cada registro y volumen. La atribución se coteja con el título completo y el encabezamiento del listado de Salzburgo y las fichas ASL. No se incorpora Von den Elementen des National-Reichthums: el título completo lo atribuye a una exposición de Georg Sartorius basada en Smith. Tampoco se incorpora The money game, homónimo catalogado bajo Adam Smith. Se añade el registro Alma 991001750089707081 de la exportación de Hillsdale: el título y Adam Smith identifican la misma obra; la fecha RIS es 1791."
     }
   ]
 }

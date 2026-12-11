@@ -6,6 +6,28 @@ const root=path.resolve(__dirname,'..');
 const api=require('../static/pensadores/lecturas.js');
 const data=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-spinoza.json'),'utf8'));
 
+test('Mises reading bridges exclude posthumous records and preserve traceable source editions',()=>{
+  const data=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-mises.json'),'utf8'));
+  const works=api.collections.mises;
+  assert.equal(works.length,5);
+  for(const work of works){
+    assert.ok(work.availability_source&&work.query);
+    for(const id of work.records){
+      const row=data.records.find(r=>r.id===id);assert.ok(row,id);
+      assert.equal(row.inclusion_status,'incluido');
+      assert.ok(!data.review_records.some(r=>r.id===id));
+      assert.ok(row.source_url.startsWith('/pensadores/mises/fuente/'));
+    }
+    assert.equal(new URL(api.searchUrl(work.query)).searchParams.get('afiliado'),'d121bda5246c64620456');
+  }
+  const page=fs.readFileSync(path.join(root,'templates/pensadores/mises/index.html'),'utf8');
+  assert.ok(page.indexOf('id="leer-hoy"')<page.indexOf('id="explorar"'));
+  assert.ok(page.includes('2.261')&&page.includes('/pensadores/mises/por-revisar/'));
+  const js=fs.readFileSync(path.join(root,'static/pensadores/mises.js'),'utf8');
+  assert.ok(!js.includes('buscalibre'));
+  assert.ok(!js.includes('Hayek')&&!js.includes('Salzburg'));
+});
+
 test('Hayek reading bridges use owned copies and only the curated selection offers purchase searches',()=>{
   const source=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-hayek.json'),'utf8'));
   const excluded=JSON.parse(fs.readFileSync(path.join(root,'sources/hayek-exclusion-audit.json'),'utf8')).excluded_records;
