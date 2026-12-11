@@ -269,6 +269,76 @@
     "source": "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/338071512",
     "availability_source": "https://www.buscalibre.com.ar/libro-ensayos-edicion-integra-3-tomos/9789506141721/p/65168916"
   }
+],hayek:[
+  {
+    "id": "planilandia",
+    "title": "Planilandia",
+    "author": "Edwin A. Abbott",
+    "records": [
+      "HAY-DF78375902"
+    ],
+    "query": "Edwin Abbott Planilandia",
+    "topic": "Literatura",
+    "source": "/pensadores/hayek/fuente/0003/#fila-256",
+    "availability_source": "https://www.buscalibre.com.ar/libro-flatland-a-romance-of-many-dimensions/9781420954227/p/56496887",
+    "availability_checked_at": "2026-12-11"
+  },
+  {
+    "id": "accion-humana",
+    "title": "La acción humana",
+    "author": "Ludwig von Mises",
+    "records": [
+      "HAY-DA6678907"
+    ],
+    "query": "Ludwig von Mises La acción humana",
+    "topic": "Economía",
+    "source": "/pensadores/hayek/fuente/0064/#fila-6393",
+    "availability_source": "https://stage.buscalibre.com.ar/libro-la-accion-humana-tratado-de-economia/9798885470650/p/64328815",
+    "availability_checked_at": "2026-12-11"
+  },
+  {
+    "id": "riqueza",
+    "title": "La riqueza de las naciones",
+    "author": "Adam Smith",
+    "records": [
+      "HAY-DF78513508",
+      "HAY-DF78513600",
+      "HAY-DF77251609",
+      "HAY-DF77251701",
+      "HAY-DF77251804"
+    ],
+    "query": "Adam Smith La riqueza de las naciones",
+    "topic": "Economía",
+    "source": "/pensadores/hayek/fuente/0058/#fila-5743",
+    "availability_source": "https://www.buscalibre.com.ar/libro-la-riqueza-de-las-naciones/9788420650968/p/4142149",
+    "availability_checked_at": "2026-12-11"
+  },
+  {
+    "id": "origen",
+    "title": "El origen de las especies",
+    "author": "Charles Darwin",
+    "records": [
+      "HAY-DF80015404"
+    ],
+    "query": "Charles Darwin El origen de las especies",
+    "topic": "Biología",
+    "source": "/pensadores/hayek/fuente/0016/#fila-1535",
+    "availability_source": "https://www.buscalibre.com.ar/libro-el-origen-de-las-especies/9788494821301/p/50219210",
+    "availability_checked_at": "2026-12-11"
+  },
+  {
+    "id": "etica",
+    "title": "Ética",
+    "author": "Baruch Spinoza",
+    "records": [
+      "HAY-DF77824609"
+    ],
+    "query": "Spinoza Ética",
+    "topic": "Filosofía",
+    "source": "/pensadores/hayek/fuente/0059/#fila-5851",
+    "availability_source": "https://www.buscalibre.com.ar/libro-etica/9789871187386/p/1255197",
+    "availability_checked_at": "2026-12-11"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');

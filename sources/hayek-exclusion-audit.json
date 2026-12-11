@@ -1,0 +1,148 @@
+{
+  "source": {
+    "filename": "Standort_Hayek-Bibliothek.xlsx",
+    "sheet": "Physical items export",
+    "sha256": "767ed38dd0674c1ced74e9d02941828dbd7f5f4def5f0e1e279a792b0a0c844b",
+    "total_rows": 6816,
+    "excluded_count": 19,
+    "included_count": 6797,
+    "excluded_source_rows": [
+      37,
+      74,
+      1480,
+      1764,
+      2393,
+      2775,
+      2776,
+      2777,
+      2778,
+      3000,
+      3900,
+      4600,
+      4744,
+      4852,
+      4950,
+      4951,
+      4952,
+      4953,
+      5150
+    ]
+  },
+  "criterion": "Listado Standort_Hayek-Bibliothek.xlsx, facilitado por la Universitätsbibliothek Salzburg. La biblioteca aclaró que las filas marcadas no pertenecieron a Hayek y que las restantes proceden de su propiedad.",
+  "excluded_records": [
+    {
+      "source_row": 37,
+      "barcode": "+DF7171840X",
+      "title": "Ethics",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 74,
+      "barcode": "+DA104720700",
+      "title": "Modern quarterly",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 1480,
+      "barcode": "+DA101972106",
+      "title": "Von Augustinus bis Galilei",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 1764,
+      "barcode": "+DF97442208",
+      "title": "Hayek-Bibliothek",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 2393,
+      "barcode": "+DA45251205",
+      "title": "Current trend of population in Great Britain",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 2775,
+      "barcode": "+DM36960509",
+      "title": "Sämtliche Werke",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 2776,
+      "barcode": "+DM36960601",
+      "title": "Sämtliche Werke",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 2777,
+      "barcode": "+DM36961204",
+      "title": "Sämtliche Werke",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 2778,
+      "barcode": "+DM36960807",
+      "title": "Sämtliche Werke",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 3000,
+      "barcode": "+DA3826806",
+      "title": "The sphere and duties of government",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 3900,
+      "barcode": "+DF79284904",
+      "title": "Private and official international money",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 4600,
+      "barcode": "+DA98525109",
+      "title": "Zur Wirtschaftsgeschichte",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 4744,
+      "barcode": "+DA52804700",
+      "title": "The child's conception of the world",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 4852,
+      "barcode": "+DF76484803",
+      "title": "Conjectures and refutations",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 4950,
+      "barcode": "+DA94609505",
+      "title": "New individualist review",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 4951,
+      "barcode": "+DA94609608",
+      "title": "New individualist review",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 4952,
+      "barcode": "+DA94609700",
+      "title": "New individualist review",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 4953,
+      "barcode": "+DA94614100",
+      "title": "New individualist review",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    },
+    {
+      "source_row": 5150,
+      "barcode": "+DA49866206",
+      "title": "The cultural revolution in China",
+      "reason": "Marcado por Salzburgo: no perteneció a Hayek"
+    }
+  ]
+}

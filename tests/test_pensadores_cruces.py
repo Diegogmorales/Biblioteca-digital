@@ -19,10 +19,11 @@ class MatchingTests(unittest.TestCase):
             'historia-de-alejandro-magno':['montaigne','spinoza'],
             'de-la-naturaleza':['adam-smith','borges','kant','montaigne','nietzsche'],
             'dialogos-religion-natural':['adam-smith','kant'],
-            'historia-sociedad-civil':['adam-smith','kant'],
+            'historia-sociedad-civil':['adam-smith','hayek','kant'],
             'religion-limites-razon':['borges','kant'],
-            'ensayos-bacon':['borges','spinoza'],
+            'ensayos-bacon':['borges','hayek','spinoza'],
             'mundo-voluntad-representacion':['borges','nietzsche'],
+            'riqueza-de-las-naciones':['adam-smith','hayek'],
         }
         self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})
         for work in reviewed:

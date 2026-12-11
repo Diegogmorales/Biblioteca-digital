@@ -174,6 +174,43 @@ def work_cards(matches,collections):
     return ''.join(parts)
 
 
+def hayek_source_pages(root, dist):
+    """Publish bounded transcriptions, not the private email or original attachment."""
+    path = root / 'static/pensadores/catalogo-hayek.json'
+    if not path.exists():
+        return
+    data = json.loads(path.read_text())
+    # Keep original fields in the download, but avoid sending them twice to the
+    # interactive shelves. This compact view is generated from the same records.
+    fields = ('id', 'source_number', 'title', 'author', 'title_source', 'year',
+              'material', 'call_number', 'barcode', 'source_reference', 'source_url')
+    interactive = {'source': data['source'], 'records': [
+        {key: record[key] for key in fields} for record in data['records']]}
+    (dist / 'static/pensadores/catalogo-hayek-ui.json').write_text(
+        json.dumps(interactive, ensure_ascii=False, separators=(',', ':')) + '\n')
+    groups = defaultdict(list)
+    for r in data['records']:
+        groups[(r['source_row'] - 2) // 100 + 1].append(r)
+    last = max(groups)
+    for page, records in sorted(groups.items()):
+        navigation = '<nav class="source-pager" aria-label="Páginas del listado">'
+        if page > 1:
+            navigation += f'<a href="/pensadores/hayek/fuente/{page-1:04}/">Página anterior</a>'
+        navigation += f'<span>Página {page} de {last}</span>'
+        if page < last:
+            navigation += f'<a href="/pensadores/hayek/fuente/{page+1:04}/">Página siguiente</a>'
+        navigation += '</nav>'
+        provenance = data['provenance']
+        parts = [f'''<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/hayek/">Biblioteca de Hayek</a> · <a href="/pensadores/hayek/catalogo/">Catálogo HTML</a></p><div class="source-intro"><p class="eyebrow">Transcripción de la fuente recibida</p><h1>Listado de Salzburgo</h1><p>Los siguientes datos transcriben las filas incluidas de <em>{escape(provenance['filename'])}</em>, hoja <em>{escape(provenance['sheet'])}</em>, facilitado por la Universitätsbibliothek Salzburg y recibido el 11 de diciembre de 2026. Esta página pertenece a nuestra reconstrucción; no es una página institucional.</p><p>La biblioteca confirmó que las filas marcadas no habían pertenecido a Hayek y que las restantes proceden de su propiedad. De las 6.816 filas, excluimos las 19 marcadas; aquí se transcriben únicamente los 6.797 ejemplares incluidos. Las filas conservan su número original, por lo que hay saltos.</p><p>Se mantienen los once campos del archivo sin completar los vacíos. «Autor / Impressum» es un campo combinado de responsabilidad y publicación, no una verificación independiente de autoría.</p><p>SHA-256 del archivo recibido: <code>{escape(provenance['sha256'])}</code></p><div class="downloads"><a href="{escape(data['source'], quote=True)}" target="_blank" rel="noopener">Colección en UBsearch</a><a href="/static/pensadores/catalogo-hayek.json" download>Datos y campos originales · JSON</a><a href="/static/pensadores/catalogo-hayek.csv" download>Datos y campos originales · CSV</a></div></div>''', navigation]
+        for r in records:
+            values = ''.join(f'<dt>{escape(key)}</dt><dd>{escape(value) if value else "<span class=source-empty>No consignado</span>"}</dd>' for key, value in r['source_fields'].items())
+            parts.append(f'<article class="source-record" id="fila-{r["source_row"]}"><p class="eyebrow">Fila original {r["source_row"]} · {escape(r["id"])}</p><h2>{escape(r["title"])}</h2><dl>{values}</dl><a href="/pensadores/hayek/libros/{r["id"]}/">Ver ficha del ejemplar</a></article>')
+        parts.extend([navigation, '</main>'])
+        target = dist / f'pensadores/hayek/fuente/{page:04}/index.html'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(layout('Listado de Salzburgo · Hayek', ''.join(parts), extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css">'))
+
+
 def build(root,dist):
     collections=load_collections(root)
     equivalences=json.loads((root/'static/pensadores/equivalencias.json').read_text())
@@ -206,5 +243,6 @@ def build(root,dist):
     minimum=''.join(f'<option value="{i}">{i} o más bibliotecas</option>' for i in range(2,max(2,len(collections))+1))
     body=f'''<section class="hero"><div class="wrap"><p class="eyebrow">Bibliotecas de pensadores</p><h1>Libros que<br><em>conectan bibliotecas.</em></h1><p class="intro">Explorá las obras que aparecen en dos o más colecciones y seguí sus vínculos hasta las fichas y las fuentes.</p></div></section><main class="wrap matches-page"><div class="map-controls" data-js-control hidden><label>Buscá una obra o autor<input id="match-search" type="search" placeholder="Título o autor…"></label><label>Biblioteca<select id="match-library"><option value="">Todas las bibliotecas</option>{options}</select></label><label>Presencia<select id="match-minimum">{minimum}</select></label></div><p class="map-summary" id="match-count" aria-live="polite">{len(matches)} obras compartidas entre {len(collections)} bibliotecas</p><div class="map-container" id="map">{map_svg(matches,collections)}</div><p class="map-caption" id="map-caption">Cada línea conecta una biblioteca con una obra. Las coincidencias se refieren a obras; las ediciones, traducciones y ejemplares pueden ser distintos.</p><div id="shared-works">{work_cards(matches,collections)}</div><p id="no-matches" class="map-empty" hidden>No hay obras compartidas con estos filtros. Probá otra búsqueda o biblioteca.</p><section class="match-method"><h2>Cómo encontramos las coincidencias</h2><p>Comparamos títulos y autores, normalizando mayúsculas, acentos y puntuación. Las equivalencias entre idiomas se incorporan cuando fueron revisadas contra las fuentes. Marcamos cada cruce como «Equivalencia revisada» o «Título y autor coincidentes».</p><p>Un mismo autor o un título genérico como «Obras», «Cartas» o «Tragedias» no bastan para unir registros automáticamente. Varias entradas de una misma biblioteca cuentan como una sola presencia. Las identificaciones alternativas quedan fuera del cruce automático.</p><p>El mapa se recalcula al incorporar nuevas bibliotecas. No es una lista exhaustiva de todas las obras en común: puede haber equivalencias todavía sin revisar.</p></section></main>'''
     map_page.write_text(layout('Mapa de coincidencias',body,scripts=data_script+'<script src="/static/pensadores/coincidencias-map.js"></script>'))
+    hayek_source_pages(root, dist)
     print(f'Catálogos HTML: {sum(len(c["records"]) for c in collections)} fichas; {len(matches)} obras compartidas')
     return collections,matches

@@ -110,19 +110,27 @@
       "author": "Adam Ferguson",
       "titles": [
         "Versuch über die Geschichte der bürgerlichen Gesellschaft. Aus dem Englischen übersetzt",
-        "Ferguson's Essay on the History of Civil Society"
+        "Ferguson's Essay on the History of Civil Society",
+        "An essay on the history of civil society",
+        "Versuch über die Geschichte der bürgerlichen Gesellschaft"
       ],
       "authors": [
         "Adam Ferguson"
       ],
       "references": [
         "kant/KAN-II-010",
-        "adam-smith/SMI-0624"
+        "adam-smith/SMI-0624",
+        "hayek/HAY-DF77664102",
+        "hayek/HAY-DF7860440X",
+        "hayek/HAY-DF78514707"
       ],
-      "review_note": "Se revisan los títulos de ambas fuentes como traducciones de la misma obra. No se equiparan ediciones ni ejemplares.",
+      "review_note": "Se revisan los títulos de ambas fuentes como traducciones de la misma obra. No se equiparan ediciones ni ejemplares. Se incorporan los ejemplares incluidos en el listado de Salzburgo, cotejando título breve, título completo y encabezamiento de responsabilidad de cada fila.",
       "sources": [
         "https://publish.uwo.ca/~cdyck5/UWOKRG/kantsbooks.html#hist",
-        "https://adamsmithslibrary.gla.ac.uk/book/624"
+        "https://adamsmithslibrary.gla.ac.uk/book/624",
+        "/pensadores/hayek/fuente/0020/#fila-1937",
+        "/pensadores/hayek/fuente/0020/#fila-1938",
+        "/pensadores/hayek/fuente/0020/#fila-1939"
       ]
     },
     {
@@ -153,7 +161,8 @@
       "author": "Francis Bacon",
       "titles": [
         "Sermones fideles",
-        "The Essayes or Counsels Civill & Morall"
+        "The Essayes or Counsels Civill & Morall",
+        "The essays or counsels, civil and moral, with a table of the colours of good and evil"
       ],
       "authors": [
         "Bacon, Francis",
@@ -161,13 +170,15 @@
       ],
       "references": [
         "spinoza/SPI-141",
-        "borges/BOR-044-01"
+        "borges/BOR-044-01",
+        "hayek/HAY-DF77236001"
       ],
-      "review_note": "Sermones fideles es la versión latina de los Essays de Bacon. Se cotejan ATSS SPI-141, Borges lector p.44 y The Philological Museum, que vincula el texto latino con los Essays en inglés. No se agregan recopilaciones genéricas de obras de Bacon.",
+      "review_note": "Sermones fideles es la versión latina de los Essays de Bacon. Se cotejan ATSS SPI-141, Borges lector p.44 y The Philological Museum, que vincula el texto latino con los Essays en inglés. No se agregan recopilaciones genéricas de obras de Bacon. Se incorporan los ejemplares incluidos en el listado de Salzburgo, cotejando título breve, título completo y encabezamiento de responsabilidad de cada fila.",
       "sources": [
         "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BacSerm&titolo=Sermones fideles&autore=Bacon, Francis&lingua=latino&par1=biblioteca_spinoza",
         "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=46",
-        "https://philological.cal.bham.ac.uk/bibliography/bacon.html"
+        "https://philological.cal.bham.ac.uk/bibliography/bacon.html",
+        "/pensadores/hayek/fuente/0005/#fila-478"
       ]
     },
     {
@@ -200,6 +211,53 @@
         "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/30261799X",
         "https://ausstellungen.deutsche-digitale-bibliothek.de/nietzsche-liest"
       ]
+    },
+    {
+      "id": "riqueza-de-las-naciones",
+      "title": "La riqueza de las naciones",
+      "author": "Adam Smith",
+      "titles": [
+        "An inquiry into the nature and causes of the wealth of nations.",
+        "An inquiry into the nature and causes of the wealth of nations",
+        "Recherches sur la nature et les causes de la richesse des nations",
+        "Untersuchung über die Natur und die Ursachen des Nationalreichthums"
+      ],
+      "authors": [
+        "Adam Smith"
+      ],
+      "references": [
+        "adam-smith/SMI-1561",
+        "adam-smith/SMI-1562",
+        "adam-smith/SMI-1563",
+        "adam-smith/SMI-1564",
+        "adam-smith/SMI-1567",
+        "adam-smith/SMI-1568",
+        "hayek/HAY-DF77262607",
+        "hayek/HAY-DF78513508",
+        "hayek/HAY-DF78513600",
+        "hayek/HAY-DF77251609",
+        "hayek/HAY-DF77251701",
+        "hayek/HAY-DF77251804",
+        "hayek/HAY-DF77247606",
+        "hayek/HAY-DF77247709"
+      ],
+      "sources": [
+        "https://adamsmithslibrary.gla.ac.uk/book/1561",
+        "https://adamsmithslibrary.gla.ac.uk/book/1562",
+        "https://adamsmithslibrary.gla.ac.uk/book/1563",
+        "https://adamsmithslibrary.gla.ac.uk/book/1564",
+        "https://adamsmithslibrary.gla.ac.uk/book/1567",
+        "https://adamsmithslibrary.gla.ac.uk/book/1568",
+        "/pensadores/hayek/fuente/0058/#fila-5740",
+        "/pensadores/hayek/fuente/0058/#fila-5743",
+        "/pensadores/hayek/fuente/0058/#fila-5744",
+        "/pensadores/hayek/fuente/0058/#fila-5745",
+        "/pensadores/hayek/fuente/0058/#fila-5746",
+        "/pensadores/hayek/fuente/0058/#fila-5747",
+        "/pensadores/hayek/fuente/0058/#fila-5748",
+        "/pensadores/hayek/fuente/0058/#fila-5749"
+      ],
+      "review_note": "Se vinculan los títulos inglés, francés y alemán de la obra, conservando cada registro y volumen. La atribución se coteja con el título completo y el encabezamiento del listado de Salzburgo y las fichas ASL. No se incorpora Von den Elementen des National-Reichthums: el título completo lo atribuye a una exposición de Georg Sartorius basada en Smith. Tampoco se incorpora The money game, homónimo catalogado bajo Adam Smith."
     }
   ]
 }
