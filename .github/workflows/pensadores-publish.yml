@@ -1,9 +1,13 @@
-name: Publish thinkers portal
+name: Publish library interfaces
 on:
   push:
     branches: [cloudflare-dev]
     paths:
-      - 'templates/pensadores/**'
+      - 'templates/**'
+      - 'static/wishlist/**'
+      - 'scripts/wishlist_build.py'
+      - 'tests/wishlist*'
+      - 'tests/test_wishlist.py'
       - 'static/pensadores/**'
       - 'scripts/build_assets.py'
       - 'scripts/pensadores_build.py'
@@ -31,6 +35,6 @@ jobs:
       - run: python scripts/build_assets.py
       - run: python -m unittest discover -s tests -v
       - run: node --input-type=module --check < worker/index.js
-      - run: node --test tests/pensadores-lecturas.test.cjs
+      - run: node --test tests/pensadores-lecturas.test.cjs tests/wishlist.test.cjs
       # Publish interfaces only: the active D1 catalog is never imported or seeded.
       - run: npx --yes wrangler@4 deploy

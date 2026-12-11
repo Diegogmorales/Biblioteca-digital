@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153e35">
+<meta name="description" content="La lista de deseos de Diego Morales Rosillo: libros de ciencia, filosofía y mucho más. Explorá por tema y encontrá una idea para regalar.">
+<title>Mi wishlist · Un rincón del universo</title>
+<link rel="stylesheet" href="/static/wishlist/wishlist.css">
+<script src="/static/wishlist/wishlist.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#libros">Ir a los libros</a>
+<header class="top"><div class="wrap"><a class="brand" href="/">Un rincón del universo<small>LIBROS E IDEAS</small></a><nav aria-label="Navegación principal"><a href="/">Mi biblioteca</a><a href="/pensadores/">Bibliotecas de pensadores</a><a href="/wishlist/" aria-current="page">Mi wishlist</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap hero-layout"><div><p class="eyebrow">La lista de deseos de Diego</p><h1>Los libros que<br>quiero <em>sumar.</em></h1><p class="intro">Estos son los libros que quiero sumar a mi biblioteca. Si buscás una idea para regalarme, este es un buen lugar para empezar.</p><div class="hero-actions"><a class="button light" href="#libros">Explorar la lista <span aria-hidden="true">↓</span></a><button class="button outline" id="share-list" type="button" hidden>Compartir wishlist</button></div><p class="signature">Diego Morales Rosillo</p></div><div class="hero-art" aria-hidden="true"><div class="arch"><div class="spines"><i>CIENCIA</i><i>FILOSOFÍA</i><i>IDEAS</i><i>HISTORIA</i><i>UNIVERSO</i></div><div class="art-caption">Siempre hay lugar<br>para un libro más.</div></div></div></div></section>
+<div class="wrap catalogue" id="libros"><div class="catalogue-intro"><div><p class="eyebrow">Lecturas por venir</p><h2>Mi próxima estantería.</h2></div><p>{{TOTAL}} libros · 7 temas · muchas preguntas</p></div>
+<aside class="edition-note"><strong>Para elegir una edición</strong><p>Los títulos identifican las obras que busco; salvo cuando lo indico, todavía no elegí idioma, editorial ni formato. BuscaLibre abre una búsqueda para comparar opciones: revisá el idioma, el volumen y el contenido de la edición antes de comprar.</p></aside>
+<form class="filters" id="filters" role="search" hidden><div class="search-field"><label for="search">Buscá un libro o autor</label><input id="search" type="search" placeholder="Lucrecio, Feynman, conciencia…" autocomplete="off"></div><div><label for="category">Tema</label><select id="category"><option value="">Todos los temas</option><!-- WISHLIST_OPTIONS --></select></div><button id="reset" type="reset">Limpiar filtros</button></form>
+<div class="results-bar"><p id="results" role="status" aria-live="polite">{{TOTAL}} libros en mi lista</p><span>Una idea para el próximo regalo</span></div>
+<p class="empty" id="empty" hidden>No encontré libros con esa búsqueda. Probá con otro título, autor o tema.</p>
+<div id="catalogue"><!-- WISHLIST_CATALOG --></div>
+<noscript><p class="edition-note">Estás viendo la lista completa. Podés buscar un título con la función «Buscar en la página» de tu navegador y compartir el enlace de cada libro.</p></noscript>
+<p class="affiliate">Los enlaces de BuscaLibre son de afiliado y pueden generar una comisión para este proyecto. La disponibilidad y las condiciones de compra se consultan en la tienda.</p>
+</div>
+<section class="back"><div class="wrap"><div><p class="eyebrow">Los que ya están en casa</p><h2>También podés recorrer<br>mi biblioteca.</h2></div><a class="button" href="/">Explorar mi biblioteca →</a></div></section>
+</main>
+<footer><div class="wrap"><p>Un rincón del universo<small>Libros, ideas y próximas lecturas.</small></p><nav aria-label="Navegación al pie"><a href="/">Mi biblioteca</a><a href="/pensadores/">Bibliotecas de pensadores</a><a href="https://unrincondeluni.blogspot.com/">Anotaciones de lectura</a></nav></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="copy-dialog"><form method="dialog"><h2>Compartir enlace</h2><p>Copiá este enlace para compartirlo.</p><label for="copy-url">Enlace</label><input id="copy-url" type="url" readonly><button class="button" type="submit">Cerrar</button></form></dialog>
+</body></html>

@@ -31,7 +31,7 @@ jobs:
       - run: python scripts/build_assets.py
       - run: node --check static/estadisticas.js
       - run: node --check static/script.js
-      - run: node --test tests/pensadores-lecturas.test.cjs
+      - run: node --test tests/pensadores-lecturas.test.cjs tests/wishlist.test.cjs
       - run: node --input-type=module --check < static/biblioteca_3d.js
       - run: node --input-type=module --check < static/salas.js
       - run: node --input-type=module --check < worker/index.js
