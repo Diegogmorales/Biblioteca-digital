@@ -92,7 +92,7 @@ class MisesTest(unittest.TestCase):
     def test_cross_library_links_exclude_review_appendix(self):
         matches=find_matches(load_collections(ROOT),json.loads((ROOT / 'static/pensadores/equivalencias.json').read_text()))
         wealth=next(w for w in matches if w['id']=='riqueza-de-las-naciones')
-        self.assertEqual(['adam-smith','hayek','mises'],wealth['libraries'])
+        self.assertEqual(['hayek','mises'],wealth['libraries'])
         review_ids={r['id'] for r in self.data['review_records']}
         for work in matches:
             self.assertFalse(review_ids & {r['id'] for r in work['members']})

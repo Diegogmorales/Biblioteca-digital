@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "note": "Variantes del nombre de cada propietario para excluir su propia autoría del cómputo de coincidencias. No se excluyen registros del catálogo ni se compara solo el apellido.",
+  "libraries": {
+    "adam-smith": {"label": "Smith", "aliases": ["Adam Smith", "Smith, Adam"]},
+    "borges": {"label": "Borges", "aliases": ["Jorge Luis Borges", "Borges, Jorge Luis"]},
+    "hayek": {"label": "Hayek", "aliases": ["Friedrich Hayek", "Friedrich August von Hayek", "Friedrich A. von Hayek", "Hayek, Friedrich A.", "Hayek, Friedrich A. <<von>>"]},
+    "kant": {"label": "Kant", "aliases": ["Immanuel Kant", "Emanuel Kant", "Kant, Immanuel"]},
+    "mises": {"label": "Mises", "aliases": ["Ludwig von Mises", "Von Mises, Ludwig", "Mises, Ludwig von"]},
+    "montaigne": {"label": "Montaigne", "aliases": ["Michel de Montaigne", "Montaigne, Michel de", "Michel Eyquem de Montaigne"]},
+    "nietzsche": {"label": "Nietzsche", "aliases": ["Friedrich Nietzsche", "Nietzsche, Friedrich"]},
+    "spinoza": {"label": "Spinoza", "aliases": ["Baruch Spinoza", "Benedict de Spinoza", "Benedictus de Spinoza", "Spinoza, Benedictus", "Spinoza, Baruch", "Spinoza, Benedictus <<de>>"]}
+  }
+}

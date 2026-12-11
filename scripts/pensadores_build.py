@@ -7,7 +7,9 @@ Add reviewed translated titles to equivalencias.json; generic names never auto-m
 from collections import defaultdict
 from hashlib import sha256
 from html import escape
+from itertools import combinations
 import json
+from math import cos, sin, pi, log1p
 from pathlib import Path
 import re
 import unicodedata
@@ -60,11 +62,24 @@ def normalize_records(slug,data):
 
 def load_collections(root):
     result=[]
+    identities_path=root/'static/pensadores/propietarios.json'
+    identities=json.loads(identities_path.read_text()).get('libraries',{}) if identities_path.exists() else {}
     for path in sorted((root/'static/pensadores').glob('catalogo-*.json')):
         data=json.loads(path.read_text());slug=path.stem.removeprefix('catalogo-')
-        result.append({'id':slug,'name':data.get('short_name') or data['collection'].removeprefix('Biblioteca de '),
+        name=data.get('short_name') or data['collection'].removeprefix('Biblioteca de ')
+        identity=identities.get(slug,{})
+        result.append({'id':slug,'name':name,'map_label':identity.get('label') or data.get('map_label') or name.split()[-1],
+            'owner_author_names':[name]+identity.get('aliases',[])+data.get('owner_author_names',[]),
             'title':data['collection'],'source':data['source'],'records':normalize_records(slug,data)})
     return result
+
+
+def is_owner_author(collection, author):
+    identities={author_key(name) for name in collection.get('owner_author_names',[collection.get('name','')]) if name}
+    # Explicit separators only: a surname or a mention in a book title never
+    # establishes owner identity. Coauthored works can contain an owner too.
+    names=[author]+re.split(r'\s*(?:;| / )\s*',author)
+    return any(author_key(name) in identities for name in names if name)
 
 
 def find_matches(collections,equivalences):
@@ -90,6 +105,7 @@ def find_matches(collections,equivalences):
             if r['ambiguous'] or not r.get('matching_eligible', True):continue
             v=r['variants'][0];title=norm(v['title']);author=author_key(v['author'])
             rule=aliases.get((title,author))
+            if is_owner_author(c,v['author']) or (rule and is_owner_author(c,rule['author'])):continue
             if rule:
                 key='reviewed:'+rule['id'];display_title=rule['title'];display_author=rule['author'];kind='reviewed'
             else:
@@ -144,23 +160,38 @@ def detail_page(r,collection,matches,collections):
     return layout(r['title'],body)
 
 
+def library_pairs(matches):
+    pairs={}
+    for work in matches:
+        for a,b in combinations(sorted(set(work['libraries'])),2):
+            pairs.setdefault((a,b),[]).append(work['id'])
+    return [{'id':a+'--'+b,'libraries':[a,b],'count':len(ids),'work_ids':ids}
+            for (a,b),ids in sorted(pairs.items(),key=lambda item:(-len(item[1]),item[0]))]
+
+
 def map_svg(matches,collections):
-    shown=matches[:12];ids={s for w in shown for s in w['libraries']}
-    libraries=[c for c in collections if c['id'] in ids]
-    if not shown:return '<p class="map-empty">No hay coincidencias con estos filtros.</p>'
-    height=max(260,90+max(len(shown),len(libraries))*76)
-    pos=lambda i,n:60+(height-120)*(i/(n-1) if n>1 else .5)
-    ys={c['id']:pos(i,len(libraries)) for i,c in enumerate(libraries)}
-    parts=[f'<svg class="coincidence-map" viewBox="0 0 960 {height}" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Bibliotecas conectadas por obras compartidas</title><desc id="map-desc">Cada línea une una biblioteca con una obra registrada en ella. El listado debajo ofrece los mismos vínculos y sus fuentes.</desc>']
-    for i,w in enumerate(shown):
-        y=pos(i,len(shown))
-        for slug in w['libraries']:parts.append(f'<path class="map-edge" d="M 248 {ys[slug]} C 400 {ys[slug]}, 400 {y}, 548 {y}"/>')
-    for c in libraries:
-        y=ys[c['id']];parts.append(f'<a href="/pensadores/{c["id"]}/"><rect class="map-library" x="18" y="{y-28}" width="230" height="56" rx="28"/><text class="map-library-label" x="133" y="{y+6}" text-anchor="middle">{escape(c["name"])}</text></a>')
-    for i,w in enumerate(shown):
-        y=pos(i,len(shown));short=w['title'] if len(w['title'])<=36 else w['title'][:33]+'…'
-        parts.append(f'<a href="#obra-{w["id"]}"><title>{escape(w["title"]+" · "+w["author"])}</title><rect class="map-work" x="548" y="{y-29}" width="394" height="58" rx="8"/><text class="map-work-label" x="566" y="{y-2}">{escape(short)}</text><text class="map-work-author" x="566" y="{y+18}">{escape(w["author"])}</text></a>')
+    pairs=library_pairs(matches);count=len(collections)
+    positions={c['id']:(500+360*cos(-pi/2+2*pi*i/max(1,count)),310+245*sin(-pi/2+2*pi*i/max(1,count))) for i,c in enumerate(collections)}
+    names={c['id']:c['name'] for c in collections}
+    maximum=max((pair['count'] for pair in pairs),default=1)
+    parts=['<svg class="coincidence-map library-network" viewBox="0 0 1000 620" role="group" aria-labelledby="map-title map-desc"><title id="map-title">Conexiones entre todas las bibliotecas</title><desc id="map-desc">Cada nodo es una biblioteca y cada línea representa obras compartidas. El listado de cruces muestra los recuentos completos y permite consultar los libros.</desc>']
+    for pair in pairs:
+        a,b=pair['libraries'];x1,y1=positions[a];x2,y2=positions[b]
+        title=f'{names[a]} y {names[b]}: {pair["count"]} obras compartidas'
+        width=1.5+4.5*log1p(pair['count'])/log1p(maximum)
+        parts.append(f'<a class="network-connection" href="?par={a},{b}#obras" data-pair="{a},{b}" aria-label="{escape(title,quote=True)}"><title>{escape(title)}</title><path class="network-edge" style="stroke-width:{width:.2f}" d="M{x1:.1f},{y1:.1f} Q500,310 {x2:.1f},{y2:.1f}"/><path class="network-edge-hit" d="M{x1:.1f},{y1:.1f} Q500,310 {x2:.1f},{y2:.1f}"/></a>')
+    for c in collections:
+        x,y=positions[c['id']];total=sum(c['id'] in work['libraries'] for work in matches)
+        parts.append(f'<a href="?biblioteca={c["id"]}" data-library="{c["id"]}" class="network-node" aria-label="{escape(c["name"],quote=True)}: {total} obras compartidas"><title>{escape(c["name"])}</title><rect x="{x-80:.1f}" y="{y-30:.1f}" width="160" height="60" rx="12"/><text class="network-label" x="{x:.1f}" y="{y-3:.1f}" text-anchor="middle">{escape(c.get("map_label",c["name"]))}</text><text class="network-total" x="{x:.1f}" y="{y+18:.1f}" text-anchor="middle">{total} obras</text></a>')
     parts.append('</svg>');return ''.join(parts)
+
+
+def pair_cards(matches,collections):
+    names={c['id']:c['name'] for c in collections};parts=[]
+    for pair in library_pairs(matches):
+        a,b=pair['libraries'];count=pair['count']
+        parts.append(f'<a class="pair-card" href="?par={a},{b}#obras" data-pair="{a},{b}"><span>{escape(names[a])}<br>{escape(names[b])}</span><strong>{count}<small>{"obra compartida" if count==1 else "obras compartidas"}</small></strong></a>')
+    return ''.join(parts)
 
 
 def work_cards(matches,collections):
@@ -257,7 +288,7 @@ def build(root,dist):
     collections=load_collections(root)
     equivalences=json.loads((root/'static/pensadores/equivalencias.json').read_text())
     matches=find_matches(collections,equivalences)
-    payload={'collections':[{k:c[k] for k in ('id','name','title')} for c in collections],'works':matches}
+    payload={'collections':[{k:c[k] for k in ('id','name','title','map_label')} for c in collections],'works':matches,'matching_policy':{'exclude_owner_authored':True}}
     encoded=json.dumps(payload,ensure_ascii=False).replace('</','<\\/')
     (dist/'static/pensadores/coincidencias.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
     data_script='<script id="coincidences-data" type="application/json">'+encoded+'</script>'
@@ -283,8 +314,8 @@ def build(root,dist):
     map_page=dist/'pensadores/coincidencias/index.html';map_page.parent.mkdir(parents=True,exist_ok=True)
     options=''.join(f'<option value="{c["id"]}">{escape(c["name"])}</option>' for c in collections)
     minimum=''.join(f'<option value="{i}">{i} o más bibliotecas</option>' for i in range(2,max(2,len(collections))+1))
-    body=f'''<section class="hero"><div class="wrap"><p class="eyebrow">Bibliotecas de pensadores</p><h1>Libros que<br><em>conectan bibliotecas.</em></h1><p class="intro">Explorá las obras que aparecen en dos o más colecciones y seguí sus vínculos hasta las fichas y las fuentes.</p></div></section><main class="wrap matches-page"><div class="map-controls" data-js-control hidden><label>Buscá una obra o autor<input id="match-search" type="search" placeholder="Título o autor…"></label><label>Biblioteca<select id="match-library"><option value="">Todas las bibliotecas</option>{options}</select></label><label>Presencia<select id="match-minimum">{minimum}</select></label></div><p class="map-summary" id="match-count" aria-live="polite">{len(matches)} obras compartidas entre {len(collections)} bibliotecas</p><div class="map-container" id="map">{map_svg(matches,collections)}</div><p class="map-caption" id="map-caption">Cada línea conecta una biblioteca con una obra. Las coincidencias se refieren a obras; las ediciones, traducciones y ejemplares pueden ser distintos.</p><div id="shared-works">{work_cards(matches,collections)}</div><p id="no-matches" class="map-empty" hidden>No hay obras compartidas con estos filtros. Probá otra búsqueda o biblioteca.</p><section class="match-method"><h2>Cómo encontramos las coincidencias</h2><p>Comparamos títulos y autores, normalizando mayúsculas, acentos y puntuación. Las equivalencias entre idiomas se incorporan cuando fueron revisadas contra las fuentes. Marcamos cada cruce como «Equivalencia revisada» o «Título y autor coincidentes».</p><p>Un mismo autor o un título genérico como «Obras», «Cartas» o «Tragedias» no bastan para unir registros automáticamente. Varias entradas de una misma biblioteca cuentan como una sola presencia. Las identificaciones alternativas quedan fuera del cruce automático.</p><p>El mapa se recalcula al incorporar nuevas bibliotecas. No es una lista exhaustiva de todas las obras en común: puede haber equivalencias todavía sin revisar.</p></section></main>'''
-    map_page.write_text(layout('Mapa de coincidencias',body,scripts=data_script+'<script src="/static/pensadores/coincidencias-map.js"></script>'))
+    body=f'''<section class="hero"><div class="wrap"><p class="eyebrow">Bibliotecas de pensadores</p><h1>Bibliotecas que<br><em>se encuentran.</em></h1><p class="intro">Cada biblioteca tiene su lugar en el mapa. Elegí una conexión para descubrir qué libros comparten, o buscá una obra y seguí sus fuentes.</p></div></section><main class="wrap matches-page"><div class="map-controls" data-js-control hidden><label>Buscá una obra o autor<input id="match-search" type="search" placeholder="Título o autor…"></label><label>Biblioteca<select id="match-library" aria-label="Biblioteca"><option value="">Todas las bibliotecas</option>{options}</select></label><label>Presencia de la obra<select id="match-minimum" aria-label="Presencia de la obra">{minimum}</select></label></div><div class="map-overview-heading"><p class="map-summary" id="match-count" aria-live="polite">{len(matches)} obras compartidas · {len(library_pairs(matches))} cruces entre bibliotecas</p><button type="button" class="random" id="reset-map" data-js-control hidden>Quitar filtros</button></div><div class="map-container" id="map">{map_svg(matches,collections)}</div><p class="map-caption" id="map-caption">Cada nodo es una biblioteca. Las líneas reúnen todas sus obras compartidas; su grosor indica la cantidad. Elegí una conexión o consultá sus recuentos debajo. Las obras del propio dueño se conservan en su catálogo y quedan fuera de estas coincidencias.</p><details class="pair-directory"><summary id="pairs-summary">Ver los {len(library_pairs(matches))} cruces y sus recuentos</summary><div class="pair-grid" id="library-pairs">{pair_cards(matches,collections)}</div></details><section class="work-explorer" id="obras" aria-labelledby="works-heading"><div class="works-heading"><div><p class="eyebrow">El detalle de las conexiones</p><h2 id="works-heading">Obras compartidas</h2><p id="selection-description">Explorá las obras que conectan más bibliotecas y consultá sus fichas.</p></div><button type="button" class="text-btn" id="clear-pair" data-js-control hidden>Quitar cruce seleccionado</button></div><p id="work-range" class="work-range" data-js-control hidden></p><div id="shared-works">{work_cards(sorted(matches,key=lambda w:(-len(w['libraries']),norm(w['title']))),collections)}</div><p id="no-matches" class="map-empty" hidden>No hay obras compartidas con estos filtros. Probá otra búsqueda o quitá el cruce seleccionado.</p><nav class="pagination work-pagination" id="work-pagination" aria-label="Páginas de obras compartidas" data-js-control hidden><button type="button" id="works-prev">Anterior</button><span id="works-page"></span><button type="button" id="works-next">Siguiente</button></nav></section><section class="match-method"><h2>Cómo encontramos las coincidencias</h2><p>Comparamos títulos y autores, normalizando mayúsculas, acentos y puntuación. Las equivalencias entre idiomas se incorporan cuando fueron revisadas contra las fuentes. Marcamos cada cruce como «Equivalencia revisada» o «Título y autor coincidentes».</p><p>Una obra escrita por el dueño de una biblioteca no cuenta como coincidencia desde esa biblioteca. Por ejemplo, <em>La riqueza de las naciones</em> permanece en el catálogo de Smith, pero aquí conecta a las otras bibliotecas que la tenían. Comparamos nombres completos y variantes identificadas, no solo apellidos. Si una obra queda en menos de dos bibliotecas tras aplicar este criterio, deja de aparecer como coincidencia.</p><p>Un mismo autor o un título genérico como «Obras», «Cartas» o «Tragedias» no bastan para unir registros automáticamente. Varias entradas de una misma biblioteca cuentan como una sola presencia. Las identificaciones alternativas y las responsabilidades múltiples sin diferenciar quedan fuera del cruce automático.</p><p>El mapa incluye todas las conexiones que corresponden a los filtros. Una obra presente en tres bibliotecas se cuenta una vez como obra y conecta cada par de esas bibliotecas; por eso los recuentos de los cruces no se suman para obtener el total de obras. Las cifras de cada cruce son exactas para el catálogo actual; el grosor de las líneas es orientativo.</p><p>El mapa se recalcula al incorporar nuevas bibliotecas. No es una lista exhaustiva de todas las obras en común: puede haber equivalencias todavía sin revisar. Las ediciones, traducciones y ejemplares pueden ser distintos.</p></section></main>'''
+    map_page.write_text(layout('Mapa de coincidencias',body,extra_head='<link rel="stylesheet" href="/static/pensadores/red-bibliotecas.css">',scripts=data_script+'<script src="/static/pensadores/coincidencias-map.js"></script>'))
     hayek_source_pages(root, dist)
     mises_source_pages(root, dist)
     print(f'Catálogos HTML: {sum(len(c["records"]) for c in collections)} fichas; {len(matches)} obras compartidas')

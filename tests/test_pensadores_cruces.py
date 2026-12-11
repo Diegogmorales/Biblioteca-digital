@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import unittest
-from scripts.pensadores_build import find_matches,load_collections,normalize_records
+from scripts.pensadores_build import find_matches,load_collections,normalize_records,is_owner_author,library_pairs,map_svg
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -20,10 +20,9 @@ class MatchingTests(unittest.TestCase):
             'de-la-naturaleza':['adam-smith','borges','kant','montaigne','nietzsche'],
             'dialogos-religion-natural':['adam-smith','kant'],
             'historia-sociedad-civil':['adam-smith','hayek','kant'],
-            'religion-limites-razon':['borges','kant'],
             'ensayos-bacon':['borges','hayek','spinoza'],
             'mundo-voluntad-representacion':['borges','nietzsche'],
-            'riqueza-de-las-naciones':['adam-smith','hayek','mises'],
+            'riqueza-de-las-naciones':['hayek','mises'],
         }
         self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})
         for work in reviewed:
@@ -56,5 +55,54 @@ class MatchingTests(unittest.TestCase):
     def test_collected_tragedies_and_german_works_need_reviewed_equivalences(self):
         rows=[('Sophoclis tragoediae','Sophocles'),('Goethes sämmtliche Werke','Goethe')]
         self.assertEqual([],find_matches([library('one',rows),library('two',rows)],{'works':[]}))
+
+    def test_owner_is_excluded_as_a_presence_but_not_as_an_author_everywhere(self):
+        owner=library('smith',[('La riqueza de las naciones','Smith, Adam'),('Otra obra','John Smith')])
+        owner.update(name='Adam Smith',owner_author_names=['Adam Smith'])
+        hayek=library('hayek',[('La riqueza de las naciones','Adam Smith')])
+        mises=library('mises',[('La riqueza de las naciones','Adam Smith')])
+        before=json.dumps(owner,sort_keys=True)
+        matches=find_matches([owner,hayek,mises],{'works':[]})
+        self.assertEqual(1,len(matches));self.assertEqual(['hayek','mises'],matches[0]['libraries'])
+        self.assertEqual(before,json.dumps(owner,sort_keys=True))
+        self.assertFalse(is_owner_author(owner,'John Smith'))
+        self.assertFalse(is_owner_author(owner,'Oliver Goldsmith'))
+        self.assertEqual([],find_matches([owner,hayek],{'works':[]}))
+
+    def test_owner_aliases_initials_joint_names_and_distinct_relatives(self):
+        collections={c['id']:c for c in load_collections(ROOT)}
+        self.assertTrue(is_owner_author(collections['hayek'],'Hayek, Friedrich A. <<von>>'))
+        self.assertTrue(is_owner_author(collections['hayek'],'Friedrich August von Hayek'))
+        self.assertTrue(is_owner_author(collections['kant'],'Emanuel Kant'))
+        self.assertTrue(is_owner_author(collections['mises'],'Ludwig von Mises; Ayau, Manuel F.'))
+        self.assertFalse(is_owner_author(collections['mises'],'Von Mises, Richard'))
+        self.assertTrue(is_owner_author(collections['montaigne'],'Étienne de La Boétie / Michel de Montaigne'))
+        future={'name':'David Hume'}
+        self.assertTrue(is_owner_author(future,'HUME, David'))
+
+    def test_real_owner_books_keep_their_catalogue_records_without_shared_badges(self):
+        collections=load_collections(ROOT)
+        matches=find_matches(collections,json.loads((ROOT/'static/pensadores/equivalencias.json').read_text()))
+        wealth=next(w for w in matches if w['id']=='riqueza-de-las-naciones')
+        self.assertEqual(['hayek','mises'],wealth['libraries'])
+        self.assertTrue(any(r['id']=='SMI-1561' for c in collections for r in c['records']))
+        self.assertFalse(any(r['collection']=='adam-smith' for r in wealth['members']))
+        self.assertNotIn('religion-limites-razon',{w['id'] for w in matches})
+        for work in matches:
+            for record in work['members']:
+                collection=next(c for c in collections if c['id']==record['collection'])
+                self.assertFalse(is_owner_author(collection,work['author']))
+
+    def test_network_counts_all_pairs_and_never_selects_the_first_twelve_books(self):
+        works=[{'id':str(i),'libraries':['hayek','mises']} for i in range(250)]
+        works.append({'id':'other','libraries':['kant','spinoza','borges']})
+        pairs=library_pairs(works)
+        self.assertEqual(4,len(pairs))
+        self.assertEqual(250,next(p['count'] for p in pairs if p['libraries']==['hayek','mises']))
+        collections=[{'id':id,'name':id,'map_label':id} for id in ['hayek','mises','kant','spinoza','borges','future']]
+        svg=map_svg(works,collections)
+        for collection in collections:self.assertIn('data-library="'+collection['id']+'"',svg)
+        self.assertEqual(4,svg.count('data-pair='))
+        self.assertIn('kant,spinoza',svg)
 
 if __name__=='__main__':unittest.main()
