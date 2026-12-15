@@ -1,0 +1,7 @@
+.darwin-record-link {
+  text-decoration: none;
+}
+
+.darwin-record-link.entry {
+  display: block;
+}

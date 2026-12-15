@@ -260,6 +260,27 @@
         "/pensadores/mises/fuente/0021/#registro-alma991001750089707081"
       ],
       "review_note": "Se vinculan los títulos inglés, francés y alemán de la obra, conservando cada registro y volumen. La atribución se coteja con el título completo y el encabezamiento del listado de Salzburgo y las fichas ASL. No se incorpora Von den Elementen des National-Reichthums: el título completo lo atribuye a una exposición de Georg Sartorius basada en Smith. Tampoco se incorpora The money game, homónimo catalogado bajo Adam Smith. Se añade el registro Alma 991001750089707081 de la exportación de Hillsdale: el título y Adam Smith identifican la misma obra; la fecha RIS es 1791."
+    },
+    {
+      "id": "ensayo-principio-poblacion",
+      "title": "Ensayo sobre el principio de la población",
+      "author": "Thomas Robert Malthus",
+      "titles": [
+        "An essay on the principle of population; or, a view of its past and present effects on human happiness; with an inquiry into our prospects respecting the future removal or mitigation of the evils which it occasions",
+        "An essay on the principle of population",
+        "An essay on the principle of population or a view of its past and present effects on human happiness"
+      ],
+      "authors": [
+        "Thomas Robert Malthus",
+        "Malthus, T. R."
+      ],
+      "references": [
+        "darwin/DAR-BHL-49216",
+        "hayek/HAY-DF78317203",
+        "hayek/HAY-DF78515001",
+        "mises/MIS-991001804409707081"
+      ],
+      "review_note": "BHL describe la sexta edición de 1826 y Hillsdale la quinta de 1817. Las fichas de Salzburgo tienen el título ampliado de la misma obra y signaturas 925/1 y 925/2. Se agrupan como obra, sin equiparar ediciones ni ejemplares."
     }
   ]
 }

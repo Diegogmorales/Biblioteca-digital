@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e35">
+  <meta name="description" content="Explorá una selección de la biblioteca personal de Charles Darwin, con fichas y ejemplares digitalizados de la Biodiversity Heritage Library.">
+  <title>La biblioteca de Darwin · Un rincón del universo</title>
+  <link rel="stylesheet" href="/static/pensadores/coleccion.css">
+  <link rel="stylesheet" href="/static/pensadores/coincidencias.css">
+  <link rel="stylesheet" href="/static/pensadores/darwin.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/pensadores/">Un rincón del universo<small>BIBLIOTECAS DE PENSADORES</small></a>
+    <nav class="collection-nav" aria-label="Navegación de la colección">
+      <a href="/pensadores/">Todas las bibliotecas</a>
+      <a href="/pensadores/coincidencias/">Coincidencias</a>
+      <a href="#fuentes">Fuentes y alcance</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Bibliotecas de pensadores · 1809–1882</p>
+    <h1>La biblioteca<br>de <em>Darwin.</em></h1>
+    <p class="intro">De los principios de geología de Charles Lyell al relato de Alfred Russel Wallace sobre el archipiélago malayo. Explorá los libros de otros autores documentados en la biblioteca personal de Charles Darwin.</p>
+    <nav class="collection-actions" aria-label="Explorar la biblioteca">
+      <a href="#lecturas">Tres libros para empezar</a>
+      <a href="#explorar">Explorar el catálogo</a>
+    </nav>
+    <div class="hero-bottom">
+      <div class="hero-stat"><strong>317</strong><span>fichas bibliográficas</span></div>
+      <div class="hero-date">Selección de la colección digital<br><strong>Biodiversity Heritage Library</strong></div>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <section id="lecturas" class="document" aria-labelledby="lecturas-title">
+    <div>
+      <h2 id="lecturas-title">Tres libros para empezar</h2>
+      <p>Los tres permiten seguir conexiones entre las lecturas de Darwin y sus intereses por el cambio geológico, las poblaciones y la distribución de las especies.</p>
+    </div>
+    <div class="downloads">
+      <a href="/pensadores/darwin/libros/DAR-BHL-50199/">Principles of Geology · Charles Lyell</a>
+      <a href="/pensadores/darwin/libros/DAR-BHL-49216/">An Essay on the Principle of Population · Thomas Robert Malthus</a>
+      <a href="/pensadores/darwin/libros/DAR-BHL-49461/">The Malay Archipelago · Alfred Russel Wallace</a>
+    </div>
+  </section>
+
+  <section id="explorar" class="complete-catalog" aria-labelledby="catalog-title">
+    <div class="section-head">
+      <h2 id="catalog-title">Catálogo documentado</h2>
+      <button class="random" id="random" type="button" data-js-control hidden>Descubrir un libro</button>
+    </div>
+    <p class="catalog-html-link"><a href="/pensadores/darwin/catalogo/">Ver el listado en HTML</a></p>
+    <!-- COINCIDENCE_SUMMARY -->
+    <div data-js-control hidden>
+      <div class="controls">
+        <label class="search"><span class="sr">Buscar por título o autor</span><input id="q" type="search" placeholder="Buscá un autor o un título…" autocomplete="off"></label>
+        <label><span class="sr">Ordenar entradas</span>
+          <select id="order" aria-label="Ordenar entradas">
+            <option value="author">Autor A–Z</option>
+            <option value="title">Título A–Z</option>
+            <option value="year">Año de edición</option>
+          </select>
+        </label>
+      </div>
+      <div class="tools">
+        <p class="results" id="results" aria-live="polite"></p>
+        <div class="switch" role="group" aria-label="Modo de visualización">
+          <button id="shelf-view" type="button" aria-pressed="true">Estantes</button>
+          <button id="catalog-view" type="button" aria-pressed="false">Catálogo</button>
+        </div>
+      </div>
+    </div>
+    <div id="books"><!-- CATALOG_HTML --></div>
+    <p class="caption" id="cover-caption" hidden>Las encuadernaciones y la disposición de los estantes son ilustrativas.</p>
+    <nav data-js-control hidden class="pagination" aria-label="Páginas del catálogo">
+      <button id="prev" type="button">Anterior</button>
+      <span id="page"></span>
+      <button id="next" type="button">Siguiente</button>
+    </nav>
+  </section>
+
+  <section class="document" id="fuentes" aria-labelledby="fuentes-title">
+    <div>
+      <h2 id="fuentes-title">Fuentes y alcance</h2>
+      <p>La selección parte de <em>Charles Darwin’s Library</em>, la edición digital de Biodiversity Heritage Library. Cada ficha enlaza al registro bibliográfico y, cuando el índice permite identificarla, a la digitalización correspondiente.</p>
+      <p>BHL reúne digitalizaciones de ejemplares de Darwin, material manuscrito conservado en esos ejemplares y reproducciones de otras copias de la misma edición. La institución que figura junto al enlace identifica la procedencia de esa digitalización.</p>
+      <p>Las 317 fichas agrupan los volúmenes bajo su identificador bibliográfico. La selección se concentra en los libros de otros autores y cubre una parte de la biblioteca histórica.</p>
+    </div>
+    <div>
+      <h3>Consultar y descargar</h3>
+      <div class="downloads">
+        <a href="https://www.biodiversitylibrary.org/collection/darwinlibrary/" target="_blank" rel="noopener">Colección de Biodiversity Heritage Library</a>
+        <a href="https://darwin-online.org.uk/Complete_Library_of_Charles_Darwin.html" target="_blank" rel="noopener">Reconstrucción ampliada en Darwin Online</a>
+        <a href="/static/pensadores/catalogo-darwin.csv" download>Catálogo en CSV</a>
+        <a href="/static/pensadores/catalogo-darwin.json" download>Catálogo en JSON</a>
+        <a href="https://about.biodiversitylibrary.org/tools-and-services/developer-and-data-tools/" target="_blank" rel="noopener">Metadatos de BHL · CC0 1.0</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Un proyecto de Diego Morales Rosillo</p>
+    <a href="/pensadores/">Todas las bibliotecas</a>
+  </div>
+</footer>
+<!-- COINCIDENCES_DATA -->
+<script src="/static/pensadores/darwin.js" defer></script>
+</body>
+</html>

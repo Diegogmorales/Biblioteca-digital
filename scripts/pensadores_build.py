@@ -52,6 +52,8 @@ def normalize_records(slug,data):
             'source_url':variants[0]['source_url'],
             'catalog_source':raw.get('catalog_source') or raw.get('inventory_source') or data['source'],
             'digitized_url':raw.get('digitized_url'),
+            'publication':raw.get('publication', ''),
+            'copies':raw.get('copies', []),
             'source_reference':raw.get('source_reference',''),
             'author_label':raw.get('author_label',''),
             'matching_eligible':raw.get('matching_eligible',True),
@@ -153,10 +155,16 @@ def detail_page(r,collection,matches,collections):
     if r['id']=='MON-091':note='<p>La fuente documenta un fragmento de portada con la firma de Montaigne.</p>'
     source='<p>Fuente que documenta esta entrada en la biblioteca: '+escape(r['source_label'])+'.</p>'
     if r.get('source_reference'):source+='<p>'+escape(r['source_reference'])+'.</p>'
+    if r.get('publication'):source+='<p>'+escape(r['publication'])+'</p>'
+    copies=[]
+    for copy in r.get('copies', []):
+        label=' · '.join(part for part in (copy['kind'], copy['volume'], copy['institution']) if part)
+        copies.append(f'<a href="{escape(copy["url"], quote=True)}" target="_blank" rel="noopener">{escape(label)}</a>')
+    digital_copies = '<h2>Digitalizaciones vinculadas</h2><div class="downloads">'+''.join(copies)+'</div>' if copies else ''
     related=badge_links(r,matches,collections)
     if related:related='<aside class="record-coincidences"><h2>Esta obra en otras bibliotecas</h2>'+related+'</aside>'
     author_label = f'<p class="eyebrow">{escape(r["author_label"])}</p>' if r.get('author_label') else ''
-    body=f'''<main class="wrap standalone-record"><p class="breadcrumb"><a href="/pensadores/{collection['id']}/">{escape(collection['title'])}</a> · <a href="/pensadores/{collection['id']}/catalogo/">Catálogo HTML</a></p><article><p class="eyebrow">Entrada documentada</p><h1>{escape(r['title'])}</h1>{author_label}<p class="record-author">{escape(r['author'])}</p><section class="record-source"><h2>Fuente</h2>{source}{note}<div class="downloads">{links}<a href="{escape(r['catalog_source'],quote=True)}" target="_blank" rel="noopener">Consultar catálogo de la fuente</a></div></section>{related}</article></main>'''
+    body=f'''<main class="wrap standalone-record"><p class="breadcrumb"><a href="/pensadores/{collection['id']}/">{escape(collection['title'])}</a> · <a href="/pensadores/{collection['id']}/catalogo/">Catálogo HTML</a></p><article><p class="eyebrow">Entrada documentada</p><h1>{escape(r['title'])}</h1>{author_label}<p class="record-author">{escape(r['author'])}</p><section class="record-source"><h2>Fuente</h2>{source}{note}<div class="downloads">{links}<a href="{escape(r['catalog_source'],quote=True)}" target="_blank" rel="noopener">Consultar catálogo de la fuente</a></div>{digital_copies}</section>{related}</article></main>'''
     return layout(r['title'],body)
 
 

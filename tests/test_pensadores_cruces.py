@@ -23,6 +23,7 @@ class MatchingTests(unittest.TestCase):
             'ensayos-bacon':['borges','hayek','spinoza'],
             'mundo-voluntad-representacion':['borges','nietzsche'],
             'riqueza-de-las-naciones':['hayek','mises'],
+            'ensayo-principio-poblacion':['darwin','hayek','mises'],
         }
         self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})
         for work in reviewed:
