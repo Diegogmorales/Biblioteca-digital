@@ -56,6 +56,9 @@
     function filtered() {
       const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
       const found = entries.filter(entry => words.every(word => entry.searchText.includes(word)));
+      if (order.value === 'author') {
+        found.sort((a, b) => a.author.localeCompare(b.author, 'es') || a.source_number - b.source_number);
+      }
       if (order.value === 'title') {
         found.sort((a, b) => a.title.localeCompare(b.title, 'es') || a.source_number - b.source_number);
       }

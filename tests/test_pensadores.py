@@ -19,6 +19,23 @@ class Links(HTMLParser):
             if a.get('href') or a.get('src'):self.hrefs.append(a.get('href') or a['src'])
 
 class ThinkersPortalTests(unittest.TestCase):
+    def test_newton_catalogue_covers_every_numbered_and_supplementary_entry(self):
+        data=json.loads((ROOT/'static/pensadores/catalogo-newton.json').read_text())
+        records={row['id']:row for row in data['records']}
+        expected={f'NEW-H{number}' for number in range(1,1764)}|{'NEW-H350a','NEW-H793a'}
+        self.assertEqual(expected,set(records))
+        self.assertEqual(1765,len(data['records']))
+        self.assertEqual(1765,data['provenance']['source_entry_count'])
+        for record in records.values():
+            self.assertTrue(record['title'],record['id'])
+            self.assertIn(record['source_code'],record['source_reference'])
+            if record['related_edition']:
+                self.assertIn('NEW-'+record['related_edition'],records)
+        self.assertEqual(records['NEW-H822']['title_source'],records['NEW-H823']['title_source'])
+        self.assertEqual(records['NEW-H793']['title_source'],records['NEW-H793a']['title_source'])
+        self.assertEqual('Newton, Isaac',records['NEW-H1157']['author'])
+        self.assertEqual('1699',records['NEW-H648']['year'])
+
     @classmethod
     def setUpClass(cls):
         cls.temp=tempfile.TemporaryDirectory()
