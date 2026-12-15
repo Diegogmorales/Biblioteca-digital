@@ -28,6 +28,24 @@ test('Mises reading bridges exclude posthumous records and preserve traceable so
   assert.ok(!js.includes('Hayek')&&!js.includes('Salzburg'));
 });
 
+test('Darwin presents five historical works with BuscaLibre affiliate searches',()=>{
+  const {records}=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-darwin.json'),'utf8'));
+  const selection=api.collections.darwin;
+  assert.equal(selection.length,5);
+  for(const work of selection){
+    assert.ok(records.some(record=>record.id===work.records[0]), work.title);
+    const url=new URL(api.searchUrl(work.query));
+    assert.equal(url.origin,'https://www.buscalibre.com.ar');
+    assert.equal(url.searchParams.get('afiliado'),'d121bda5246c64620456');
+    assert.equal(url.searchParams.get('q'),work.query);
+  }
+  const page=fs.readFileSync(path.join(root,'templates/pensadores/darwin/index.html'),'utf8');
+  assert.match(page,/href="#leer-hoy"/);
+  assert.match(page,/id="leer-hoy"[\s\S]*data-reading-selection="darwin"[\s\S]*id="explorar"/);
+  assert.ok(page.includes('/static/pensadores/lecturas.css')&&page.includes('/static/pensadores/lecturas.js'));
+  assert.ok(page.includes('Son enlaces de afiliado'));
+});
+
 test('Hayek reading bridges use owned copies and only the curated selection offers purchase searches',()=>{
   const source=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-hayek.json'),'utf8'));
   const excluded=JSON.parse(fs.readFileSync(path.join(root,'sources/hayek-exclusion-audit.json'),'utf8')).excluded_records;

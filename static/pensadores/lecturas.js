@@ -407,6 +407,52 @@
     "availability_source": "https://www.buscalibre.com.ar/libro-madame-bovary-spanish-edition/9788491055242/p/53700989",
     "availability_checked_at": "2026-12-11"
   }
+],darwin:[
+  {
+    "id": "principios-geologia",
+    "title": "Principles of Geology",
+    "author": "Charles Lyell",
+    "records": ["DAR-BHL-50199"],
+    "query": "Charles Lyell Principles of Geology",
+    "topic": "Geología",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/charles-lyell"
+  },
+  {
+    "id": "principio-poblacion",
+    "title": "Ensayo sobre el principio de la población",
+    "author": "Thomas Robert Malthus",
+    "records": ["DAR-BHL-49216"],
+    "query": "Malthus Ensayo sobre el principio de población",
+    "topic": "Demografía",
+    "availability_source": "https://www.buscalibre.com.ar/libros/editorial/astria-ediciones"
+  },
+  {
+    "id": "archipielago-malayo",
+    "title": "The Malay Archipelago",
+    "author": "Alfred Russel Wallace",
+    "records": ["DAR-BHL-49461"],
+    "query": "Wallace Malay Archipelago",
+    "topic": "Biogeografía",
+    "availability_source": "https://www.buscalibre.com.ar/libros/editorial/periplus-editions"
+  },
+  {
+    "id": "filosofia-zoologica",
+    "title": "Filosofía zoológica",
+    "author": "Jean-Baptiste Lamarck",
+    "records": ["DAR-BHL-50194"],
+    "query": "Lamarck Filosofía zoológica",
+    "topic": "Evolución",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/jean-baptiste"
+  },
+  {
+    "id": "naturalista-amazonas",
+    "title": "The Naturalist on the River Amazons",
+    "author": "Henry Walter Bates",
+    "records": ["DAR-BHL-21335"],
+    "query": "Bates The Naturalist on the River Amazons",
+    "topic": "Historia natural",
+    "availability_source": "https://www.buscalibre.com.ar/libros/matematicas-ciencias/biologia/vida/ecologia-biosfera"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');

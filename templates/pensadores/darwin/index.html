@@ -7,6 +7,7 @@
   <meta name="description" content="Explorá una selección de la biblioteca personal de Charles Darwin, con fichas y ejemplares digitalizados de la Biodiversity Heritage Library.">
   <title>La biblioteca de Darwin · Un rincón del universo</title>
   <link rel="stylesheet" href="/static/pensadores/coleccion.css">
+  <link rel="stylesheet" href="/static/pensadores/lecturas.css">
   <link rel="stylesheet" href="/static/pensadores/coincidencias.css">
   <link rel="stylesheet" href="/static/pensadores/darwin.css">
 </head>
@@ -27,7 +28,7 @@
     <h1>La biblioteca<br>de <em>Darwin.</em></h1>
     <p class="intro">De los principios de geología de Charles Lyell al relato de Alfred Russel Wallace sobre el archipiélago malayo. Explorá los libros de otros autores documentados en la biblioteca personal de Charles Darwin.</p>
     <nav class="collection-actions" aria-label="Explorar la biblioteca">
-      <a href="#lecturas">Tres libros para empezar</a>
+      <a href="#leer-hoy">Obras para leer hoy</a>
       <a href="#explorar">Explorar el catálogo</a>
     </nav>
     <div class="hero-bottom">
@@ -37,16 +38,17 @@
   </div>
 </section>
 <main class="wrap">
-  <section id="lecturas" class="document" aria-labelledby="lecturas-title">
-    <div>
-      <h2 id="lecturas-title">Tres libros para empezar</h2>
-      <p>Los tres permiten seguir conexiones entre las lecturas de Darwin y sus intereses por el cambio geológico, las poblaciones y la distribución de las especies.</p>
+  <section class="reading-section" id="leer-hoy" aria-labelledby="reading-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">De la biblioteca de Darwin</p>
+        <h2 id="reading-title">De sus estantes<br>a los tuyos.</h2>
+      </div>
+      <p>Cinco obras documentadas en la biblioteca de Darwin. Buscá una edición o traducción actual para sumar a tus estantes.</p>
     </div>
-    <div class="downloads">
-      <a href="/pensadores/darwin/libros/DAR-BHL-50199/">Principles of Geology · Charles Lyell</a>
-      <a href="/pensadores/darwin/libros/DAR-BHL-49216/">An Essay on the Principle of Population · Thomas Robert Malthus</a>
-      <a href="/pensadores/darwin/libros/DAR-BHL-49461/">The Malay Archipelago · Alfred Russel Wallace</a>
-    </div>
+    <div class="reading-grid" data-reading-selection="darwin"></div>
+    <noscript><p class="reading-noscript">Activá JavaScript para ver esta selección o <a href="#explorar">recorré el catálogo</a>.</p></noscript>
+    <p class="reading-footnote">Los enlaces abren búsquedas en BuscaLibre. Consultá el contenido, el idioma y la disponibilidad de cada edición en la tienda. Son enlaces de afiliado y pueden generar una comisión para este proyecto.</p>
   </section>
 
   <section id="explorar" class="complete-catalog" aria-labelledby="catalog-title">
@@ -110,6 +112,7 @@
   </div>
 </footer>
 <!-- COINCIDENCES_DATA -->
+<script src="/static/pensadores/lecturas.js" defer></script>
 <script src="/static/pensadores/darwin.js" defer></script>
 </body>
 </html>
