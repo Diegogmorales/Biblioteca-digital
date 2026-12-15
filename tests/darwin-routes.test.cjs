@@ -10,6 +10,8 @@ function assets(pages){
     const path=new URL(request.url).pathname; requests.push(path);
     if(path==='/static/pensadores/darwin-fichas/ab.json')return Response.json(pages);
     if(path==='/static/pensadores/darwin-fichas/bhl.json')return Response.json(pages);
+    if(path==='/static/pensadores/russell-fichas/0001.json')return Response.json(pages);
+    if(path==='/static/pensadores/russell-fichas/0039.json')return Response.json(pages);
     return new Response('Not found',{status:404});
   }};
 }
@@ -37,5 +39,28 @@ test('Darwin canonical URLs, HEAD and missing IDs behave correctly',async()=>{
   const head=await worker.fetch(new Request(`${origin}/pensadores/darwin/libros/${id}/`,{method:'HEAD'}),env);
   assert.equal(head.status,200);assert.equal(await head.text(),'');
   const missing=await worker.fetch(new Request(`${origin}/pensadores/darwin/libros/DAR-DO-abcdef0123456788/`),env);
+  assert.equal(missing.status,404);
+});
+
+test('Russell main and review pages preserve their HTML and source-row buckets',async()=>{
+  const worker=(await loaded).default;
+  for(const [id,bucket] of [['RUS-991021849359707371-R0002','0001'],['RUS-991021810929707371-R3886','0039']]){
+    const html='<h1>Entrada conservada</h1><p>Propiedad sin verificar</p>';
+    const ASSETS=assets({[id]:html});
+    const response=await worker.fetch(new Request(`${origin}/pensadores/russell/libros/${id}/`),{ASSETS});
+    assert.equal(response.status,200);
+    assert.equal(await response.text(),html);
+    assert.deepEqual(ASSETS.requests,[`/static/pensadores/russell-fichas/${bucket}.json`]);
+  }
+});
+test('Russell canonical URLs, HEAD and absent records keep their expected behavior',async()=>{
+  const worker=(await loaded).default,id='RUS-991021849359707371-R0002';
+  const env={ASSETS:assets({[id]:'<h1>Registro</h1>'})};
+  const redirect=await worker.fetch(new Request(`${origin}/pensadores/russell/libros/${id}/index.html`),env);
+  assert.equal(redirect.status,301);
+  assert.equal(redirect.headers.get('location'),`${origin}/pensadores/russell/libros/${id}/`);
+  const head=await worker.fetch(new Request(`${origin}/pensadores/russell/libros/${id}/`,{method:'HEAD'}),env);
+  assert.equal(head.status,200);assert.equal(await head.text(),'');
+  const missing=await worker.fetch(new Request(`${origin}/pensadores/russell/libros/RUS-999-R0002/`),env);
   assert.equal(missing.status,404);
 });

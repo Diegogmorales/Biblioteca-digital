@@ -60,7 +60,7 @@ class ThinkersPortalTests(unittest.TestCase):
             self.assertNotIn('buscalibre',html.lower())
         ui=json.loads((self.output/'static/pensadores/darwin-ui.json').read_text())
         self.assertEqual([r['id'] for r in data['records']],[r['id'] for r in ui['records']])
-        self.assertEqual('/pensadores/darwin/libros/*/index.html', (self.output/'.assetsignore').read_text().strip())
+        self.assertEqual(['/pensadores/darwin/libros/*/index.html','/pensadores/russell/libros/*/index.html'], (self.output/'.assetsignore').read_text().splitlines())
         source_pages=list((self.output/'pensadores/darwin/fuente').glob('*/index.html'))
         self.assertEqual(103,len(source_pages))
         self.assertEqual(10298,sum(page.read_text().count('class="source-record"') for page in source_pages))
@@ -72,6 +72,10 @@ class ThinkersPortalTests(unittest.TestCase):
         self.assertEqual(3885,sum(p.read_text().count('class="source-record"') for p in source_pages))
         review=(self.output/'pensadores/russell/por-revisar/index.html').read_text()
         self.assertEqual(295,review.count('class="source-record"'))
+        bundles={}
+        for path in (self.output/'static/pensadores/russell-fichas').glob('*.json'):
+            bundles.update(json.loads(path.read_text()))
+        self.assertEqual(3885,len(bundles))
         self.assertNotIn('buscalibre',review.lower())
         ui=json.loads((self.output/'static/pensadores/russell-ui.json').read_text())
         self.assertEqual([r['id'] for r in data['records']],[r['id'] for r in ui['records']])
@@ -80,6 +84,7 @@ class ThinkersPortalTests(unittest.TestCase):
             text=(self.output/(source.lstrip('/')+'index.html')).read_text()
             self.assertIn('id="'+anchor+'"',text)
             detail=(self.output/f'pensadores/russell/libros/{r["id"]}/index.html').read_text()
+            self.assertEqual(detail,bundles[r['id']])
             self.assertIn(data['scope_note'],detail)
             self.assertNotIn('buscalibre',detail.lower())
             if r['inclusion_status']!='incluido':

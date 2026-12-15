@@ -341,6 +341,19 @@ def russell_source_pages(root, dist):
     target = dist/'pensadores/russell/por-revisar/index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(layout('Entradas por revisar · Russell',''.join(parts),extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css">'))
+    # Keep every pre-rendered page and URL, using the same serving strategy as
+    # Darwin. Group by original row, including the review appendix's fichas.
+    bundles = defaultdict(dict)
+    for r in rows:
+        page = dist/(record_url('russell',r['id']).lstrip('/')+'index.html')
+        bucket = f'{(r["source_row"]-2)//100+1:04}'
+        bundles[bucket][r['id']] = page.read_text()
+    target = dist/'static/pensadores/russell-fichas'
+    target.mkdir(parents=True,exist_ok=True)
+    for bucket, pages in bundles.items():
+        (target/f'{bucket}.json').write_text(json.dumps(pages,ensure_ascii=False,separators=(',',':'))+'\n')
+    with (dist/'.assetsignore').open('a') as stream:
+        stream.write('/pensadores/russell/libros/*/index.html\n')
 
 
 def darwin_source_pages(root, dist):
@@ -443,7 +456,7 @@ def build(root,dist):
     map_page.write_text(layout('Mapa de coincidencias',body,extra_head='<link rel="stylesheet" href="/static/pensadores/red-bibliotecas.css">',scripts=data_script+'<script src="/static/pensadores/coincidencias-map.js"></script>'))
     hayek_source_pages(root, dist)
     mises_source_pages(root, dist)
-    russell_source_pages(root, dist)
     darwin_source_pages(root, dist)
+    russell_source_pages(root, dist)
     print(f'Catálogos HTML: {sum(len(c["records"]) for c in collections)} fichas; {len(matches)} obras compartidas')
     return collections,matches
