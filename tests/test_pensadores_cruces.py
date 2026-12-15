@@ -26,8 +26,8 @@ class MatchingTests(unittest.TestCase):
             'ensayo-principio-poblacion':['darwin','hayek','mises'],
             'meditaciones-metafisicas':['kant','newton','spinoza'],
             'geometria-descartes':['kant','newton','spinoza'],
-            'principios-filosofia-descartes':['kant','newton'],
-            'ensayo-entendimiento-locke':['adam-smith','darwin','newton'],
+            'principios-filosofia-descartes':['kant','newton','russell'],
+            'ensayo-entendimiento-locke':['adam-smith','darwin','newton','russell'],
             'de-officiis-ciceron':['adam-smith','newton'],
         }
         self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})

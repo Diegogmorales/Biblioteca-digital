@@ -57,6 +57,7 @@ def normalize_records(slug,data):
             'source_reference':raw.get('source_reference',''),
             'author_label':raw.get('author_label',''),
             'matching_eligible':raw.get('matching_eligible',True),
+            'scope_note':data.get('scope_note',''),
             'url':record_url(slug,raw['id']),
             'source_label':'ATSS · ILIESI–CNR' if 'identifications' in raw else data.get('source_short','MONLOE · Universidad de Tours') if slug=='montaigne' else data.get('source_short','Catálogo de la fuente')})
     return records
@@ -72,7 +73,7 @@ def load_collections(root):
         identity=identities.get(slug,{})
         result.append({'id':slug,'name':name,'map_label':identity.get('label') or data.get('map_label') or name.split()[-1],
             'owner_author_names':[name]+identity.get('aliases',[])+data.get('owner_author_names',[]),
-            'title':data['collection'],'source':data['source'],'records':normalize_records(slug,data)})
+            'title':data['collection'],'source':data['source'],'scope_note':data.get('scope_note',''),'records':normalize_records(slug,data)})
     return result
 
 
@@ -129,7 +130,8 @@ def badge_links(record,matches,collections):
     related=[m for m in matches if any(r['key']==record['key'] for r in m['members'])]
     for m in related:
         others=[names[s] for s in m['libraries'] if s!=record['collection']]
-        items.append(f'<a class="coincidence-badge" href="/pensadores/coincidencias/?obra={escape(m["id"])}">También en {escape(", ".join(others))}</a>')
+        provisional=' · Presencia provisional de Russell' if any(r.get('scope_note') for r in m['members']) else ''
+        items.append(f'<a class="coincidence-badge" href="/pensadores/coincidencias/?obra={escape(m["id"])}">También en {escape(", ".join(others))}{provisional}</a>')
     return ''.join(items)
 
 
@@ -154,6 +156,8 @@ def detail_page(r,collection,matches,collections):
     if r['id']=='MON-063':note='<p>La fuente documenta la cubierta conservada de un libro de cuentas.</p>'
     if r['id']=='MON-091':note='<p>La fuente documenta un fragmento de portada con la firma de Montaigne.</p>'
     source='<p>Fuente que documenta esta entrada en la biblioteca: '+escape(r['source_label'])+'.</p>'
+    if r.get('scope_note'):
+        source='<p>Fuente de esta entrada: '+escape(r['source_label'])+'.</p><p>'+escape(r['scope_note'])+'</p>'
     if r.get('source_reference'):source+='<p>'+escape(r['source_reference'])+'.</p>'
     if r.get('publication'):source+='<p>'+escape(r['publication'])+'</p>'
     copies=[]
@@ -209,7 +213,8 @@ def work_cards(matches,collections):
         parts.append(f'<article class="shared-work" id="obra-{w["id"]}" data-work="{w["id"]}"><div><p class="eyebrow">{len(w["libraries"])} bibliotecas · {kind}</p><h2>{escape(w["title"])}</h2><p>{escape(w["author"])}</p></div><ul>')
         for slug in w['libraries']:
             rows=[r for r in w['members'] if r['collection']==slug]
-            parts.append(f'<li><strong>{escape(names[slug])}</strong>')
+            provisional=' · presencia provisional' if any(r.get('scope_note') for r in rows) else ''
+            parts.append(f'<li><strong>{escape(names[slug])}{provisional}</strong>')
             for r in rows:parts.append(f'<a href="{r["url"]}">{escape(r["title"])}</a>')
             parts.append('</li>')
         parts.append('</ul></article>')
@@ -290,6 +295,52 @@ def mises_source_pages(root, dist):
     body += '</main>'
     target = dist / 'pensadores/mises/por-revisar/index.html'; target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(layout('Registros por revisar · Mises', body, extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css"><link rel="stylesheet" href="/static/pensadores/mises.css">'))
+
+
+def russell_source_pages(root, dist):
+    path = root/'static/pensadores/catalogo-russell.json'
+    if not path.exists():
+        return
+    data = json.loads(path.read_text())
+    rows = sorted(data['records']+data['review_records'], key=lambda r:r['source_row'])
+    fields = ('id','source_number','title','author','year','title_source','publication','contributors_source')
+    compact = {'records':[{**{k:r[k] for k in fields}, 'year_sort':r['date_bounds'][0]} for r in data['records']]}
+    (dist/'static/pensadores/russell-ui.json').write_text(json.dumps(compact,ensure_ascii=False,separators=(',',':'))+'\n')
+    intro = '<p>'+escape(data['scope_note'])+'</p>'
+    downloads = '<div class="downloads"><a href="/static/pensadores/catalogo-russell.json" download>Exportación completa y clasificación · JSON</a><a href="/static/pensadores/catalogo-russell.csv" download>Las 3.885 filas y sus once campos · CSV</a></div>'
+    groups = defaultdict(list)
+    for r in rows:
+        groups[(r['source_number']-1)//100+1].append(r)
+    for page, records in sorted(groups.items()):
+        nav = '<nav class="source-pager" aria-label="Páginas del archivo">'
+        if page > 1:
+            nav += f'<a href="/pensadores/russell/fuente/{page-1:04}/">Página anterior</a>'
+        nav += f'<span>Página {page} de {len(groups)}</span>'
+        if page < len(groups):
+            nav += f'<a href="/pensadores/russell/fuente/{page+1:04}/">Página siguiente</a>'
+        nav += '</nav>'
+        parts = ['<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/russell/">Biblioteca de Russell</a> · <a href="/pensadores/russell/por-revisar/">Entradas por revisar</a></p><p class="eyebrow">Transcripción de la exportación recibida</p><h1>El archivo de McMaster</h1><p>'+escape(data['source_credit'])+'</p>'+intro+'<p>Se transcriben las 3.885 filas de la hoja <em>Russell’s Library</em> y sus once campos originales, incluidos los vacíos. Esta transcripción forma parte de nuestro proyecto; no es una página institucional.</p><p>SHA-256 del archivo recibido: <code>'+data['provenance']['sha256']+'</code></p>'+downloads, nav]
+        for r in records:
+            values = ''.join('<dt>'+escape(k)+'</dt><dd>'+(escape(v) if v else '<span class="source-empty">No consignado</span>')+'</dd>' for k,v in r['source_fields'].items())
+            parts.append(f'<article class="source-record" id="fila-{r["source_row"]}"><p class="eyebrow">Fila {r["source_row"]} · MMS {r["mms_id"]}</p><h2>{escape(r["title"])}</h2><p>{escape(r["review_reason"])}</p><dl>{values}</dl><a href="{record_url("russell",r["id"])}">Ver ficha y criterio de inclusión</a></article>')
+        parts.extend([nav,'</main>'])
+        target = dist/f'pensadores/russell/fuente/{page:04}/index.html'
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(layout('Archivo de McMaster · Russell',''.join(parts),extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css">'))
+    collection = {'id':'russell','title':data['collection']}
+    normalized = normalize_records('russell',data|{'records':data['review_records']})
+    parts = ['<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/russell/">Volver a la biblioteca de Russell</a></p><p class="eyebrow">Fuera de la reconstrucción principal</p><h1>295 entradas por revisar</h1><p>Conservamos aquí las fechas de 1970, posteriores, los intervalos que atraviesan el corte y las fechas abiertas o insuficientes. Estas entradas no se suman a los estantes ni a las coincidencias. No se interpreta una fecha abierta como prueba de una adquisición posterior.</p>'+intro+downloads]
+    for r, normalized_r in zip(data['review_records'],normalized):
+        parts.append(f'<article class="source-record" id="{r["id"]}"><p class="eyebrow">Fila {r["source_row"]} · {escape(r["year"] or "Sin fecha")}</p><h2><a href="{normalized_r["url"]}">{escape(r["title"])}</a></h2><p>{escape(r["author"])}</p><p>{escape(r["review_reason"])}</p><a href="{escape(r["source_url"],quote=True)}">Consultar los once campos originales</a></article>')
+        html = detail_page(normalized_r,collection,[],[])
+        html = html.replace('<p class="eyebrow">Entrada documentada</p>','<p class="eyebrow">Entrada por revisar · Fuera del catálogo principal</p><p>'+escape(r['review_reason'])+'</p>')
+        target = dist/(normalized_r['url'].lstrip('/')+'index.html')
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(html)
+    parts.append('</main>')
+    target = dist/'pensadores/russell/por-revisar/index.html'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(layout('Entradas por revisar · Russell',''.join(parts),extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css">'))
 
 
 def darwin_source_pages(root, dist):
@@ -374,7 +425,8 @@ def build(root,dist):
         html=html.replace('<!-- COINCIDENCES_DATA -->',data_script.replace('id="coincidences-data"','id="coincidences-data" data-library="'+c['id']+'"')+'<script src="/static/pensadores/coincidencias-ui.js"></script>')
         page.write_text(html)
         catalog=dist/f'pensadores/{c["id"]}/catalogo/index.html';catalog.parent.mkdir(parents=True,exist_ok=True)
-        catalog.write_text(layout('Catálogo · '+c['title'],f'<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/{c["id"]}/">Volver a los estantes</a></p><p class="eyebrow">{escape(c["name"])}</p><h1>Catálogo documentado</h1><p>{len(c["records"])} entradas con sus fuentes. Esta lista puede leerse sin JavaScript.</p>'+readable_catalog(c,matches,collections)+'</main>'))
+        scope='<p>'+escape(c['scope_note'])+'</p>' if c.get('scope_note') else ''
+        catalog.write_text(layout('Catálogo · '+c['title'],f'<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/{c["id"]}/">Volver a los estantes</a></p><p class="eyebrow">{escape(c["name"])}</p><h1>Catálogo documentado</h1><p>{len(c["records"])} entradas con sus fuentes. Esta lista puede leerse sin JavaScript.</p>'+scope+readable_catalog(c,matches,collections)+'</main>'))
         for r in c['records']:
             target=dist/(r['url'].lstrip('/')+'index.html');target.parent.mkdir(parents=True,exist_ok=True);target.write_text(detail_page(r,c,matches,collections))
     portal=dist/'pensadores/index.html'
@@ -384,9 +436,14 @@ def build(root,dist):
     options=''.join(f'<option value="{c["id"]}">{escape(c["name"])}</option>' for c in collections)
     minimum=''.join(f'<option value="{i}">{i} o más bibliotecas</option>' for i in range(2,max(2,len(collections))+1))
     body=f'''<section class="hero"><div class="wrap"><p class="eyebrow">Bibliotecas de pensadores</p><h1>Bibliotecas que<br><em>se encuentran.</em></h1><p class="intro">Cada biblioteca tiene su lugar en el mapa. Elegí una conexión para descubrir qué libros comparten, o buscá una obra y seguí sus fuentes.</p></div></section><main class="wrap matches-page"><div class="map-controls" data-js-control hidden><label>Buscá una obra o autor<input id="match-search" type="search" placeholder="Título o autor…"></label><label>Biblioteca<select id="match-library" aria-label="Biblioteca"><option value="">Todas las bibliotecas</option>{options}</select></label><label>Presencia de la obra<select id="match-minimum" aria-label="Presencia de la obra">{minimum}</select></label></div><div class="map-overview-heading"><p class="map-summary" id="match-count" aria-live="polite">{len(matches)} obras compartidas · {len(library_pairs(matches))} cruces entre bibliotecas</p><button type="button" class="random" id="reset-map" data-js-control hidden>Quitar filtros</button></div><div class="map-container" id="map">{map_svg(matches,collections)}</div><p class="map-caption" id="map-caption">Cada nodo es una biblioteca. Las líneas reúnen todas sus obras compartidas; su grosor indica la cantidad. Elegí una conexión o consultá sus recuentos debajo. Las obras del propio dueño se conservan en su catálogo y quedan fuera de estas coincidencias.</p><details class="pair-directory"><summary id="pairs-summary">Ver los {len(library_pairs(matches))} cruces y sus recuentos</summary><div class="pair-grid" id="library-pairs">{pair_cards(matches,collections)}</div></details><section class="work-explorer" id="obras" aria-labelledby="works-heading"><div class="works-heading"><div><p class="eyebrow">El detalle de las conexiones</p><h2 id="works-heading">Obras compartidas</h2><p id="selection-description">Explorá las obras que conectan más bibliotecas y consultá sus fichas.</p></div><button type="button" class="text-btn" id="clear-pair" data-js-control hidden>Quitar cruce seleccionado</button></div><p id="work-range" class="work-range" data-js-control hidden></p><div id="shared-works">{work_cards(sorted(matches,key=lambda w:(-len(w['libraries']),norm(w['title']))),collections)}</div><p id="no-matches" class="map-empty" hidden>No hay obras compartidas con estos filtros. Probá otra búsqueda o quitá el cruce seleccionado.</p><nav class="pagination work-pagination" id="work-pagination" aria-label="Páginas de obras compartidas" data-js-control hidden><button type="button" id="works-prev">Anterior</button><span id="works-page"></span><button type="button" id="works-next">Siguiente</button></nav></section><section class="match-method"><h2>Cómo encontramos las coincidencias</h2><p>Comparamos títulos y autores, normalizando mayúsculas, acentos y puntuación. Las equivalencias entre idiomas se incorporan cuando fueron revisadas contra las fuentes. Marcamos cada cruce como «Equivalencia revisada» o «Título y autor coincidentes».</p><p>Una obra escrita por el dueño de una biblioteca no cuenta como coincidencia desde esa biblioteca. Por ejemplo, <em>La riqueza de las naciones</em> permanece en el catálogo de Smith, pero aquí conecta a las otras bibliotecas que la tenían. Comparamos nombres completos y variantes identificadas, no solo apellidos. Si una obra queda en menos de dos bibliotecas tras aplicar este criterio, deja de aparecer como coincidencia.</p><p>Un mismo autor o un título genérico como «Obras», «Cartas» o «Tragedias» no bastan para unir registros automáticamente. Varias entradas de una misma biblioteca cuentan como una sola presencia. Las identificaciones alternativas y las responsabilidades múltiples sin diferenciar quedan fuera del cruce automático.</p><p>El mapa incluye todas las conexiones que corresponden a los filtros. Una obra presente en tres bibliotecas se cuenta una vez como obra y conecta cada par de esas bibliotecas; por eso los recuentos de los cruces no se suman para obtener el total de obras. Las cifras de cada cruce son exactas para el catálogo actual; el grosor de las líneas es orientativo.</p><p>El mapa se recalcula al incorporar nuevas bibliotecas. No es una lista exhaustiva de todas las obras en común: puede haber equivalencias todavía sin revisar. Las ediciones, traducciones y ejemplares pueden ser distintos.</p></section></main>'''
+    provisional_notes=''.join('<p><strong>'+escape(c['name'])+':</strong> '+escape(c['scope_note'])+' Sus coincidencias indican una presencia provisional en el conjunto seleccionado.</p>' for c in collections if c.get('scope_note'))
+    body=body.replace('<section class="match-method"><h2>Cómo encontramos las coincidencias</h2>','<section class="match-method"><h2>Cómo encontramos las coincidencias</h2>'+provisional_notes)
+    if provisional_notes:
+        body=body.replace('<p class="map-caption"','<p class="map-caption">La presencia de Russell es provisional: el archivo de McMaster no incluye notas de propiedad. <a href="/pensadores/russell/#fuentes">Consultar el alcance</a>.</p><p class="map-caption"',1)
     map_page.write_text(layout('Mapa de coincidencias',body,extra_head='<link rel="stylesheet" href="/static/pensadores/red-bibliotecas.css">',scripts=data_script+'<script src="/static/pensadores/coincidencias-map.js"></script>'))
     hayek_source_pages(root, dist)
     mises_source_pages(root, dist)
+    russell_source_pages(root, dist)
     darwin_source_pages(root, dist)
     print(f'Catálogos HTML: {sum(len(c["records"]) for c in collections)} fichas; {len(matches)} obras compartidas')
     return collections,matches

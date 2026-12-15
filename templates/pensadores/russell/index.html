@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e35">
+  <meta name="description" content="Explorá una reconstrucción provisional de la biblioteca de Bertrand Russell a partir de la exportación del catálogo de McMaster, con fuentes y datos completos.">
+  <title>La biblioteca de Russell · Un rincón del universo</title>
+  <link rel="stylesheet" href="/static/pensadores/coleccion.css">
+  <link rel="stylesheet" href="/static/pensadores/lecturas.css">
+  <link rel="stylesheet" href="/static/pensadores/coincidencias.css">
+  <link rel="stylesheet" href="/static/pensadores/catalogo-estantes.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/pensadores/">Un rincón del universo<small>BIBLIOTECAS DE PENSADORES</small></a>
+    <nav class="collection-nav" aria-label="Navegación de la colección">
+      <a href="/pensadores/">Todas las bibliotecas</a>
+      <a href="/pensadores/coincidencias/">Coincidencias</a>
+      <a href="#fuentes">Fuentes y alcance</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Bibliotecas de pensadores · 1872–1970</p>
+    <h1>La biblioteca<br>de <em>Russell.</em></h1>
+    <p class="intro">Filosofía, lógica, ciencia y literatura. Una invitación a recorrer los libros del conjunto Russell Library de McMaster, a partir del archivo que nos facilitó la institución.</p>
+    <nav class="collection-actions" aria-label="Explorar la biblioteca">
+      <a href="#leer-hoy">Obras para leer hoy</a>
+      <a href="#explorar">Explorar el catálogo</a>
+    </nav>
+    <div class="hero-bottom">
+      <div class="hero-stat"><strong>3.590</strong><span>entradas en la reconstrucción</span></div>
+      <div class="hero-date">Reconstrucción provisional<br><strong>Bertrand Russell Archives · McMaster</strong></div>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <section class="reading-section" id="leer-hoy" aria-labelledby="reading-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">De la biblioteca de Russell</p>
+        <h2 id="reading-title">De sus estantes<br>a los tuyos.</h2>
+      </div>
+      <p>Cinco obras del conjunto seleccionado. Buscá una edición o traducción actual para sumar a tus estantes.</p>
+    </div>
+    <div class="reading-grid" data-reading-selection="russell"></div>
+    <noscript><p class="reading-noscript">Activá JavaScript para ver esta selección o <a href="#explorar">recorré el catálogo</a>.</p></noscript>
+    <p class="reading-footnote">Los enlaces abren búsquedas en BuscaLibre. Consultá el contenido, el idioma y la disponibilidad de cada edición en la tienda. Son enlaces de afiliado y pueden generar una comisión para este proyecto.</p>
+  </section>
+
+  <section id="explorar" class="complete-catalog" aria-labelledby="catalog-title">
+    <div class="section-head">
+      <h2 id="catalog-title">Catálogo documentado</h2>
+      <button class="random" id="random" type="button" data-js-control hidden>Descubrir un libro</button>
+    </div>
+    <p class="catalog-html-link"><a href="/pensadores/russell/catalogo/">Ver el listado en HTML</a></p>
+    <!-- COINCIDENCE_SUMMARY -->
+    <div data-js-control hidden>
+      <div class="controls">
+        <label class="search"><span class="sr">Buscar por título, autor o tema</span><input id="q" type="search" placeholder="Buscá un autor, un título o un tema…" autocomplete="off"></label>
+        <label><span class="sr">Ordenar entradas</span>
+          <select id="order" aria-label="Ordenar entradas">
+            <option value="inventory">Orden del catálogo</option>
+            <option value="author">Autor A–Z</option>
+            <option value="title">Título A–Z</option>
+            <option value="year">Año de edición</option>
+          </select>
+        </label>
+      </div>
+      <div class="tools">
+        <p class="results" id="results" aria-live="polite"></p>
+        <div class="switch" role="group" aria-label="Modo de visualización">
+          <button id="shelf-view" type="button" aria-pressed="true">Estantes</button>
+          <button id="catalog-view" type="button" aria-pressed="false">Catálogo</button>
+        </div>
+      </div>
+    </div>
+    <div id="books" data-collection="russell" data-catalog="/static/pensadores/russell-ui.json"><!-- CATALOG_HTML --></div>
+    <p class="caption" id="cover-caption" hidden>Las encuadernaciones y la disposición de los estantes son ilustrativas.</p>
+    <nav data-js-control hidden class="pagination" aria-label="Páginas del catálogo">
+      <button id="prev" type="button">Anterior</button>
+      <span id="page"></span>
+      <button id="next" type="button">Siguiente</button>
+    </nav>
+  </section>
+
+  <section class="document" id="fuentes" aria-labelledby="fuentes-title">
+    <div>
+      <h2 id="fuentes-title">Fuentes y alcance</h2>
+      <p>Esta reconstrucción parte de una exportación del catálogo facilitada por Bridget Whittle, de Archives and Research Collections, McMaster University Library. El archivo reúne 3.885 filas de las ubicaciones Russell Library y Russell Library Oversize, correspondientes a 2.767 registros bibliográficos distintos.</p>
+      <p><strong>Es una reconstrucción provisional.</strong> La exportación no incluye las notas de propiedad. Una edición publicada antes de 1970 es compatible cronológicamente con la vida de Russell, pero su fecha no confirma que ese ejemplar le perteneciera personalmente, que lo leyera o que compartiera sus ideas.</p>
+      <p>El catálogo principal incluye 3.590 filas con fechas o intervalos consignados anteriores a 1970. Otras 295 se conservan en un <a href="/pensadores/russell/por-revisar/">apartado por revisar</a>: fechas de 1970, posteriores, intervalos que atraviesan el corte, publicaciones abiertas y fechas insuficientes. Estas entradas quedan fuera de los estantes y las coincidencias.</p>
+      <p>Se mantienen las fechas literales, incluidos signos de interrogación y fechas aproximadas. Las décadas y los intervalos abreviados solo se incluyen cuando su extremo superior queda antes de 1970. Una serie con fecha abierta no permite fechar todos sus volúmenes y queda por revisar.</p>
+      <p>Cada fila conserva su número original y sus once campos. Los volúmenes y ejemplares de un mismo registro permanecen separados: el recuento no equivale a obras únicas ni pretende describir toda la biblioteca que tuvo Russell. El campo Author se muestra como responsabilidad catalográfica; las responsabilidades editoriales explícitas no generan cruces automáticos. Sus obras propias, incluidas las entradas de <em>Principia mathematica</em>, se conservan sin contarlas como coincidencias desde su biblioteca.</p>
+      <p>Las cinco invitaciones a leer remiten a obras del conjunto provisional. Las traducciones actuales pueden diferir de las ediciones catalogadas. El mapa identifica la presencia de Russell como provisional.</p>
+    </div>
+    <div>
+      <h3>Consultar y descargar</h3>
+      <div class="downloads">
+        <a href="https://library.mcmaster.ca/spaces/archives/russell" target="_blank" rel="noopener">Bertrand Russell Archives · McMaster University</a>
+        <a href="/pensadores/russell/fuente/0001/">Archivo recibido · transcripción de las 3.885 filas</a>
+        <a href="/pensadores/russell/por-revisar/">295 entradas por revisar</a>
+        <a href="/static/pensadores/catalogo-russell.csv" download>Exportación completa y clasificación · CSV</a>
+        <a href="/static/pensadores/catalogo-russell.json" download>Exportación completa y clasificación · JSON</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Un proyecto de Diego Morales Rosillo</p>
+    <a href="/pensadores/">Todas las bibliotecas</a>
+  </div>
+</footer>
+<!-- COINCIDENCES_DATA -->
+<script src="/static/pensadores/lecturas.js" defer></script>
+<script src="/static/pensadores/catalogo-estantes.js" defer></script>
+</body>
+</html>

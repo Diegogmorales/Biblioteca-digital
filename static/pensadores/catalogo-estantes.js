@@ -63,7 +63,7 @@
         found.sort((a, b) => a.title.localeCompare(b.title, 'es') || a.source_number - b.source_number);
       }
       if (order.value === 'year') {
-        const byYear = row => Number.parseInt(row.year, 10) || Number.MAX_SAFE_INTEGER;
+        const byYear = row => row.year_sort ?? (Number.parseInt(row.year, 10) || Number.MAX_SAFE_INTEGER);
         found.sort((a, b) => byYear(a) - byYear(b) || a.source_number - b.source_number);
       }
       return found;

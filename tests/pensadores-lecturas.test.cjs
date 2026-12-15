@@ -212,3 +212,22 @@ test('Nietzsche recommendations link real historical records, with no commercial
   assert.ok(!script.toLowerCase().includes('buscalibre'));
   assert.ok(!script.includes('Borges lector'));
 });
+
+test('Russell reading bridges use only chronologically included source rows',()=>{
+  const data=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-russell.json'),'utf8'));
+  const selection=api.collections.russell;
+  assert.equal(selection.length,5);
+  const expectedRows=[1143,1222,1181,1647,1747];
+  selection.forEach((work,i)=>{
+    assert.ok(work.records.length);
+    assert.equal(data.records.find(r=>r.id===work.records[0]).source_row,expectedRows[i]);
+    for(const id of work.records){
+      const record=data.records.find(r=>r.id===id);
+      assert.ok(record);
+      assert.equal(record.inclusion_status,'incluido');
+      assert.ok(record.date_bounds[1]<1970);
+    }
+    assert.ok(new URL(work.availability_source).hostname.includes('buscalibre'));
+    assert.equal(new URL(api.searchUrl(work.query)).searchParams.get('afiliado'),'d121bda5246c64620456');
+  });
+});

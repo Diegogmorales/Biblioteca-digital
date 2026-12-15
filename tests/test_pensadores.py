@@ -65,6 +65,29 @@ class ThinkersPortalTests(unittest.TestCase):
         self.assertEqual(103,len(source_pages))
         self.assertEqual(10298,sum(page.read_text().count('class="source-record"') for page in source_pages))
 
+    def test_russell_source_review_and_scope_survive_static_generation(self):
+        data=json.loads((ROOT/'static/pensadores/catalogo-russell.json').read_text())
+        source_pages=list((self.output/'pensadores/russell/fuente').glob('*/index.html'))
+        self.assertEqual(39,len(source_pages))
+        self.assertEqual(3885,sum(p.read_text().count('class="source-record"') for p in source_pages))
+        review=(self.output/'pensadores/russell/por-revisar/index.html').read_text()
+        self.assertEqual(295,review.count('class="source-record"'))
+        self.assertNotIn('buscalibre',review.lower())
+        ui=json.loads((self.output/'static/pensadores/russell-ui.json').read_text())
+        self.assertEqual([r['id'] for r in data['records']],[r['id'] for r in ui['records']])
+        for r in data['records']+data['review_records']:
+            source,anchor=r['source_url'].split('#')
+            text=(self.output/(source.lstrip('/')+'index.html')).read_text()
+            self.assertIn('id="'+anchor+'"',text)
+            detail=(self.output/f'pensadores/russell/libros/{r["id"]}/index.html').read_text()
+            self.assertIn(data['scope_note'],detail)
+            self.assertNotIn('buscalibre',detail.lower())
+            if r['inclusion_status']!='incluido':
+                self.assertIn('Fuera del catálogo principal',detail)
+        map_html=(self.output/'pensadores/coincidencias/index.html').read_text()
+        self.assertIn('presencia provisional',map_html)
+        self.assertIn('no incluye notas de propiedad',map_html)
+
     def test_personal_library_entry_points(self):
         for name in ('index.html','salas.html','biblioteca_3d.html','estadisticas.html'):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)

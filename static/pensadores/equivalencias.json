@@ -298,8 +298,16 @@
         "Meditationes de prima philosophia (Amstelodami, 1670)",
         "Meditationes de prima philosophia, in quibus Dei existentia & animae humanae a corpore distinctio demonstrantur...Tertia editio prioribus auctior et emendatior"
       ],
-      "authors": ["René Descartes", "Des-Cartes, Renatus [Descartes, René]"],
-      "references": ["newton/NEW-H508", "spinoza/SPI-044", "spinoza/SPI-046", "kant/KAN-X-031"],
+      "authors": [
+        "René Descartes",
+        "Des-Cartes, Renatus [Descartes, René]"
+      ],
+      "references": [
+        "newton/NEW-H508",
+        "spinoza/SPI-044",
+        "spinoza/SPI-046",
+        "kant/KAN-X-031"
+      ],
       "review_note": "Harrison, ATSS y Warda documentan ediciones latinas de las Meditationes de Descartes."
     },
     {
@@ -310,35 +318,74 @@
         "Geometria",
         "Geometria anno 1637 Gallice edita; nunc autem cum notis Florimondi de Beaune,...in linguam Latinam versa et commentariis illustrata, opera atque studio Francisci a Schooten..."
       ],
-      "authors": ["René Descartes", "Des Cartes, Renatus [Descartes, René]"],
-      "references": ["newton/NEW-H507", "spinoza/SPI-049", "kant/KAN-VII-003"],
+      "authors": [
+        "René Descartes",
+        "Des Cartes, Renatus [Descartes, René]"
+      ],
+      "references": [
+        "newton/NEW-H507",
+        "spinoza/SPI-049",
+        "kant/KAN-VII-003"
+      ],
       "review_note": "Harrison confirma la traducción latina de Van Schooten en H507. Warda y ATSS identifican la misma obra de Descartes."
     },
     {
       "id": "principios-filosofia-descartes",
       "title": "Principios de la filosofía",
       "author": "René Descartes",
-      "titles": ["Principia philosophiae"],
-      "authors": ["René Descartes", "Des-Cartes, Renatus [Descartes, René]"],
-      "references": ["newton/NEW-H509", "kant/KAN-X-032"],
-      "review_note": "La ficha de Warda y H509 identifican Principia philosophiae de Descartes."
+      "titles": [
+        "Principia philosophiae",
+        "Les principes de la philosophie, escrits en latin"
+      ],
+      "authors": [
+        "René Descartes",
+        "Des-Cartes, Renatus [Descartes, René]",
+        "Descartes, René"
+      ],
+      "references": [
+        "newton/NEW-H509",
+        "kant/KAN-X-032",
+        "russell/RUS-991021745909707371-R0856"
+      ],
+      "review_note": "La ficha de Warda y H509 identifican Principia philosophiae de Descartes. McMaster: fila 856, MDCLXVIII [1668].; título y responsabilidad de la exportación. Presencia provisional de Russell, sin notas de propiedad."
     },
     {
       "id": "ensayo-entendimiento-locke",
       "title": "Ensayo sobre el entendimiento humano",
       "author": "John Locke",
-      "titles": ["An essay concerning human understanding", "De intellectu humano"],
-      "authors": ["John Locke"],
-      "references": ["newton/NEW-H967", "newton/NEW-H968", "adam-smith/SMI-1035"],
-      "review_note": "H967 documenta la edición inglesa de 1690 y H968 la traducción latina. La entrada ASL 1035 corresponde a la misma obra."
+      "titles": [
+        "An essay concerning human understanding",
+        "De intellectu humano",
+        "An essay concerning human understanding;"
+      ],
+      "authors": [
+        "John Locke",
+        "Locke, John"
+      ],
+      "references": [
+        "newton/NEW-H967",
+        "newton/NEW-H968",
+        "adam-smith/SMI-1035",
+        "russell/RUS-991021753039707371-R1102"
+      ],
+      "review_note": "H967 documenta la edición inglesa de 1690 y H968 la traducción latina. La entrada ASL 1035 corresponde a la misma obra. McMaster: fila 1102, 1894.; título y responsabilidad de la exportación. Presencia provisional de Russell, sin notas de propiedad."
     },
     {
       "id": "de-officiis-ciceron",
       "title": "Sobre los deberes",
       "author": "Cicerón",
-      "titles": ["De officiis", "Marci Tullii Ciceronis De officiis ad Marcum filium libri tres"],
-      "authors": ["Cicerón", "Marcus Tullius Cicero"],
-      "references": ["newton/NEW-H379", "adam-smith/SMI-0381"],
+      "titles": [
+        "De officiis",
+        "Marci Tullii Ciceronis De officiis ad Marcum filium libri tres"
+      ],
+      "authors": [
+        "Cicerón",
+        "Marcus Tullius Cicero"
+      ],
+      "references": [
+        "newton/NEW-H379",
+        "adam-smith/SMI-0381"
+      ],
       "review_note": "H379 y ASL 381 catalogan el De officiis de Cicerón en ediciones distintas."
     }
   ]

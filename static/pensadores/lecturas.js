@@ -499,6 +499,67 @@
     "topic": "Filosofía",
     "availability_source": "https://www.buscalibre.com.ar/libros/autor/platon"
   }
+],russell:[
+  {
+    "id": "etica",
+    "title": "Ética",
+    "author": "Baruch Spinoza",
+    "records": [
+      "RUS-991021757139707371-R1143"
+    ],
+    "query": "Baruch Spinoza Ética",
+    "topic": "Filosofía",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/spinoza-baruch",
+    "availability_checked_at": "2026-12-15"
+  },
+  {
+    "id": "naturaleza-humana",
+    "title": "Tratado de la naturaleza humana",
+    "author": "David Hume",
+    "records": [
+      "RUS-991021755379707371-R1222"
+    ],
+    "query": "David Hume Tratado de la naturaleza humana",
+    "topic": "Filosofía",
+    "availability_source": "https://www.buscalibre.com.ar/libro-tratado-de-la-naturaleza-humana/9788430942596/p/1515111",
+    "availability_checked_at": "2026-12-15"
+  },
+  {
+    "id": "utilitarismo",
+    "title": "El utilitarismo",
+    "author": "John Stuart Mill",
+    "records": [
+      "RUS-991021754969707371-R1181"
+    ],
+    "query": "John Stuart Mill El utilitarismo",
+    "topic": "Ética",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/mill-john-stuart",
+    "availability_checked_at": "2026-12-15"
+  },
+  {
+    "id": "pragmatismo",
+    "title": "Pragmatismo",
+    "author": "William James",
+    "records": [
+      "RUS-991021794249707371-R1647"
+    ],
+    "query": "William James Pragmatismo",
+    "topic": "Filosofía",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/william-james",
+    "availability_checked_at": "2026-12-15"
+  },
+  {
+    "id": "origen-especies",
+    "title": "El origen de las especies",
+    "author": "Charles Darwin",
+    "records": [
+      "RUS-991021763999707371-R1747"
+    ],
+    "query": "Charles Darwin El origen de las especies",
+    "topic": "Ciencia",
+    "availability_source": "https://www.buscalibre.com.ar/libro-el-origen-de-las-especies/9788494821301/p/50219210",
+    "availability_checked_at": "2026-12-15"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');
