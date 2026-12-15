@@ -114,7 +114,7 @@ def build_data(path):
             'title': title, 'title_source': fields['Title'],
             'author': author, 'author_label': 'Responsabilidad según el catálogo',
             'contributors_source': [fields['Author']],
-            'matching_eligible': bool(fields['Author']) and not re.search(r'\b(?:ed|tr|comp)\.\s*$', fields['Author']) and not title.casefold().startswith('principia mathematica'),
+            'matching_eligible': bool(fields['Author']) and not re.search(r'\b(?:ed|tr|comp|editor|translator|compiler)\.?\s*$', fields['Author']) and not re.match(r'^Russell, Bertrand(?:,|$)', author) and not title.casefold().startswith('principia mathematica'),
             'year': fields['Publication Date'], 'date_bounds': bounds,
             'publisher': fields['Publisher'], 'description': fields['Description'],
             'publication': ' · '.join(x for x in [fields['Publisher'], fields['Publication Date'], fields['Description']] if x),

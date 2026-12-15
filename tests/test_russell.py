@@ -55,6 +55,10 @@ class RussellTest(unittest.TestCase):
         for r in self.rows:
             if '2025' in r['year']:
                 self.assertNotEqual('incluido',r['inclusion_status'])
+        by_row={r['source_row']:r for r in self.rows}
+        self.assertFalse(by_row[7]['matching_eligible'])  # Russell, Bertrand, author
+        self.assertFalse(by_row[57]['matching_eligible'])  # Pirie, Antoinette, editor
+        self.assertFalse(by_row[115]['matching_eligible'])  # Farwell, George, editor
 
     def test_review_and_owner_authored_works_never_become_shared_presences(self):
         collections=load_collections(ROOT)

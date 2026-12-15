@@ -136,7 +136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970, author"
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1950]",
       "date_bounds": [
         1950,
@@ -176,7 +176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1904, August 23.",
       "date_bounds": [
         1904,
@@ -336,7 +336,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1916.",
       "date_bounds": [
         1916,
@@ -856,7 +856,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1916.",
       "date_bounds": [
         1916,
@@ -1336,7 +1336,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1925.",
       "date_bounds": [
         1925,
@@ -1656,7 +1656,7 @@
       "contributors_source": [
         "Pirie, Antoinette, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1957.",
       "date_bounds": [
         1957,
@@ -2016,7 +2016,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1968.",
       "date_bounds": [
         1968,
@@ -2056,7 +2056,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[pref. 1915]",
       "date_bounds": [
         1915,
@@ -2096,7 +2096,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1954?]",
       "date_bounds": [
         1954,
@@ -2136,7 +2136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1916?]",
       "date_bounds": [
         1916,
@@ -2176,7 +2176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1917?]",
       "date_bounds": [
         1917,
@@ -2216,7 +2216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1917.",
       "date_bounds": [
         1917,
@@ -2256,7 +2256,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1916.",
       "date_bounds": [
         1916,
@@ -2296,7 +2296,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1920.",
       "date_bounds": [
         1920,
@@ -2336,7 +2336,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1948.",
       "date_bounds": [
         1948,
@@ -3616,7 +3616,7 @@
       "contributors_source": [
         "Farwell, George, 1911-1976, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1949]",
       "date_bounds": [
         1949,
@@ -3976,7 +3976,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1906]",
       "date_bounds": [
         1906,
@@ -4016,7 +4016,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1908]",
       "date_bounds": [
         1908,
@@ -13776,7 +13776,7 @@
       "contributors_source": [
         "Hick, John, 1922-2012, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1964]",
       "date_bounds": [
         1964,
@@ -40416,7 +40416,7 @@
       "contributors_source": [
         "Palgrave, Francis Turner, 1824-1897, compiler."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1890.",
       "date_bounds": [
         1890,
@@ -56376,7 +56376,7 @@
       "contributors_source": [
         "Smith, David Nichol, 1875-1962, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1926]",
       "date_bounds": [
         1926,
@@ -59216,7 +59216,7 @@
       "contributors_source": [
         "Knight, Margaret, 1903-1983, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1961]",
       "date_bounds": [
         1961,
@@ -65416,7 +65416,7 @@
       "contributors_source": [
         "Wolman, Benjamin B., editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1965]",
       "date_bounds": [
         1965,
@@ -71176,7 +71176,7 @@
       "contributors_source": [
         "Fromm, Erich, 1900-1980, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1965.",
       "date_bounds": [
         1965,
@@ -71656,7 +71656,7 @@
       "contributors_source": [
         "Davidson, Basil, 1914-2010, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1964.",
       "date_bounds": [
         1964,
@@ -77376,7 +77376,7 @@
       "contributors_source": [
         "Phillips, Hubert, 1891-1964, compiler."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1948]",
       "date_bounds": [
         1948,
@@ -91056,7 +91056,7 @@
       "contributors_source": [
         "Engel, Leonard, 1916-1964, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1956]",
       "date_bounds": [
         1956,
@@ -91096,7 +91096,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1965].",
       "date_bounds": [
         1965,
@@ -91896,7 +91896,7 @@
       "contributors_source": [
         "Wright, Quincy, 1890-1970, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1962.",
       "date_bounds": [
         1962,
@@ -92656,7 +92656,7 @@
       "contributors_source": [
         "Ammerman, Robert R., editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1965]",
       "date_bounds": [
         1965,
@@ -93096,7 +93096,7 @@
       "contributors_source": [
         "Birmingham, Frederic Alexander, 1911- editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1958]",
       "date_bounds": [
         1958,
@@ -93256,7 +93256,7 @@
       "contributors_source": [
         "Sachs, H. J., editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1962]",
       "date_bounds": [
         1962,
@@ -108136,7 +108136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1901.]",
       "date_bounds": [
         1901,
@@ -118816,7 +118816,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1967.",
       "date_bounds": [
         1967,
@@ -118856,7 +118856,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1966.",
       "date_bounds": [
         1966,
@@ -118896,7 +118896,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[c1962]",
       "date_bounds": [
         1962,
@@ -118936,7 +118936,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1966?]",
       "date_bounds": [
         1966,
@@ -118976,7 +118976,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1965]",
       "date_bounds": [
         1965,
@@ -119016,7 +119016,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1965].",
       "date_bounds": [
         1965,
@@ -119056,7 +119056,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1897.",
       "date_bounds": [
         1897,
@@ -119096,7 +119096,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1937]",
       "date_bounds": [
         1937,
@@ -119136,7 +119136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1900",
       "date_bounds": [
         1900,
@@ -119176,7 +119176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1937.",
       "date_bounds": [
         1937,
@@ -119216,7 +119216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1937.",
       "date_bounds": [
         1937,
@@ -119256,7 +119256,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1903.",
       "date_bounds": [
         1903,
@@ -119296,7 +119296,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1938]",
       "date_bounds": [
         1938,
@@ -119336,7 +119336,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1926.",
       "date_bounds": [
         1926,
@@ -119376,7 +119376,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1959.",
       "date_bounds": [
         1959,
@@ -119536,7 +119536,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1914.",
       "date_bounds": [
         1914,
@@ -119576,7 +119576,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1914.",
       "date_bounds": [
         1914,
@@ -119616,7 +119616,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1924]",
       "date_bounds": [
         1924,
@@ -119656,7 +119656,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1916]",
       "date_bounds": [
         1916,
@@ -119696,7 +119696,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1916]",
       "date_bounds": [
         1916,
@@ -119736,7 +119736,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1964 [c1963]",
       "date_bounds": [
         1963,
@@ -119776,7 +119776,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1964 [c1963]",
       "date_bounds": [
         1963,
@@ -119816,7 +119816,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1963.",
       "date_bounds": [
         1963,
@@ -119856,7 +119856,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1953]",
       "date_bounds": [
         1953,
@@ -119896,7 +119896,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1918.",
       "date_bounds": [
         1918,
@@ -119936,7 +119936,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1919]",
       "date_bounds": [
         1919,
@@ -119976,7 +119976,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1919]",
       "date_bounds": [
         1919,
@@ -120016,7 +120016,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1920.",
       "date_bounds": [
         1920,
@@ -120056,7 +120056,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1949",
       "date_bounds": [
         1949,
@@ -120096,7 +120096,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1964 [©1962]",
       "date_bounds": [
         1962,
@@ -120136,7 +120136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1921]",
       "date_bounds": [
         1921,
@@ -120176,7 +120176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1922]",
       "date_bounds": [
         1922,
@@ -120216,7 +120216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1923]",
       "date_bounds": [
         1923,
@@ -120256,7 +120256,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1959.",
       "date_bounds": [
         1959,
@@ -120296,7 +120296,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1923.",
       "date_bounds": [
         1923,
@@ -120336,7 +120336,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1925, reprinted] 1927.",
       "date_bounds": [
         1925,
@@ -120376,7 +120376,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1924.",
       "date_bounds": [
         1924,
@@ -120416,7 +120416,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1925.",
       "date_bounds": [
         1925,
@@ -120456,7 +120456,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1958.",
       "date_bounds": [
         1958,
@@ -120496,7 +120496,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1958.",
       "date_bounds": [
         1958,
@@ -120536,7 +120536,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1926.",
       "date_bounds": [
         1926,
@@ -120576,7 +120576,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[©1954]",
       "date_bounds": [
         1954,
@@ -120616,7 +120616,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1927.",
       "date_bounds": [
         1927,
@@ -120656,7 +120656,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1956.",
       "date_bounds": [
         1956,
@@ -120696,7 +120696,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1960.",
       "date_bounds": [
         1960,
@@ -120736,7 +120736,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1950.",
       "date_bounds": [
         1950,
@@ -120776,7 +120776,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[c1927].",
       "date_bounds": [
         1927,
@@ -120816,7 +120816,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[c1927].",
       "date_bounds": [
         1927,
@@ -120856,7 +120856,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1927].",
       "date_bounds": [
         1927,
@@ -120896,7 +120896,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1960.",
       "date_bounds": [
         1960,
@@ -120936,7 +120936,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1929.",
       "date_bounds": [
         1929,
@@ -120976,7 +120976,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1938.",
       "date_bounds": [
         1938,
@@ -121016,7 +121016,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1929]",
       "date_bounds": [
         1929,
@@ -121056,7 +121056,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1961.",
       "date_bounds": [
         1961,
@@ -121096,7 +121096,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1930",
       "date_bounds": [
         1930,
@@ -121136,7 +121136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1930.",
       "date_bounds": [
         1930,
@@ -121176,7 +121176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1930.",
       "date_bounds": [
         1930,
@@ -121216,7 +121216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1931.",
       "date_bounds": [
         1931,
@@ -121256,7 +121256,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1932], [1961].",
       "date_bounds": [
         1932,
@@ -121296,7 +121296,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1967.",
       "date_bounds": [
         1967,
@@ -121336,7 +121336,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1934 (1936)",
       "date_bounds": [
         1934,
@@ -121376,7 +121376,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1934 (1936)",
       "date_bounds": [
         1934,
@@ -121416,7 +121416,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1948.",
       "date_bounds": [
         1948,
@@ -121456,7 +121456,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1935.",
       "date_bounds": [
         1935,
@@ -121496,7 +121496,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1951.",
       "date_bounds": [
         1951,
@@ -121536,7 +121536,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1935]",
       "date_bounds": [
         1935,
@@ -121576,7 +121576,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1936].",
       "date_bounds": [
         1936,
@@ -121616,7 +121616,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1936].",
       "date_bounds": [
         1936,
@@ -121736,7 +121736,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1952.",
       "date_bounds": [
         1952,
@@ -121776,7 +121776,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[©1938]",
       "date_bounds": [
         1938,
@@ -121816,7 +121816,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1938.",
       "date_bounds": [
         1938,
@@ -121856,7 +121856,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1940].",
       "date_bounds": [
         1940,
@@ -121896,7 +121896,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[c1940].",
       "date_bounds": [
         1940,
@@ -121936,7 +121936,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1941]",
       "date_bounds": [
         1941,
@@ -121976,7 +121976,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1945]",
       "date_bounds": [
         1945,
@@ -122016,7 +122016,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1945]",
       "date_bounds": [
         1945,
@@ -122056,7 +122056,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1954.",
       "date_bounds": [
         1954,
@@ -122096,7 +122096,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1946.",
       "date_bounds": [
         1946,
@@ -122136,7 +122136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1950.",
       "date_bounds": [
         1950,
@@ -122176,7 +122176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1948.",
       "date_bounds": [
         1948,
@@ -122216,7 +122216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1948.",
       "date_bounds": [
         1948,
@@ -122256,7 +122256,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1962, c1948.",
       "date_bounds": [
         1948,
@@ -122296,7 +122296,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1948]",
       "date_bounds": [
         1948,
@@ -122336,7 +122336,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1950.",
       "date_bounds": [
         1950,
@@ -122376,7 +122376,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1950.",
       "date_bounds": [
         1950,
@@ -122416,7 +122416,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1949.",
       "date_bounds": [
         1949,
@@ -122456,7 +122456,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1949.",
       "date_bounds": [
         1949,
@@ -122496,7 +122496,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1949]",
       "date_bounds": [
         1949,
@@ -122536,7 +122536,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1950.",
       "date_bounds": [
         1950,
@@ -122576,7 +122576,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1950.",
       "date_bounds": [
         1950,
@@ -122616,7 +122616,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1950.",
       "date_bounds": [
         1950,
@@ -122656,7 +122656,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1951], [1960].",
       "date_bounds": [
         1951,
@@ -122696,7 +122696,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1953.",
       "date_bounds": [
         1953,
@@ -122736,7 +122736,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1953 [i.e. 1952]",
       "date_bounds": [
         1952,
@@ -122776,7 +122776,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1951.",
       "date_bounds": [
         1951,
@@ -122816,7 +122816,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1952]",
       "date_bounds": [
         1952,
@@ -122856,7 +122856,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1953.",
       "date_bounds": [
         1953,
@@ -122896,7 +122896,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1953.",
       "date_bounds": [
         1953,
@@ -122936,7 +122936,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1953.",
       "date_bounds": [
         1953,
@@ -122976,7 +122976,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1955 [©1954]",
       "date_bounds": [
         1954,
@@ -123016,7 +123016,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1954.",
       "date_bounds": [
         1954,
@@ -123056,7 +123056,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1954]",
       "date_bounds": [
         1954,
@@ -123096,7 +123096,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1956",
       "date_bounds": [
         1956,
@@ -123136,7 +123136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1956",
       "date_bounds": [
         1956,
@@ -123176,7 +123176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1956], [1957].",
       "date_bounds": [
         1956,
@@ -123216,7 +123216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1957.",
       "date_bounds": [
         1957,
@@ -123256,7 +123256,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1957.",
       "date_bounds": [
         1957,
@@ -123296,7 +123296,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[c1957]",
       "date_bounds": [
         1957,
@@ -123336,7 +123336,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1967.",
       "date_bounds": [
         1967,
@@ -123376,7 +123376,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "©1957.",
       "date_bounds": [
         1957,
@@ -123416,7 +123416,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1959]",
       "date_bounds": [
         1959,
@@ -123456,7 +123456,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1959] [1960].",
       "date_bounds": [
         1959,
@@ -123496,7 +123496,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1959] [1960].",
       "date_bounds": [
         1959,
@@ -123536,7 +123536,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1959.",
       "date_bounds": [
         1959,
@@ -123576,7 +123576,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1959.",
       "date_bounds": [
         1959,
@@ -123616,7 +123616,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1959]",
       "date_bounds": [
         1959,
@@ -123656,7 +123656,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1960]",
       "date_bounds": [
         1960,
@@ -123696,7 +123696,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1960]",
       "date_bounds": [
         1960,
@@ -123736,7 +123736,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1962, [c1961]",
       "date_bounds": [
         1961,
@@ -123776,7 +123776,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[c1961]",
       "date_bounds": [
         1961,
@@ -123816,7 +123816,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1961].",
       "date_bounds": [
         1961,
@@ -123856,7 +123856,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1962[c1961]",
       "date_bounds": [
         1961,
@@ -123896,7 +123896,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1962[c1961]",
       "date_bounds": [
         1961,
@@ -123936,7 +123936,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1963.",
       "date_bounds": [
         1963,
@@ -123976,7 +123976,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1963.",
       "date_bounds": [
         1963,
@@ -124016,7 +124016,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1963]",
       "date_bounds": [
         1963,
@@ -124056,7 +124056,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1967.",
       "date_bounds": [
         1967,
@@ -124216,7 +124216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1947.",
       "date_bounds": [
         1947,
@@ -124256,7 +124256,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1922.",
       "date_bounds": [
         1922,
@@ -124296,7 +124296,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1922.",
       "date_bounds": [
         1922,
@@ -124416,7 +124416,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1951.",
       "date_bounds": [
         1951,
@@ -124536,7 +124536,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1951]",
       "date_bounds": [
         1951,
@@ -124576,7 +124576,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1953]",
       "date_bounds": [
         1953,
@@ -124736,7 +124736,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1953.",
       "date_bounds": [
         1953,
@@ -124776,7 +124776,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1953]",
       "date_bounds": [
         1953,
@@ -124816,7 +124816,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1958.",
       "date_bounds": [
         1958,
@@ -125016,7 +125016,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1961]",
       "date_bounds": [
         1961,
@@ -125056,7 +125056,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1961.",
       "date_bounds": [
         1961,
@@ -125096,7 +125096,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1961.",
       "date_bounds": [
         1961,
@@ -125136,7 +125136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1954.",
       "date_bounds": [
         1954,
@@ -125176,7 +125176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1954.",
       "date_bounds": [
         1954,
@@ -125216,7 +125216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1958.",
       "date_bounds": [
         1958,
@@ -125256,7 +125256,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "c1958.",
       "date_bounds": [
         1958,
@@ -125296,7 +125296,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1958.",
       "date_bounds": [
         1958,
@@ -125376,7 +125376,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1952]",
       "date_bounds": [
         1952,
@@ -125416,7 +125416,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1952]",
       "date_bounds": [
         1952,
@@ -125456,7 +125456,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1952]",
       "date_bounds": [
         1952,
@@ -125496,7 +125496,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1952]",
       "date_bounds": [
         1952,
@@ -125576,7 +125576,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1943",
       "date_bounds": [
         1943,
@@ -125696,7 +125696,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1927.",
       "date_bounds": [
         1927,
@@ -125736,7 +125736,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1927.",
       "date_bounds": [
         1927,
@@ -125776,7 +125776,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1927.",
       "date_bounds": [
         1927,
@@ -125816,7 +125816,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1946.",
       "date_bounds": [
         1946,
@@ -126096,7 +126096,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1896.",
       "date_bounds": [
         1896,
@@ -126136,7 +126136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1896]",
       "date_bounds": [
         1896,
@@ -126176,7 +126176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1897]",
       "date_bounds": [
         1897,
@@ -126216,7 +126216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1901]",
       "date_bounds": [
         1901,
@@ -126256,7 +126256,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1901.]",
       "date_bounds": [
         1901,
@@ -126296,7 +126296,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1901.",
       "date_bounds": [
         1901,
@@ -126336,7 +126336,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1903]",
       "date_bounds": [
         1903,
@@ -126376,7 +126376,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1904]",
       "date_bounds": [
         1904,
@@ -126416,7 +126416,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1906]",
       "date_bounds": [
         1906,
@@ -126456,7 +126456,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1907]",
       "date_bounds": [
         1907,
@@ -126496,7 +126496,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1908]",
       "date_bounds": [
         1908,
@@ -126536,7 +126536,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1910]",
       "date_bounds": [
         1910,
@@ -126576,7 +126576,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1911]",
       "date_bounds": [
         1911,
@@ -126616,7 +126616,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1911]",
       "date_bounds": [
         1911,
@@ -126656,7 +126656,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1912]",
       "date_bounds": [
         1912,
@@ -126696,7 +126696,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1913?]",
       "date_bounds": [
         1913,
@@ -126936,7 +126936,7 @@
       "contributors_source": [
         "Koch, Adrienne, 1912-1971, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1959.",
       "date_bounds": [
         1959,
@@ -127136,7 +127136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1951.",
       "date_bounds": [
         1951,
@@ -127176,7 +127176,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1955.",
       "date_bounds": [
         1955,
@@ -137216,7 +137216,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1926.",
       "date_bounds": [
         1926,
@@ -137976,7 +137976,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1932]",
       "date_bounds": [
         1932,
@@ -139136,7 +139136,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1927",
       "date_bounds": [
         1927,
@@ -139776,7 +139776,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1931.",
       "date_bounds": [
         1931,
@@ -140936,7 +140936,7 @@
       "contributors_source": [
         "Denney, Joseph Villiers, 1862-1935, editor."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[1922]",
       "date_bounds": [
         1922,
@@ -143698,7 +143698,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970, author."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "2025.",
       "date_bounds": [
         2025,
@@ -143738,7 +143738,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970, author."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "2025.",
       "date_bounds": [
         2025,
@@ -143778,7 +143778,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970, author."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "2025.",
       "date_bounds": [
         2025,
@@ -143818,7 +143818,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970, author."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "2025.",
       "date_bounds": [
         2025,
@@ -143858,7 +143858,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970"
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "2025.",
       "date_bounds": [
         2025,
@@ -151441,7 +151441,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1971.",
       "date_bounds": [
         1971,
@@ -151601,7 +151601,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "",
       "date_bounds": [],
       "publisher": "",
@@ -151638,7 +151638,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "",
       "date_bounds": [],
       "publisher": "",
@@ -151675,7 +151675,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "",
       "date_bounds": [],
       "publisher": "",
@@ -151712,7 +151712,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "1956(1971)",
       "date_bounds": [
         1956,
@@ -154786,7 +154786,7 @@
       "contributors_source": [
         "Russell, Bertrand, 1872-1970."
       ],
-      "matching_eligible": true,
+      "matching_eligible": false,
       "year": "[19-?]",
       "date_bounds": [
         1900,
