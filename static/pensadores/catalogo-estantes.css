@@ -1,0 +1,7 @@
+.catalog-record-link {
+  text-decoration: none;
+}
+
+.catalog-record-link.entry {
+  display: block;
+}

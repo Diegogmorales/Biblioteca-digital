@@ -453,6 +453,52 @@
     "topic": "Historia natural",
     "availability_source": "https://www.buscalibre.com.ar/libros/matematicas-ciencias/biologia/vida/ecologia-biosfera"
   }
+],newton:[
+  {
+    "id": "elementos",
+    "title": "Elementos",
+    "author": "Euclides",
+    "records": ["NEW-H581", "NEW-H580", "NEW-H583", "NEW-H584"],
+    "query": "Euclides Elementos",
+    "topic": "Matemáticas",
+    "availability_source": "https://www.buscalibre.com.ar/libro-elementos-libros-i-iv/48902949/p/48902949"
+  },
+  {
+    "id": "meditaciones",
+    "title": "Meditaciones metafísicas",
+    "author": "René Descartes",
+    "records": ["NEW-H508"],
+    "query": "Descartes Meditaciones metafísicas",
+    "topic": "Filosofía",
+    "availability_source": "https://www.buscalibre.com.ar/libro-meditaciones-metafisicas/9788420653396/p/6154339"
+  },
+  {
+    "id": "naturaleza",
+    "title": "De la naturaleza de las cosas",
+    "author": "Lucrecio",
+    "records": ["NEW-H990"],
+    "query": "Lucrecio De la naturaleza de las cosas",
+    "topic": "Poesía filosófica",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/lucrecio"
+  },
+  {
+    "id": "entendimiento",
+    "title": "Ensayo sobre el entendimiento humano",
+    "author": "John Locke",
+    "records": ["NEW-H967", "NEW-H968"],
+    "query": "John Locke Ensayo sobre el entendimiento humano",
+    "topic": "Filosofía",
+    "availability_source": "https://www.buscalibre.com.ar/libro-ensayo-sobre-el-entendimiento-humano/9789681660420/p/2510020"
+  },
+  {
+    "id": "republica",
+    "title": "La República",
+    "author": "Platón",
+    "records": ["NEW-H1324"],
+    "query": "Platón La República",
+    "topic": "Filosofía",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/platon"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');

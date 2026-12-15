@@ -51,6 +51,7 @@
       "title": "De la naturaleza de las cosas",
       "author": "Lucrecio",
       "titles": [
+        "De rerum natura",
         "De rerum natura libri sex. Quibus additae sunt conjecurae et emendationes Tan(aquil) Fabri cum notulis perpetuis. Et praeterea Oberti Gifanii vita Lucretii et de gente Memmia ejusdem prolegomena. Item D. Lambini index pequam necessarius.",
         "De rerum natura Libri sex",
         "Titi Lucretii Cari De rerum natura libri sex : ad optimorum exemplarium sidem recensiti : accesserunt variae lectiones : quae in libris mss. & eruditorum commentariis notatu digniores occurrunt",
@@ -70,7 +71,8 @@
         "adam-smith/SMI-1056",
         "adam-smith/SMI-1057",
         "borges/BOR-040-03",
-        "nietzsche/NIE-333725972"
+        "nietzsche/NIE-333725972",
+        "newton/NEW-H990"
       ],
       "review_note": "Kant’s Books, Warda I.16, y MONLOE, entrada 56, registran De rerum natura de Lucrecio. Se vincula la obra, sin equiparar sus ediciones de Cambridge 1686 y París 1563. Se agregan ASL 1055, 1056 y 1057: tres registros de De rerum natura en el catálogo de Smith; cuentan como una presencia de la obra en esa biblioteca. Se agrega On the Nature of Things, traducción de Cyril Bailey (Oxford, 1936), documentada en Borges lector, p. 40. La fuente indica sello de donación de octubre de 1973. Se añade HAAB 333725972 de la biblioteca de Nietzsche: Das Wesen der Dinge (1865), traducción de Gustaf Bossart-Oerden. La propia ficha consigna De rerum natura <dt.> como título de obra.",
       "sources": [
@@ -80,7 +82,8 @@
         "https://adamsmithslibrary.gla.ac.uk/book/1056",
         "https://adamsmithslibrary.gla.ac.uk/book/1057",
         "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=42",
-        "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/333725972"
+        "https://suche.klassik-stiftung.de/#/details?id=/resources/id/object/haab/333725972",
+        "https://www.newtonproject.ox.ac.uk/his-library/books-in-newtons-library#:~:text=%5BH990%5D"
       ]
     },
     {
@@ -161,6 +164,7 @@
       "author": "Francis Bacon",
       "titles": [
         "Sermones fideles",
+        "Essays, or Counsels, Civil and Moral",
         "The Essayes or Counsels Civill & Morall",
         "The essays or counsels, civil and moral, with a table of the colours of good and evil"
       ],
@@ -171,14 +175,16 @@
       "references": [
         "spinoza/SPI-141",
         "borges/BOR-044-01",
-        "hayek/HAY-DF77236001"
+        "hayek/HAY-DF77236001",
+        "newton/NEW-H108"
       ],
       "review_note": "Sermones fideles es la versión latina de los Essays de Bacon. Se cotejan ATSS SPI-141, Borges lector p.44 y The Philological Museum, que vincula el texto latino con los Essays en inglés. No se agregan recopilaciones genéricas de obras de Bacon. Se incorporan los ejemplares incluidos en el listado de Salzburgo, cotejando título breve, título completo y encabezamiento de responsabilidad de cada fila.",
       "sources": [
         "https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=22&opsigla=BacSerm&titolo=Sermones fideles&autore=Bacon, Francis&lingua=latino&par1=biblioteca_spinoza",
         "https://www.bn.gov.ar/micrositios/admin_assets/issues/files/09aa29a067be98fb087e3257958cf1d7.pdf#page=46",
         "https://philological.cal.bham.ac.uk/bibliography/bacon.html",
-        "/pensadores/hayek/fuente/0005/#fila-478"
+        "/pensadores/hayek/fuente/0005/#fila-478",
+        "https://www.newtonproject.ox.ac.uk/his-library/books-in-newtons-library#:~:text=%5BH108%5D"
       ]
     },
     {
@@ -281,6 +287,59 @@
         "mises/MIS-991001804409707081"
       ],
       "review_note": "BHL describe la sexta edición de 1826 y Hillsdale la quinta de 1817. Las fichas de Salzburgo tienen el título ampliado de la misma obra y signaturas 925/1 y 925/2. Se agrupan como obra, sin equiparar ediciones ni ejemplares."
+    },
+    {
+      "id": "meditaciones-metafisicas",
+      "title": "Meditaciones metafísicas",
+      "author": "René Descartes",
+      "titles": [
+        "Meditationes de prima philosophia",
+        "Descartes, René, Meditationes de prima philosophia (Amstelodami, 1654)",
+        "Meditationes de prima philosophia (Amstelodami, 1670)",
+        "Meditationes de prima philosophia, in quibus Dei existentia & animae humanae a corpore distinctio demonstrantur...Tertia editio prioribus auctior et emendatior"
+      ],
+      "authors": ["René Descartes", "Des-Cartes, Renatus [Descartes, René]"],
+      "references": ["newton/NEW-H508", "spinoza/SPI-044", "spinoza/SPI-046", "kant/KAN-X-031"],
+      "review_note": "Harrison, ATSS y Warda documentan ediciones latinas de las Meditationes de Descartes."
+    },
+    {
+      "id": "geometria-descartes",
+      "title": "La geometría",
+      "author": "René Descartes",
+      "titles": [
+        "Geometria",
+        "Geometria anno 1637 Gallice edita; nunc autem cum notis Florimondi de Beaune,...in linguam Latinam versa et commentariis illustrata, opera atque studio Francisci a Schooten..."
+      ],
+      "authors": ["René Descartes", "Des Cartes, Renatus [Descartes, René]"],
+      "references": ["newton/NEW-H507", "spinoza/SPI-049", "kant/KAN-VII-003"],
+      "review_note": "Harrison confirma la traducción latina de Van Schooten en H507. Warda y ATSS identifican la misma obra de Descartes."
+    },
+    {
+      "id": "principios-filosofia-descartes",
+      "title": "Principios de la filosofía",
+      "author": "René Descartes",
+      "titles": ["Principia philosophiae"],
+      "authors": ["René Descartes", "Des-Cartes, Renatus [Descartes, René]"],
+      "references": ["newton/NEW-H509", "kant/KAN-X-032"],
+      "review_note": "La ficha de Warda y H509 identifican Principia philosophiae de Descartes."
+    },
+    {
+      "id": "ensayo-entendimiento-locke",
+      "title": "Ensayo sobre el entendimiento humano",
+      "author": "John Locke",
+      "titles": ["An essay concerning human understanding", "De intellectu humano"],
+      "authors": ["John Locke"],
+      "references": ["newton/NEW-H967", "newton/NEW-H968", "adam-smith/SMI-1035"],
+      "review_note": "H967 documenta la edición inglesa de 1690 y H968 la traducción latina. La entrada ASL 1035 corresponde a la misma obra."
+    },
+    {
+      "id": "de-officiis-ciceron",
+      "title": "Sobre los deberes",
+      "author": "Cicerón",
+      "titles": ["De officiis", "Marci Tullii Ciceronis De officiis ad Marcum filium libri tres"],
+      "authors": ["Cicerón", "Marcus Tullius Cicero"],
+      "references": ["newton/NEW-H379", "adam-smith/SMI-0381"],
+      "review_note": "H379 y ASL 381 catalogan el De officiis de Cicerón en ediciones distintas."
     }
   ]
 }

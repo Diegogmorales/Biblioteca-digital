@@ -2,11 +2,12 @@
   'use strict';
 
   try {
-    const response = await fetch('/static/pensadores/catalogo-darwin.json');
-    if (!response.ok) throw new Error('Catálogo no disponible.');
-    const { records } = await response.json();
     const $ = id => document.getElementById(id);
     const holder = $('books');
+    const collection = encodeURIComponent(holder.dataset.collection);
+    const response = await fetch(`/static/pensadores/catalogo-${collection}.json`);
+    if (!response.ok) throw new Error('Catálogo no disponible.');
+    const { records } = await response.json();
     const search = $('q');
     const order = $('order');
     const perPage = 40;
@@ -14,7 +15,9 @@
     const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const entries = records.map(record => ({
       ...record,
-      searchText: normalize([record.title_source, record.author, ...record.contributors_source].join(' ')),
+      searchText: normalize([
+        record.title, record.title_source, record.author, record.subject, ...(record.contributors_source ?? []),
+      ].join(' ')),
     }));
     let view = 'shelves';
     let page = 0;
@@ -27,8 +30,8 @@
     }
 
     function link(record) {
-      const node = element('a', view === 'shelves' ? 'book darwin-record-link' : 'entry darwin-record-link');
-      node.href = '/pensadores/darwin/libros/' + encodeURIComponent(record.id) + '/';
+      const node = element('a', view === 'shelves' ? 'book catalog-record-link' : 'entry catalog-record-link');
+      node.href = `/pensadores/${collection}/libros/${encodeURIComponent(record.id)}/`;
       node.title = record.title + ' · ' + record.author;
       if (view === 'shelves') {
         node.style.setProperty('--cover', covers[record.source_number % covers.length]);

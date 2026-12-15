@@ -17,13 +17,18 @@ class MatchingTests(unittest.TestCase):
         expected_libraries={
             'dialogos-de-amor':['montaigne','spinoza'],
             'historia-de-alejandro-magno':['montaigne','spinoza'],
-            'de-la-naturaleza':['adam-smith','borges','kant','montaigne','nietzsche'],
+            'de-la-naturaleza':['adam-smith','borges','kant','montaigne','newton','nietzsche'],
             'dialogos-religion-natural':['adam-smith','kant'],
             'historia-sociedad-civil':['adam-smith','hayek','kant'],
-            'ensayos-bacon':['borges','hayek','spinoza'],
+            'ensayos-bacon':['borges','hayek','newton','spinoza'],
             'mundo-voluntad-representacion':['borges','nietzsche'],
             'riqueza-de-las-naciones':['hayek','mises'],
             'ensayo-principio-poblacion':['darwin','hayek','mises'],
+            'meditaciones-metafisicas':['kant','newton','spinoza'],
+            'geometria-descartes':['kant','newton','spinoza'],
+            'principios-filosofia-descartes':['kant','newton'],
+            'ensayo-entendimiento-locke':['adam-smith','newton'],
+            'de-officiis-ciceron':['adam-smith','newton'],
         }
         self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})
         for work in reviewed:
@@ -32,7 +37,7 @@ class MatchingTests(unittest.TestCase):
         dialogue=next(w for w in matches if w['id']=='dialogos-de-amor')
         self.assertEqual({'MON-055','SPI-048'},{r['id'] for r in dialogue['members']})
         lucretius=next(w for w in matches if w['id']=='de-la-naturaleza')
-        self.assertEqual({'KAN-I-016','MON-056','SMI-1055','SMI-1056','SMI-1057','BOR-040-03','NIE-333725972'},{r['id'] for r in lucretius['members']})
+        self.assertEqual({'KAN-I-016','MON-056','SMI-1055','SMI-1056','SMI-1057','BOR-040-03','NIE-333725972','NEW-H990'},{r['id'] for r in lucretius['members']})
         hobbes=next(w for w in matches if w['title']=='Elementa philosophica de cive')
         self.assertEqual(['adam-smith','spinoza'],hobbes['libraries'])
         self.assertEqual('exact',hobbes['kind'])

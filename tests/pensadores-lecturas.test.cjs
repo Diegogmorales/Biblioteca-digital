@@ -46,6 +46,19 @@ test('Darwin presents five historical works with BuscaLibre affiliate searches',
   assert.ok(page.includes('Son enlaces de afiliado'));
 });
 
+test('Newton displays affiliate searches for five works documented in his library',()=>{
+  const {records}=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-newton.json'),'utf8'));
+  const page=fs.readFileSync(path.join(root,'templates/pensadores/newton/index.html'),'utf8');
+  assert.match(page,/id="leer-hoy"[\s\S]*data-reading-selection="newton"[\s\S]*id="explorar"/);
+  assert.match(page,/id="books" data-collection="newton"/);
+  assert.match(page,/Son enlaces de afiliado/);
+  assert.equal(api.collections.newton.length,5);
+  for(const work of api.collections.newton){
+    for(const id of work.records) assert.equal(records.find(record=>record.id===id)?.author,work.author,id);
+    assert.equal(new URL(api.searchUrl(work.query)).searchParams.get('afiliado'),'d121bda5246c64620456');
+  }
+});
+
 test('Hayek reading bridges use owned copies and only the curated selection offers purchase searches',()=>{
   const source=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-hayek.json'),'utf8'));
   const excluded=JSON.parse(fs.readFileSync(path.join(root,'sources/hayek-exclusion-audit.json'),'utf8')).excluded_records;
