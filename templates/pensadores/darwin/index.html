@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#153e35">
-  <meta name="description" content="Explorá una selección de la biblioteca personal de Charles Darwin, con fichas y ejemplares digitalizados de la Biodiversity Heritage Library.">
+  <meta name="description" content="Explorá la reconstrucción de la biblioteca de Charles Darwin a partir del catálogo completo de Darwin Online, con fuentes y digitalizaciones.">
   <title>La biblioteca de Darwin · Un rincón del universo</title>
   <link rel="stylesheet" href="/static/pensadores/coleccion.css">
   <link rel="stylesheet" href="/static/pensadores/lecturas.css">
@@ -26,14 +26,14 @@
   <div class="wrap">
     <p class="eyebrow">Bibliotecas de pensadores · 1809–1882</p>
     <h1>La biblioteca<br>de <em>Darwin.</em></h1>
-    <p class="intro">De los principios de geología de Charles Lyell al relato de Alfred Russel Wallace sobre el archipiélago malayo. Explorá los libros de otros autores documentados en la biblioteca personal de Charles Darwin.</p>
+    <p class="intro">De los principios de geología de Charles Lyell al relato de Alfred Russel Wallace sobre el archipiélago malayo. Explorá los libros, revistas, artículos, folletos y otros impresos reunidos en la reconstrucción de su biblioteca personal.</p>
     <nav class="collection-actions" aria-label="Explorar la biblioteca">
       <a href="#leer-hoy">Obras para leer hoy</a>
       <a href="#explorar">Explorar el catálogo</a>
     </nav>
     <div class="hero-bottom">
-      <div class="hero-stat"><strong>317</strong><span>fichas bibliográficas</span></div>
-      <div class="hero-date">Selección de la colección digital<br><strong>Biodiversity Heritage Library</strong></div>
+      <div class="hero-stat"><strong>10.298</strong><span>entradas bibliográficas</span></div>
+      <div class="hero-date">Reconstrucción documentada<br><strong>Darwin Online · John van Wyhe</strong></div>
     </div>
   </div>
 </section>
@@ -77,7 +77,7 @@
         </div>
       </div>
     </div>
-    <div id="books" data-collection="darwin"><!-- CATALOG_HTML --></div>
+    <div id="books" data-collection="darwin" data-catalog="/static/pensadores/darwin-ui.json"><!-- CATALOG_HTML --></div>
     <p class="caption" id="cover-caption" hidden>Las encuadernaciones y la disposición de los estantes son ilustrativas.</p>
     <nav data-js-control hidden class="pagination" aria-label="Páginas del catálogo">
       <button id="prev" type="button">Anterior</button>
@@ -89,15 +89,19 @@
   <section class="document" id="fuentes" aria-labelledby="fuentes-title">
     <div>
       <h2 id="fuentes-title">Fuentes y alcance</h2>
-      <p>La selección parte de <em>Charles Darwin’s Library</em>, la edición digital de Biodiversity Heritage Library. Cada ficha enlaza al registro bibliográfico y, cuando el índice permite identificarla, a la digitalización correspondiente.</p>
-      <p>BHL reúne digitalizaciones de ejemplares de Darwin, material manuscrito conservado en esos ejemplares y reproducciones de otras copias de la misma edición. La institución que figura junto al enlace identifica la procedencia de esa digitalización.</p>
-      <p>Las 317 fichas agrupan los volúmenes bajo su identificador bibliográfico. La selección se concentra en los libros de otros autores y cubre una parte de la biblioteca histórica.</p>
+      <p>La fuente principal es <em>The Complete Library of Charles Darwin</em>, editada por John van Wyhe en Darwin Online. Incorporamos todas las entradas bibliográficas del archivo consultado: libros, publicaciones periódicas, artículos, folletos, recortes y otros impresos.</p>
+      <p>El catálogo reconstruye materiales que Darwin y su familia poseyeron, usaron o citaron, a partir de ejemplares conservados, inventarios, correspondencia y otras evidencias. La fuente documenta también ejemplares perdidos y atribuciones con distintos grados de certeza. La inclusión no demuestra por sí sola lectura, acuerdo ni propiedad personal exclusiva de cada material.</p>
+      <p>Esta transcripción conserva 10.298 entradas: los 10.293 bloques de párrafo del archivo —incluida una etiqueta dañada que recuperamos— y cinco referencias adicionales escritas fuera de ellos. Se conservan las repeticiones y las agrupaciones de la fuente. Por eso el recuento no equivale a obras únicas ni a los aproximadamente 14.000 volúmenes e ítems históricos.</p>
+      <p>Los títulos y autores se separan para facilitar la navegación. Cada ficha permite consultar la referencia íntegra y todos sus enlaces en la transcripción de la fuente. Cuando la atribución no está clara, se indica «Autor no indicado» y no se usa para crear coincidencias automáticas.</p>
+      <p>La primera selección de 317 fichas de BHL se conserva como recurso complementario, sin sumarla otra vez al catálogo ni a las coincidencias.</p>
     </div>
     <div>
       <h3>Consultar y descargar</h3>
       <div class="downloads">
-        <a href="https://www.biodiversitylibrary.org/collection/darwinlibrary/" target="_blank" rel="noopener">Colección de Biodiversity Heritage Library</a>
-        <a href="https://darwin-online.org.uk/Complete_Library_of_Charles_Darwin.html" target="_blank" rel="noopener">Reconstrucción ampliada en Darwin Online</a>
+        <a href="https://www.biodiversitylibrary.org/collection/darwinlibrary/" target="_blank" rel="noopener">Digitalizaciones de Biodiversity Heritage Library</a>
+        <a href="https://darwin-online.org.uk/Complete_Library_of_Charles_Darwin.html" target="_blank" rel="noopener">Catálogo completo de Darwin Online</a>
+        <a href="/pensadores/darwin/fuente/0001/">Consultar la transcripción y sus referencias</a>
+        <a href="/pensadores/darwin/bhl/">Selección anterior de BHL · 317 fichas</a>
         <a href="/static/pensadores/catalogo-darwin.csv" download>Catálogo en CSV</a>
         <a href="/static/pensadores/catalogo-darwin.json" download>Catálogo en JSON</a>
         <a href="https://about.biodiversitylibrary.org/tools-and-services/developer-and-data-tools/" target="_blank" rel="noopener">Metadatos de BHL · CC0 1.0</a>

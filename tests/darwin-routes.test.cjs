@@ -1,0 +1,41 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const source=fs.readFileSync(new URL('../worker/index.js',`file://${__filename}`),'utf8');
+const loaded=import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const origin='https://example.com';
+function assets(pages){
+  const requests=[];
+  return {requests,fetch:async request=>{
+    const path=new URL(request.url).pathname; requests.push(path);
+    if(path==='/static/pensadores/darwin-fichas/ab.json')return Response.json(pages);
+    if(path==='/static/pensadores/darwin-fichas/bhl.json')return Response.json(pages);
+    return new Response('Not found',{status:404});
+  }};
+}
+test('Darwin standalone pages return the pre-rendered HTML without JavaScript or a database',async()=>{
+  const worker=(await loaded).default;
+  const id='DAR-DO-abcdef0123456789',html='<html><h1>Key-notes</h1><a href="/pensadores/darwin/fuente/0018/#entrada-1711">Fuente</a></html>';
+  const ASSETS=assets({[id]:html});
+  const response=await worker.fetch(new Request(`${origin}/pensadores/darwin/libros/${id}/`),{ASSETS});
+  assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/text\/html/);
+  assert.equal(await response.text(),html);
+  assert.deepEqual(ASSETS.requests,['/static/pensadores/darwin-fichas/ab.json']);
+});
+test('legacy BHL links and duplicate source entries remain routable',async()=>{
+  const worker=(await loaded).default;
+  for(const id of ['DAR-BHL-50858','DAR-DO-abcdef0123456789-2']){
+    const response=await worker.fetch(new Request(`${origin}/pensadores/darwin/libros/${id}/`),{ASSETS:assets({[id]:'<h1>Conservado</h1>'})});
+    assert.equal(response.status,200);
+  }
+});
+test('Darwin canonical URLs, HEAD and missing IDs behave correctly',async()=>{
+  const worker=(await loaded).default,id='DAR-DO-abcdef0123456789';
+  const env={ASSETS:assets({[id]:'<h1>Registro</h1>'})};
+  const redirect=await worker.fetch(new Request(`${origin}/pensadores/darwin/libros/${id}`),env);
+  assert.equal(redirect.status,301);assert.equal(redirect.headers.get('location'),`${origin}/pensadores/darwin/libros/${id}/`);
+  const head=await worker.fetch(new Request(`${origin}/pensadores/darwin/libros/${id}/`,{method:'HEAD'}),env);
+  assert.equal(head.status,200);assert.equal(await head.text(),'');
+  const missing=await worker.fetch(new Request(`${origin}/pensadores/darwin/libros/DAR-DO-abcdef0123456788/`),env);
+  assert.equal(missing.status,404);
+});

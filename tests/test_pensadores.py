@@ -48,6 +48,23 @@ class ThinkersPortalTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.temp.cleanup()
 
+    def test_complete_darwin_pages_are_bundled_without_losing_html_or_old_urls(self):
+        data=json.loads((ROOT/'static/pensadores/catalogo-darwin.json').read_text())
+        pages={}
+        for path in (self.output/'static/pensadores/darwin-fichas').glob('*.json'):
+            pages.update(json.loads(path.read_text()))
+        expected={r['id'] for r in data['records']}|{r['id'] for r in data['legacy_bhl']['records']}
+        self.assertEqual(expected,set(pages))
+        for ident,html in pages.items():
+            self.assertEqual(html,(self.output/f'pensadores/darwin/libros/{ident}/index.html').read_text())
+            self.assertNotIn('buscalibre',html.lower())
+        ui=json.loads((self.output/'static/pensadores/darwin-ui.json').read_text())
+        self.assertEqual([r['id'] for r in data['records']],[r['id'] for r in ui['records']])
+        self.assertEqual('/pensadores/darwin/libros/*/index.html', (self.output/'.assetsignore').read_text().strip())
+        source_pages=list((self.output/'pensadores/darwin/fuente').glob('*/index.html'))
+        self.assertEqual(103,len(source_pages))
+        self.assertEqual(10298,sum(page.read_text().count('class="source-record"') for page in source_pages))
+
     def test_personal_library_entry_points(self):
         for name in ('index.html','salas.html','biblioteca_3d.html','estadisticas.html'):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)

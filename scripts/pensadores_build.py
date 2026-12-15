@@ -292,6 +292,67 @@ def mises_source_pages(root, dist):
     target.write_text(layout('Registros por revisar · Mises', body, extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css"><link rel="stylesheet" href="/static/pensadores/mises.css">'))
 
 
+def darwin_source_pages(root, dist):
+    path = root / 'static/pensadores/catalogo-darwin.json'
+    if not path.exists():
+        return
+    data = json.loads(path.read_text())
+    if 'legacy_bhl' not in data:
+        return
+    records = data['records']
+    ui_fields = ('id','source_number','title','title_source','author','year')
+    (dist/'static/pensadores/darwin-ui.json').write_text(json.dumps({'records':[{k:r.get(k,'') for k in ui_fields} for r in records]},ensure_ascii=False,separators=(',',':'))+'\n')
+    last = (len(records)+99)//100
+    for offset in range(0, len(records), 100):
+        number = offset//100+1
+        nav = '<nav class="source-pager" aria-label="Páginas de la fuente">'
+        if number > 1:
+            nav += f'<a href="/pensadores/darwin/fuente/{number-1:04}/">Página anterior</a>'
+        nav += f'<span>Página {number} de {last}</span>'
+        if number < last:
+            nav += f'<a href="/pensadores/darwin/fuente/{number+1:04}/">Página siguiente</a>'
+        nav += '</nav>'
+        parts = [f'<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/darwin/">Biblioteca de Darwin</a></p><p class="eyebrow">Transcripción de la fuente</p><h1>El catálogo de Darwin Online</h1><p>Conservamos la referencia completa y los enlaces del archivo de <em>The Complete Library of Charles Darwin</em>, editado por John van Wyhe. Esta página forma parte de nuestra reconstrucción.</p><p><a href="{escape(data["source"],quote=True)}" target="_blank" rel="noopener">Consultar Darwin Online</a></p>', nav]
+        for r in records[offset:offset+100]:
+            links = ''.join(f'<a href="{escape(link["url"],quote=True)}" target="_blank" rel="noopener">{escape(link["label"])}</a>' for link in r['source_links'])
+            parts.append(f'<article class="source-record" id="entrada-{r["source_number"]}"><p class="eyebrow">Entrada {r["source_number"]}</p><h2>{escape(r["title"])}</h2><p>{escape(r["citation"])}</p><div class="downloads">{links}</div><p><a href="{record_url("darwin",r["id"])}">Ver ficha</a></p></article>')
+        parts.extend([nav,'</main>'])
+        target = dist/f'pensadores/darwin/fuente/{number:04}/index.html'
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(layout('Fuente · Darwin Online',''.join(parts),extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css">'))
+    # Preserve every old BHL URL, without counting the digitised subset twice.
+    legacy = data['legacy_bhl']
+    old_collection = {'id':'darwin','name':'Charles Darwin','title':data['collection']}
+    old_records = normalize_records('darwin',legacy)
+    existing = {r['id'] for r in records}
+    for r in old_records:
+        if r['id'] in existing:
+            continue
+        target = dist/(r['url'].lstrip('/')+'index.html')
+        target.parent.mkdir(parents=True,exist_ok=True)
+        page = detail_page(r,old_collection,[],[])
+        page = page.replace('<p class="eyebrow">Entrada documentada</p>','<p class="eyebrow">Archivo de la selección digitalizada de BHL</p><p>Esta ficha conserva el enlace de la primera selección de BHL. <a href="/pensadores/darwin/">Explorar el catálogo completo de Darwin Online</a>.</p>')
+        target.write_text(page)
+    body = '<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/darwin/">Volver a la biblioteca de Darwin</a></p><h1>La selección digitalizada de BHL</h1><p>Conservamos las 317 fichas anteriores y sus digitalizaciones como recurso complementario. No se suman al recuento del catálogo completo ni se cuentan como una segunda presencia en las coincidencias.</p>'+readable_catalog(old_collection|{'records':old_records},[],[])+'</main>'
+    target = dist/'pensadores/darwin/bhl/index.html'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(layout('Selección digitalizada · BHL',body))
+    # Keep all standalone HTML pages for offline use and validation. Group
+    # their identical contents for production delivery so the complete
+    # library fits the existing 20,000-static-assets hosting allowance.
+    bundles = defaultdict(dict)
+    for page in (dist/'pensadores/darwin/libros').glob('*/index.html'):
+        ident = page.parent.name
+        bucket = ident[7:9] if ident.startswith('DAR-DO-') else 'bhl'
+        bundles[bucket][ident] = page.read_text()
+    target = dist/'static/pensadores/darwin-fichas'
+    target.mkdir(parents=True,exist_ok=True)
+    for bucket, pages in bundles.items():
+        (target/f'{bucket}.json').write_text(json.dumps(pages,ensure_ascii=False,separators=(',',':'))+'\n')
+    (dist/'.assetsignore').write_text('/pensadores/darwin/libros/*/index.html\n')
+
+
+
 def build(root,dist):
     collections=load_collections(root)
     equivalences=json.loads((root/'static/pensadores/equivalencias.json').read_text())
@@ -326,5 +387,6 @@ def build(root,dist):
     map_page.write_text(layout('Mapa de coincidencias',body,extra_head='<link rel="stylesheet" href="/static/pensadores/red-bibliotecas.css">',scripts=data_script+'<script src="/static/pensadores/coincidencias-map.js"></script>'))
     hayek_source_pages(root, dist)
     mises_source_pages(root, dist)
+    darwin_source_pages(root, dist)
     print(f'Catálogos HTML: {sum(len(c["records"]) for c in collections)} fichas; {len(matches)} obras compartidas')
     return collections,matches

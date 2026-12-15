@@ -4,6 +4,30 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
+      // Serve every Darwin record as pre-rendered HTML, without client JS.
+      // Bundles preserve the generated pages while keeping the deployment
+      // within the existing static-file allowance as the catalog grows.
+      const darwin = url.pathname.match(/^\/pensadores\/darwin\/libros\/(DAR-(?:DO-[a-f0-9]{16}(?:-[2-9]\d*)?|BHL-\d+))(?:\/|\/index\.html)?$/);
+      if (darwin && (request.method === "GET" || request.method === "HEAD")) {
+        const ident = darwin[1];
+        const canonical = `/pensadores/darwin/libros/${ident}/`;
+        if (url.pathname !== canonical) {
+          url.pathname = canonical;
+          return new Response(null,{status:301,headers:{Location:url.href}});
+        }
+        const bucket = ident.startsWith("DAR-DO-") ? ident.slice(7,9) : "bhl";
+        const bundleUrl = new URL(`/static/pensadores/darwin-fichas/${bucket}.json`,url.origin);
+        const bundle = await env.ASSETS.fetch(new Request(bundleUrl));
+        if (bundle.ok) {
+          const pages = await bundle.json();
+          if (Object.hasOwn(pages,ident)) {
+            return new Response(request.method === "HEAD" ? null : pages[ident],{
+              headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=300"}
+            });
+          }
+        }
+        return env.ASSETS.fetch(request);
+      }
       // Reverse links from Blogger use the existing catalog association, never an external redirect.
       if (url.pathname === "/desde-blog" && request.method === "GET") {
         const target = new URL(url.searchParams.get("vista")==="3d" ? "/3d" : "/",url.origin);

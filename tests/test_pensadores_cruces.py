@@ -27,7 +27,7 @@ class MatchingTests(unittest.TestCase):
             'meditaciones-metafisicas':['kant','newton','spinoza'],
             'geometria-descartes':['kant','newton','spinoza'],
             'principios-filosofia-descartes':['kant','newton'],
-            'ensayo-entendimiento-locke':['adam-smith','newton'],
+            'ensayo-entendimiento-locke':['adam-smith','darwin','newton'],
             'de-officiis-ciceron':['adam-smith','newton'],
         }
         self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})

@@ -5,7 +5,7 @@
     const $ = id => document.getElementById(id);
     const holder = $('books');
     const collection = encodeURIComponent(holder.dataset.collection);
-    const response = await fetch(`/static/pensadores/catalogo-${collection}.json`);
+    const response = await fetch(holder.dataset.catalog || `/static/pensadores/catalogo-${collection}.json`);
     if (!response.ok) throw new Error('Catálogo no disponible.');
     const { records } = await response.json();
     const search = $('q');
