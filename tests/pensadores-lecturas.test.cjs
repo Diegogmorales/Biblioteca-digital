@@ -231,3 +231,22 @@ test('Russell reading bridges use only chronologically included source rows',()=
     assert.equal(new URL(api.searchUrl(work.query)).searchParams.get('afiliado'),'d121bda5246c64620456');
   });
 });
+
+test('Hawking reading selection links six documented copies of five works without altering source titles',()=>{
+  const {records}=JSON.parse(fs.readFileSync(path.join(root,'static/pensadores/catalogo-hawking.json'),'utf8'));
+  const works=api.collections.hawking;
+  assert.equal(works.length,5);
+  assert.equal(works.flatMap(w=>w.records).length,6);
+  for(const work of works){
+    assert.ok(work.availability_source&&work.availability_checked_at);
+    for(const id of work.records)assert.ok(records.some(r=>r.id===id),id);
+    const url=new URL(api.searchUrl(work.query));
+    assert.equal(url.searchParams.get('afiliado'),'d121bda5246c64620456');
+    assert.equal(url.searchParams.get('q'),work.query);
+  }
+  const endless=works.find(w=>w.id==='universo');
+  assert.equal(endless.title,'Endless Universe');
+  assert.deepEqual(endless.records,['HAW-co8863398','HAW-co8863681']);
+  const page=fs.readFileSync(path.join(root,'templates/pensadores/hawking/index.html'),'utf8');
+  assert.ok(page.indexOf('id="leer-hoy"')<page.indexOf('id="explorar"'));
+});

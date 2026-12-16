@@ -15,6 +15,10 @@ class MatchingTests(unittest.TestCase):
         matches=find_matches(load_collections(ROOT),json.loads((ROOT/'static/pensadores/equivalencias.json').read_text()))
         reviewed=[w for w in matches if w['kind']=='reviewed']
         expected_libraries={
+            'principia-newton':['adam-smith','hawking','kant','russell'],
+            'dos-nuevas-ciencias-galileo':['hawking','hayek','russell'],
+            'revoluciones-copernico':['adam-smith','hawking'],
+            'logica-investigacion-popper':['hawking','hayek','russell'],
             'dialogos-de-amor':['montaigne','spinoza'],
             'historia-de-alejandro-magno':['montaigne','spinoza'],
             'de-la-naturaleza':['adam-smith','borges','kant','montaigne','newton','nietzsche'],

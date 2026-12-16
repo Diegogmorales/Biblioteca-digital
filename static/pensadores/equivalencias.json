@@ -387,6 +387,147 @@
         "adam-smith/SMI-0381"
       ],
       "review_note": "H379 y ASL 381 catalogan el De officiis de Cicerón en ediciones distintas."
+    },
+    {
+      "id": "principia-newton",
+      "title": "Principios matemáticos de la filosofía natural",
+      "author": "Isaac Newton",
+      "titles": [
+        "Principia — vol. I: the motion of bodies",
+        "Principia — vol. II: the system of the world",
+        "The Principia",
+        "De philosophiae naturalis principia mathematica",
+        "Philosophiae naturalis principia mathematica. Edito ultima auctior et emendatior",
+        "Philosophiae naturalis principia mathematica",
+        "Philosophiæ naturalis principia mathematica.",
+        "The mathematical principles of natural philosophy.",
+        "Philosophiæ naturalis principia mathematica",
+        "Philosophiæ naturalis principia mathematica. Ed. 2a auctior et emendatior",
+        "Philosophiæ naturalis principia mathematica. Ed. ultima. Cui accedit Analysis per quantitatum series, fluxiones ac differentias cum Enumeratione linearum tertii ordinis",
+        "Philosophiæ naturalis principia mathematica. Ed. 3a aucta & emendata"
+      ],
+      "authors": [
+        "Isaac Newton",
+        "Newton, Isaac"
+      ],
+      "references": [
+        "hawking/HAW-co8863394",
+        "hawking/HAW-co8863393",
+        "hawking/HAW-co8863806",
+        "hawking/HAW-co8863375",
+        "kant/KAN-V-023",
+        "adam-smith/SMI-1229",
+        "russell/RUS-991021750289707371-R1048",
+        "russell/RUS-991021755839707371-R1158",
+        "russell/RUS-991021755839707371-R1159",
+        "russell/RUS-991021755839707371-R1160",
+        "russell/RUS-991021755719707371-R1211",
+        "russell/RUS-991021755719707371-R1212",
+        "russell/RUS-991021755719707371-R1213",
+        "newton/NEW-H1167",
+        "newton/NEW-H1168",
+        "newton/NEW-H1169",
+        "newton/NEW-H1170",
+        "newton/NEW-H1171",
+        "newton/NEW-H1172"
+      ],
+      "review_note": "Se vinculan las ediciones latinas, traducciones y volúmenes de los Principia de Newton. El prefacio de Hawking no lo convierte en autor de la edición francesa. Los ejemplares de la propia biblioteca de Newton se conservan en su catálogo pero no cuentan como presencia en el mapa.",
+      "sources": [
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8863394",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8863393",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8863806",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8863375",
+        "https://publish.uwo.ca/~cdyck5/UWOKRG/kantsbooks.html#phys",
+        "https://adamsmithslibrary.gla.ac.uk/book/1229",
+        "/pensadores/russell/fuente/0011/#fila-1048",
+        "/pensadores/russell/fuente/0012/#fila-1158",
+        "/pensadores/russell/fuente/0012/#fila-1159",
+        "/pensadores/russell/fuente/0012/#fila-1160",
+        "/pensadores/russell/fuente/0013/#fila-1211",
+        "/pensadores/russell/fuente/0013/#fila-1212",
+        "/pensadores/russell/fuente/0013/#fila-1213",
+        "https://www.newtonproject.ox.ac.uk/his-library/books-in-newtons-library#:~:text=%5BH1167%5D",
+        "https://www.newtonproject.ox.ac.uk/his-library/books-in-newtons-library#:~:text=%5BH1168%5D",
+        "https://www.newtonproject.ox.ac.uk/his-library/books-in-newtons-library#:~:text=%5BH1169%5D",
+        "https://www.newtonproject.ox.ac.uk/his-library/books-in-newtons-library#:~:text=%5BH1170%5D",
+        "https://www.newtonproject.ox.ac.uk/his-library/books-in-newtons-library#:~:text=%5BH1171%5D",
+        "https://www.newtonproject.ox.ac.uk/his-library/books-in-newtons-library#:~:text=%5BH1172%5D"
+      ]
+    },
+    {
+      "id": "dos-nuevas-ciencias-galileo",
+      "title": "Discursos sobre dos nuevas ciencias",
+      "author": "Galileo Galilei",
+      "titles": [
+        "Dialogues concerning two new sciences",
+        "Mathematical discourses concerning two new sciences : relating to mechanicks and local motion, in four dialogues. I. Of the resistance of solids against fraction. II. Of the cause of their coherence. III. Of local motion, viz. Equable, and naturally accelerate. IV. Of violent motion, or of projects"
+      ],
+      "authors": [
+        "Galileo Galilei",
+        "Galilei, Galileo"
+      ],
+      "references": [
+        "hawking/HAW-co8863819",
+        "hayek/HAY-DF79918401",
+        "russell/RUS-991021755969707371-R1175"
+      ],
+      "review_note": "Las fichas registran traducciones de los Discorsi de Galileo, sobre resistencia de materiales y movimiento. No se confunde con el Diálogo sobre los dos máximos sistemas del mundo.",
+      "sources": [
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8863819",
+        "/pensadores/hayek/fuente/0022/#fila-2148",
+        "/pensadores/russell/fuente/0012/#fila-1175"
+      ]
+    },
+    {
+      "id": "revoluciones-copernico",
+      "title": "Sobre las revoluciones de los orbes celestes",
+      "author": "Nicolaus Copernicus",
+      "titles": [
+        "On the revolutions of heavenly spheres",
+        "Nicolai Copernici Torinensis De revolutionibus orbium caelestium libri VI"
+      ],
+      "authors": [
+        "Nicolaus Copernicus"
+      ],
+      "references": [
+        "hawking/HAW-co8863795",
+        "adam-smith/SMI-0431"
+      ],
+      "review_note": "Se vincula De revolutionibus orbium caelestium con la traducción inglesa On the revolutions of heavenly spheres; las ediciones y los ejemplares son distintos.",
+      "sources": [
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8863795",
+        "https://adamsmithslibrary.gla.ac.uk/book/431"
+      ]
+    },
+    {
+      "id": "logica-investigacion-popper",
+      "title": "La lógica de la investigación científica",
+      "author": "Karl Popper",
+      "titles": [
+        "The logic of scientific discovery",
+        "Logik der Forschung",
+        "Logik der forschung; zur erkenntnistheorie der modernen naturwissenschaft,"
+      ],
+      "authors": [
+        "Karl Popper",
+        "Popper, Karl R.",
+        "Popper, Karl R. (Karl Raimund)"
+      ],
+      "references": [
+        "hawking/HAW-co8863602",
+        "hayek/HAY-DF76484700",
+        "hayek/HAY-DF76484104",
+        "hayek/HAY-DF76484207",
+        "russell/RUS-991021772529707371-R2098"
+      ],
+      "review_note": "Se vinculan Logik der Forschung y su versión inglesa The logic of scientific discovery, sin equiparar sus ediciones. No se incluyen otros títulos de Popper que contienen la palabra lógica.",
+      "sources": [
+        "https://collection.sciencemuseumgroup.org.uk/objects/co8863602",
+        "/pensadores/hayek/fuente/0049/#fila-4853",
+        "/pensadores/hayek/fuente/0049/#fila-4855",
+        "/pensadores/hayek/fuente/0049/#fila-4856",
+        "/pensadores/russell/fuente/0021/#fila-2098"
+      ]
     }
   ]
 }

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e35">
+  <meta name="description" content="Explorá la biblioteca de la oficina de Stephen Hawking: 349 entradas bibliográficas del Science Museum Group, con fuentes y obras para leer hoy.">
+  <title>La biblioteca de Hawking · Un rincón del universo</title>
+  <link rel="stylesheet" href="/static/pensadores/coleccion.css">
+  <link rel="stylesheet" href="/static/pensadores/lecturas.css">
+  <link rel="stylesheet" href="/static/pensadores/coincidencias.css">
+  <link rel="stylesheet" href="/static/pensadores/catalogo-estantes.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/pensadores/">Un rincón del universo<small>BIBLIOTECAS DE PENSADORES</small></a>
+    <nav class="collection-nav" aria-label="Navegación de la colección">
+      <a href="/pensadores/">Todas las bibliotecas</a>
+      <a href="/pensadores/coincidencias/">Coincidencias</a>
+      <a href="#fuentes">Fuentes y alcance</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Bibliotecas de pensadores · 1942–2018</p>
+    <h1>La biblioteca<br>de <em>Hawking.</em></h1>
+    <p class="intro">De Newton y Galileo a la inteligencia artificial y el origen de la vida. Recorré los libros, las revistas y los materiales de investigación conservados en la colección de su oficina.</p>
+    <nav class="collection-actions" aria-label="Explorar la biblioteca">
+      <a href="#leer-hoy">Obras para leer hoy</a>
+      <a href="#explorar">Explorar el catálogo</a>
+    </nav>
+    <div class="hero-bottom">
+      <div class="hero-stat"><strong>349</strong><span>entradas bibliográficas</span></div>
+      <div class="hero-date">La biblioteca de su oficina<br><strong>Science Museum Group</strong></div>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <section class="reading-section" id="leer-hoy" aria-labelledby="reading-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">De la biblioteca de Hawking</p>
+        <h2 id="reading-title">De sus estantes<br>a los tuyos.</h2>
+      </div>
+      <p>Cinco obras documentadas en la colección de su oficina. Buscá una edición o traducción actual para sumar a tus estantes.</p>
+    </div>
+    <div class="reading-grid" data-reading-selection="hawking"></div>
+    <noscript><p class="reading-noscript">Activá JavaScript para ver esta selección o <a href="#explorar">recorré el catálogo</a>.</p></noscript>
+    <p class="reading-footnote">Los enlaces abren búsquedas en BuscaLibre. Consultá el contenido, el idioma y la disponibilidad de cada edición en la tienda. Son enlaces de afiliado y pueden generar una comisión para este proyecto.</p>
+  </section>
+
+  <section id="explorar" class="complete-catalog" aria-labelledby="catalog-title">
+    <div class="section-head">
+      <h2 id="catalog-title">Catálogo documentado</h2>
+      <button class="random" id="random" type="button" data-js-control hidden>Descubrir un libro</button>
+    </div>
+    <p class="catalog-html-link"><a href="/pensadores/hawking/catalogo/">Ver el listado en HTML</a></p>
+    <!-- COINCIDENCE_SUMMARY -->
+    <div data-js-control hidden>
+      <div class="controls">
+        <label class="search"><span class="sr">Buscar por título, autor o tema</span><input id="q" type="search" placeholder="Buscá un autor, un título o un tema…" autocomplete="off"></label>
+        <label><span class="sr">Tipo de material</span><select id="material-filter" aria-label="Tipo de material"><option value="">Todos los materiales</option></select></label>
+        <label><span class="sr">Ordenar entradas</span>
+          <select id="order" aria-label="Ordenar entradas">
+            <option value="inventory">Orden del catálogo</option>
+            <option value="author">Autor A–Z</option>
+            <option value="title">Título A–Z</option>
+            <option value="year">Año de edición</option>
+          </select>
+        </label>
+      </div>
+      <div class="tools">
+        <p class="results" id="results" aria-live="polite"></p>
+        <div class="switch" role="group" aria-label="Modo de visualización">
+          <button id="shelf-view" type="button" aria-pressed="true">Estantes</button>
+          <button id="catalog-view" type="button" aria-pressed="false">Catálogo</button>
+        </div>
+      </div>
+    </div>
+    <div id="books" data-collection="hawking" data-catalog="/static/pensadores/hawking-ui.json"><!-- CATALOG_HTML --></div>
+    <p class="caption" id="cover-caption" hidden>Las encuadernaciones y la disposición de los estantes son ilustrativas.</p>
+    <nav data-js-control hidden class="pagination" aria-label="Páginas del catálogo">
+      <button id="prev" type="button">Anterior</button>
+      <span id="page"></span>
+      <button id="next" type="button">Siguiente</button>
+    </nav>
+  </section>
+
+  <section class="document" id="fuentes" aria-labelledby="fuentes-title">
+    <div>
+      <h2 id="fuentes-title">Fuentes y alcance</h2>
+      <p>La fuente es <em>Stephen Hawking’s Office</em>, la colección del Science Museum Group que conserva el contenido de su última oficina en Cambridge y objetos asociados. Incluye libros con dedicatorias, publicaciones de sus colegas y estudiantes, revistas y materiales de trabajo. Este conjunto permite reconstruir la biblioteca de su oficina hasta donde está documentada.</p>
+      <p>Revisamos los 841 objetos de la colección presentes en la exportación oficial del 9 de abril de 2025, descargada el 15 de diciembre de 2026. Incluimos las 349 entradas bibliográficas y conservamos el registro de la decisión sobre cada uno de los 841 objetos. Los otros 492 corresponden a equipamiento, muebles, fotografías y otros objetos o documentos ajenos a este catálogo bibliográfico.</p>
+      <p>El recuento conserva los identificadores del museo: una entrada puede reunir varios volúmenes o artículos. Las 24 carpetas con preprints permanecen como conjuntos; se incluye también una prueba de imprenta y un audiolibro. Se conservan por separado los ejemplares y ediciones distintos. Las 349 entradas no equivalen a 349 obras únicas ni al total de libros que Hawking tuvo durante su vida.</p>
+      <p>Los títulos y las responsabilidades se identifican a partir de las citas bibliográficas. El campo <em>maker</em> del museo puede mencionar autores, editores, donantes o instituciones, por lo que no se convierte automáticamente en autoría. Conservamos la cita original y señalamos las discrepancias relevantes. Las autorías inciertas, los conjuntos y las responsabilidades múltiples sin distinguir quedan fuera del cotejo automático.</p>
+      <p>La presencia en la colección no demuestra lectura ni acuerdo con una obra. Las obras escritas o coescritas por Hawking se conservan en su catálogo y quedan fuera de las coincidencias desde su biblioteca.</p>
+      <p>Datos: © The Board of Trustees of the Science Museum. Metadatos del catálogo: CC0; descripciones y otros textos: CC BY 4.0. Cada entrada enlaza a la ficha institucional.</p>
+    </div>
+    <div>
+      <h3>Consultar y descargar</h3>
+      <div class="downloads">
+        <a href="https://collection.sciencemuseumgroup.org.uk/search/collection/stephen-hawking%E2%80%99s-office" target="_blank" rel="noopener">La colección Stephen Hawking’s Office</a>
+        <a href="/pensadores/hawking/fuente/0001/">Consultar las citas bibliográficas originales</a>
+        <a href="https://coimages.sciencemuseumgroup.org.uk/datasets/index.html" target="_blank" rel="noopener">Exportaciones oficiales del museo</a>
+        <a href="/static/pensadores/catalogo-hawking.csv" download>349 entradas bibliográficas · CSV</a>
+        <a href="/static/pensadores/catalogo-hawking.json" download>Catálogo y revisión de los 841 objetos · JSON</a>
+        <a href="/static/pensadores/fuente-hawking.json.gz" download>Instantánea de los 841 objetos · JSON comprimido</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Un proyecto de Diego Morales Rosillo</p>
+    <a href="/pensadores/">Todas las bibliotecas</a>
+  </div>
+</footer>
+<!-- COINCIDENCES_DATA -->
+<script src="/static/pensadores/lecturas.js" defer></script>
+<script src="/static/pensadores/catalogo-estantes.js" defer></script>
+</body>
+</html>

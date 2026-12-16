@@ -560,6 +560,68 @@
     "availability_source": "https://www.buscalibre.com.ar/libro-el-origen-de-las-especies/9788494821301/p/50219210",
     "availability_checked_at": "2026-12-15"
   }
+],hawking:[
+  {
+    "id": "astrofisica",
+    "title": "Astrofísica para gente con prisas",
+    "author": "Neil deGrasse Tyson",
+    "records": [
+      "HAW-co8863409"
+    ],
+    "query": "Neil deGrasse Tyson Astrofísica para gente con prisas",
+    "topic": "Cosmología",
+    "availability_source": "https://www.buscalibre.com.ar/libros/autor/neil-degrasse-tyson",
+    "availability_checked_at": "2026-12-15"
+  },
+  {
+    "id": "vida",
+    "title": "Vida 3.0",
+    "author": "Max Tegmark",
+    "records": [
+      "HAW-co8863370"
+    ],
+    "query": "Max Tegmark Vida 3.0",
+    "topic": "Inteligencia artificial",
+    "availability_source": "https://www.buscalibre.com.ar/libro-vida-3-0/9788430619627/p/50180325",
+    "availability_checked_at": "2026-12-15"
+  },
+  {
+    "id": "quark",
+    "title": "El quark y el jaguar",
+    "author": "Murray Gell-Mann",
+    "records": [
+      "HAW-co8863511"
+    ],
+    "query": "Murray Gell-Mann El quark y el jaguar",
+    "topic": "Complejidad",
+    "availability_source": "https://www.buscalibre.com.ar/libro-el-quark-y-el-jaguar/9788472238442/p/1026445",
+    "availability_checked_at": "2026-12-15"
+  },
+  {
+    "id": "origenes",
+    "title": "Los orígenes de la vida",
+    "author": "Freeman Dyson",
+    "records": [
+      "HAW-co8863543"
+    ],
+    "query": "Freeman Dyson Los orígenes de la vida",
+    "topic": "Biología",
+    "availability_source": "https://www.buscalibre.com.ar/libros/matematicas-ciencias/biologia/vida/genetica?condition=new",
+    "availability_checked_at": "2026-12-15"
+  },
+  {
+    "id": "universo",
+    "title": "Endless Universe",
+    "author": "Paul J. Steinhardt y Neil Turok",
+    "records": [
+      "HAW-co8863398",
+      "HAW-co8863681"
+    ],
+    "query": "Paul J. Steinhardt y Neil Turok Endless Universe",
+    "topic": "Cosmología",
+    "availability_source": "https://www.buscalibre.com.ar/libro-endless-universe/9780753824429/p/3617463",
+    "availability_checked_at": "2026-12-15"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');

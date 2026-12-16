@@ -58,6 +58,7 @@ def normalize_records(slug,data):
             'author_label':raw.get('author_label',''),
             'matching_eligible':raw.get('matching_eligible',True),
             'scope_note':data.get('scope_note',''),
+            'source_note':raw.get('source_note',''),
             'url':record_url(slug,raw['id']),
             'source_label':'ATSS · ILIESI–CNR' if 'identifications' in raw else data.get('source_short','MONLOE · Universidad de Tours') if slug=='montaigne' else data.get('source_short','Catálogo de la fuente')})
     return records
@@ -155,6 +156,7 @@ def detail_page(r,collection,matches,collections):
     if r['ambiguous']:note='<p>La fuente vincula esta entrada con varias obras o identificaciones. Consultá sus fichas para conocer el detalle.</p>'
     if r['id']=='MON-063':note='<p>La fuente documenta la cubierta conservada de un libro de cuentas.</p>'
     if r['id']=='MON-091':note='<p>La fuente documenta un fragmento de portada con la firma de Montaigne.</p>'
+    if r.get('source_note'):note+='<p>'+escape(r['source_note'])+'</p>'
     source='<p>Fuente que documenta esta entrada en la biblioteca: '+escape(r['source_label'])+'.</p>'
     if r.get('scope_note'):
         source='<p>Fuente de esta entrada: '+escape(r['source_label'])+'.</p><p>'+escape(r['scope_note'])+'</p>'
@@ -356,6 +358,40 @@ def russell_source_pages(root, dist):
         stream.write('/pensadores/russell/libros/*/index.html\n')
 
 
+def hawking_source_pages(root, dist):
+    path=root/'static/pensadores/catalogo-hawking.json'
+    if not path.exists():return
+    data=json.loads(path.read_text())
+    fields=('id','source_number','title','title_source','author','contributors_source','year','material','publication')
+    (dist/'static/pensadores/hawking-ui.json').write_text(json.dumps({'records':[{k:r[k] for k in fields} for r in data['records']]},ensure_ascii=False,separators=(',',':'))+'\n')
+    download='<div class="downloads"><a href="/static/pensadores/catalogo-hawking.json" download>Catálogo y revisión de los 841 objetos · JSON</a><a href="/static/pensadores/fuente-hawking.json.gz" download>Instantánea original de los 841 objetos · JSON comprimido</a></div>'
+    last=(len(data['records'])+99)//100
+    for offset in range(0,len(data['records']),100):
+        number=offset//100+1
+        nav='<nav class="source-pager" aria-label="Páginas de la fuente">'
+        if number>1:nav+=f'<a href="/pensadores/hawking/fuente/{number-1:04}/">Página anterior</a>'
+        nav+=f'<span>Página {number} de {last}</span>'
+        if number<last:nav+=f'<a href="/pensadores/hawking/fuente/{number+1:04}/">Página siguiente</a>'
+        nav+='</nav>'
+        parts=['<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/hawking/">Biblioteca de Hawking</a></p><p class="eyebrow">Fuente de la reconstrucción</p><h1>Los registros del museo</h1><p>'+escape(data['source_credit'])+'</p><p>Transcripción de los datos bibliográficos de la exportación oficial del 9 de abril de 2025, descargada el 15 de diciembre de 2026. Esta página forma parte de nuestro proyecto. Cada entrada enlaza al registro institucional.</p><p>'+escape(data['counting_note'])+'</p>'+download,nav]
+        for r in data['records'][offset:offset+100]:
+            makers='; '.join(r['contributors_source']) or 'No consignado'
+            parts.append(f'<article class="source-record" id="{r["id"]}"><p class="eyebrow">{escape(r["object_number"])} · {escape(r["material"])}</p><h2>{escape(r["title"])}</h2><dl><dt>Título de la ficha del museo</dt><dd>{escape(r["museum_title"])}</dd><dt>Descripción bibliográfica original</dt><dd>{escape(r["title_source"])}</dd><dt>Campo maker original</dt><dd>{escape(makers)}</dd><dt>Tipo original</dt><dd>{escape(r["material_source"])}</dd><dt>Fecha consignada</dt><dd>{escape(r["year"] or "No consignada")}</dd></dl><div class="downloads"><a href="{escape(r["source_url"],quote=True)}" target="_blank" rel="noopener">Ficha en Science Museum Group</a><a href="{record_url("hawking",r["id"])}">Ver ficha en nuestra biblioteca</a></div></article>')
+        parts.extend([nav,'</main>'])
+        target=dist/f'pensadores/hawking/fuente/{number:04}/index.html'
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(layout('Fuente · Biblioteca de Hawking',''.join(parts),extra_head='<link rel="stylesheet" href="/static/pensadores/hayek.css">'))
+    bundles=defaultdict(dict)
+    for r in data['records']:
+        bucket=format(int(r['museum_id'][2:])%16,'x')
+        page=dist/(record_url('hawking',r['id']).lstrip('/')+'index.html')
+        bundles[bucket][r['id']]=page.read_text()
+    target=dist/'static/pensadores/hawking-fichas';target.mkdir(parents=True,exist_ok=True)
+    for bucket,pages in bundles.items():
+        (target/f'{bucket}.json').write_text(json.dumps(pages,ensure_ascii=False,separators=(',',':'))+'\n')
+    with (dist/'.assetsignore').open('a') as f:f.write('/pensadores/hawking/libros/*/index.html\n')
+
+
 def darwin_source_pages(root, dist):
     path = root / 'static/pensadores/catalogo-darwin.json'
     if not path.exists():
@@ -458,5 +494,6 @@ def build(root,dist):
     mises_source_pages(root, dist)
     darwin_source_pages(root, dist)
     russell_source_pages(root, dist)
+    hawking_source_pages(root, dist)
     print(f'Catálogos HTML: {sum(len(c["records"]) for c in collections)} fichas; {len(matches)} obras compartidas')
     return collections,matches

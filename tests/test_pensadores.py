@@ -60,7 +60,7 @@ class ThinkersPortalTests(unittest.TestCase):
             self.assertNotIn('buscalibre',html.lower())
         ui=json.loads((self.output/'static/pensadores/darwin-ui.json').read_text())
         self.assertEqual([r['id'] for r in data['records']],[r['id'] for r in ui['records']])
-        self.assertEqual(['/pensadores/darwin/libros/*/index.html','/pensadores/russell/libros/*/index.html'], (self.output/'.assetsignore').read_text().splitlines())
+        self.assertEqual(['/pensadores/darwin/libros/*/index.html','/pensadores/russell/libros/*/index.html','/pensadores/hawking/libros/*/index.html'], (self.output/'.assetsignore').read_text().splitlines())
         source_pages=list((self.output/'pensadores/darwin/fuente').glob('*/index.html'))
         self.assertEqual(103,len(source_pages))
         self.assertEqual(10298,sum(page.read_text().count('class="source-record"') for page in source_pages))
@@ -92,6 +92,29 @@ class ThinkersPortalTests(unittest.TestCase):
         map_html=(self.output/'pensadores/coincidencias/index.html').read_text()
         self.assertIn('presencia provisional',map_html)
         self.assertIn('no incluye notas de propiedad',map_html)
+
+    def test_hawking_complete_html_sources_and_routes_preserve_all_entries(self):
+        data=json.loads((ROOT/'static/pensadores/catalogo-hawking.json').read_text())
+        sources=list((self.output/'pensadores/hawking/fuente').glob('*/index.html'))
+        self.assertEqual(4,len(sources))
+        self.assertEqual(349,sum(p.read_text().count('class="source-record"') for p in sources))
+        bundles={}
+        paths=list((self.output/'static/pensadores/hawking-fichas').glob('*.json'))
+        self.assertEqual(16,len(paths))
+        for path in paths:bundles.update(json.loads(path.read_text()))
+        ui=json.loads((self.output/'static/pensadores/hawking-ui.json').read_text())
+        self.assertEqual([r['id'] for r in data['records']],[r['id'] for r in ui['records']])
+        self.assertEqual(349,len(bundles))
+        for r in data['records']:
+            html=(self.output/f'pensadores/hawking/libros/{r["id"]}/index.html').read_text()
+            self.assertEqual(html,bundles[r['id']])
+            self.assertIn(r['source_url'],html)
+            self.assertNotIn('buscalibre',html.lower())
+        readable=(self.output/'pensadores/hawking/catalogo/index.html').read_text()
+        self.assertEqual(349,readable.count('class="readable-entry"'))
+        home=(self.output/'pensadores/hawking/index.html').read_text()
+        self.assertIn('id="material-filter"',home)
+        self.assertIn('841',home)
 
     def test_personal_library_entry_points(self):
         for name in ('index.html','salas.html','biblioteca_3d.html','estadisticas.html'):

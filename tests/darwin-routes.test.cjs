@@ -8,6 +8,7 @@ function assets(pages){
   const requests=[];
   return {requests,fetch:async request=>{
     const path=new URL(request.url).pathname; requests.push(path);
+    if(/^\/static\/pensadores\/hawking-fichas\/[0-9a-f]\.json$/.test(path))return Response.json(pages);
     if(path==='/static/pensadores/darwin-fichas/ab.json')return Response.json(pages);
     if(path==='/static/pensadores/darwin-fichas/bhl.json')return Response.json(pages);
     if(path==='/static/pensadores/russell-fichas/0001.json')return Response.json(pages);
@@ -62,5 +63,23 @@ test('Russell canonical URLs, HEAD and absent records keep their expected behavi
   const head=await worker.fetch(new Request(`${origin}/pensadores/russell/libros/${id}/`,{method:'HEAD'}),env);
   assert.equal(head.status,200);assert.equal(await head.text(),'');
   const missing=await worker.fetch(new Request(`${origin}/pensadores/russell/libros/RUS-999-R0002/`),env);
+  assert.equal(missing.status,404);
+});
+
+test('Hawking individual HTML pages support every bucket, canonical URLs, HEAD and absent IDs',async()=>{
+  const worker=(await loaded).default;
+  for(let n=0;n<16;n++){
+    const uid=8863376+n,id=`HAW-co${uid}`,html='<h1>Fuente histórica</h1>';
+    const ASSETS=assets({[id]:html}),env={ASSETS};
+    const url=`${origin}/pensadores/hawking/libros/${id}/`;
+    const response=await worker.fetch(new Request(url),env);
+    assert.equal(response.status,200);assert.equal(await response.text(),html);
+    assert.equal(ASSETS.requests[0],`/static/pensadores/hawking-fichas/${(uid%16).toString(16)}.json`);
+    const head=await worker.fetch(new Request(url,{method:'HEAD'}),env);
+    assert.equal(head.status,200);assert.equal(await head.text(),'');
+    const canonical=await worker.fetch(new Request(url+'index.html'),env);
+    assert.equal(canonical.status,301);assert.equal(canonical.headers.get('location'),url);
+  }
+  const missing=await worker.fetch(new Request(`${origin}/pensadores/hawking/libros/HAW-co999999/`),{ASSETS:assets({})});
   assert.equal(missing.status,404);
 });

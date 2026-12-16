@@ -10,13 +10,14 @@
     const { records } = await response.json();
     const search = $('q');
     const order = $('order');
+    const material = $('material-filter');
     const perPage = 40;
     const covers = ['#4e5840', '#604834', '#334b55', '#704f3b', '#4c3c3a'];
     const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const entries = records.map(record => ({
       ...record,
       searchText: normalize([
-        record.title, record.title_source, record.author, record.subject, ...(record.contributors_source ?? []),
+        record.title, record.title_source, record.author, record.subject, record.material, ...(record.contributors_source ?? []),
       ].join(' ')),
     }));
     let view = 'shelves';
@@ -55,7 +56,7 @@
 
     function filtered() {
       const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
-      const found = entries.filter(entry => words.every(word => entry.searchText.includes(word)));
+      const found = entries.filter(entry => (!material || !material.value || entry.material === material.value) && words.every(word => entry.searchText.includes(word)));
       if (order.value === 'author') {
         found.sort((a, b) => a.author.localeCompare(b.author, 'es') || a.source_number - b.source_number);
       }
@@ -111,6 +112,12 @@
 
     search.addEventListener('input', resetPage);
     order.addEventListener('change', resetPage);
+    if (material) {
+      for (const value of [...new Set(entries.map(r=>r.material).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'))) {
+        const option=element('option','',value);option.value=value;material.append(option);
+      }
+      material.addEventListener('change', resetPage);
+    }
     $('shelf-view').addEventListener('click', () => { view = 'shelves'; render(); });
     $('catalog-view').addEventListener('click', () => { view = 'catalog'; render(); });
     for (const [id, step] of [['prev', -1], ['next', 1]]) {

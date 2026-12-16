@@ -4,20 +4,21 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
-      // Serve every Darwin and Russell record as HTML, without client JS.
+      // Serve bundled catalogue records as HTML, without client JS.
       // Bundles preserve the generated pages while keeping the deployment
       // within the existing static-file allowance as the catalog grows.
       const darwin = url.pathname.match(/^\/pensadores\/darwin\/libros\/(DAR-(?:DO-[a-f0-9]{16}(?:-[2-9]\d*)?|BHL-\d+))(?:\/|\/index\.html)?$/);
       const russell = url.pathname.match(/^\/pensadores\/russell\/libros\/(RUS-\d+-R(\d{4,}))(?:\/|\/index\.html)?$/);
-      if ((darwin || russell) && (request.method === "GET" || request.method === "HEAD")) {
-        const ident = (darwin || russell)[1];
-        const collection = darwin ? "darwin" : "russell";
+      const hawking = url.pathname.match(/^\/pensadores\/hawking\/libros\/(HAW-co(\d+))(?:\/|\/index\.html)?$/);
+      if ((darwin || russell || hawking) && (request.method === "GET" || request.method === "HEAD")) {
+        const ident = (darwin || russell || hawking)[1];
+        const collection = darwin ? "darwin" : russell ? "russell" : "hawking";
         const canonical = `/pensadores/${collection}/libros/${ident}/`;
         if (url.pathname !== canonical) {
           url.pathname = canonical;
           return new Response(null,{status:301,headers:{Location:url.href}});
         }
-        const bucket = darwin ? (ident.startsWith("DAR-DO-") ? ident.slice(7,9) : "bhl") : String(Math.floor((Number(russell[2])-2)/100)+1).padStart(4,"0");
+        const bucket = darwin ? (ident.startsWith("DAR-DO-") ? ident.slice(7,9) : "bhl") : russell ? String(Math.floor((Number(russell[2])-2)/100)+1).padStart(4,"0") : (Number(hawking[2])%16).toString(16);
         const bundleUrl = new URL(`/static/pensadores/${collection}-fichas/${bucket}.json`,url.origin);
         const bundle = await env.ASSETS.fetch(new Request(bundleUrl));
         if (bundle.ok) {
