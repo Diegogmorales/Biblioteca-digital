@@ -59,8 +59,9 @@ def normalize_records(slug,data):
             'matching_eligible':raw.get('matching_eligible',True),
             'scope_note':data.get('scope_note',''),
             'source_note':raw.get('source_note',''),
+            **({'source_links':raw['source_links']} if raw.get('source_links') else {}),
             'url':record_url(slug,raw['id']),
-            'source_label':'ATSS · ILIESI–CNR' if 'identifications' in raw else data.get('source_short','MONLOE · Universidad de Tours') if slug=='montaigne' else data.get('source_short','Catálogo de la fuente')})
+            'source_label':raw.get('source_label') or ('ATSS · ILIESI–CNR' if 'identifications' in raw else data.get('source_short','MONLOE · Universidad de Tours') if slug=='montaigne' else data.get('source_short','Catálogo de la fuente'))})
     return records
 
 
@@ -152,6 +153,7 @@ def layout(title,body,extra_head='',scripts=''):
 
 def detail_page(r,collection,matches,collections):
     links=''.join(f'<a href="{escape(v["source_url"],quote=True)}" target="_blank" rel="noopener">{escape(r["source_label"])}{": "+escape(v["title"]) if len(r["variants"])>1 else ""}</a>' for v in r['variants'])
+    links+=''.join(f'<a href="{escape(link["url"],quote=True)}" target="_blank" rel="noopener">{escape(link["label"])}</a>' for link in r.get('source_links', []))
     note=''
     if r['ambiguous']:note='<p>La fuente vincula esta entrada con varias obras o identificaciones. Consultá sus fichas para conocer el detalle.</p>'
     if r['id']=='MON-063':note='<p>La fuente documenta la cubierta conservada de un libro de cuentas.</p>'

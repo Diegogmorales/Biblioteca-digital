@@ -622,6 +622,62 @@
     "availability_source": "https://www.buscalibre.com.ar/libro-endless-universe/9780753824429/p/3617463",
     "availability_checked_at": "2026-12-15"
   }
+],keats:[
+  {
+    "id": "paraiso",
+    "title": "El paraíso perdido",
+    "author": "John Milton",
+    "records": [
+      "KEA-E-001"
+    ],
+    "query": "Milton El paraíso perdido",
+    "topic": "Poesía",
+    "source": "https://cds.library.nd.edu/projects/project-keats-paradise-lost"
+  },
+  {
+    "id": "metamorfosis",
+    "title": "Metamorfosis",
+    "author": "Ovidio",
+    "records": [
+      "KEA-C-027"
+    ],
+    "query": "Ovidio Metamorfosis",
+    "topic": "Clásicos",
+    "source": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556"
+  },
+  {
+    "id": "infierno",
+    "title": "Infierno",
+    "author": "Dante Alighieri",
+    "records": [
+      "KEA-C-008"
+    ],
+    "query": "Dante Alighieri Divina comedia Infierno",
+    "topic": "Poesía",
+    "source": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556"
+  },
+  {
+    "id": "melancolia",
+    "title": "Anatomía de la melancolía",
+    "author": "Robert Burton",
+    "records": [
+      "KEA-C-010"
+    ],
+    "query": "Robert Burton Anatomía de la melancolía",
+    "topic": "Ensayo",
+    "source": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556"
+  },
+  {
+    "id": "celestina",
+    "title": "La Celestina",
+    "author": "Fernando de Rojas",
+    "records": [
+      "KEA-H-001"
+    ],
+    "query": "Fernando de Rojas La Celestina",
+    "topic": "Literatura",
+    "source": "https://id.lib.harvard.edu/aleph/003682276/catalog"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');

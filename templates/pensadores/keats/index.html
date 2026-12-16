@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e35">
+  <meta name="description" content="Recorré los libros documentados de John Keats, con fichas históricas, ejemplares anotados y una selección de obras para leer hoy.">
+  <title>La biblioteca de Keats · Un rincón del universo</title>
+  <link rel="stylesheet" href="/static/pensadores/coleccion.css">
+  <link rel="stylesheet" href="/static/pensadores/lecturas.css">
+  <link rel="stylesheet" href="/static/pensadores/coincidencias.css">
+  <link rel="stylesheet" href="/static/pensadores/catalogo-estantes.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/pensadores/">Un rincón del universo<small>BIBLIOTECAS DE PENSADORES</small></a>
+    <nav class="collection-nav" aria-label="Navegación de la colección">
+      <a href="/pensadores/">Todas las bibliotecas</a>
+      <a href="/pensadores/coincidencias/">Coincidencias</a>
+      <a href="#fuentes">Fuentes y alcance</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Bibliotecas de pensadores · 1795–1821</p>
+    <h1>La biblioteca<br>de <em>Keats.</em></h1>
+    <p class="intro">De las <em>Metamorfosis</em> de Ovidio al <em>Paraíso perdido</em> que Keats anotó. Recorré los libros que dejó entre sus amigos y los ejemplares que hoy podemos identificar.</p>
+    <nav class="collection-actions" aria-label="Explorar la biblioteca">
+      <a href="#leer-hoy">Obras para leer hoy</a>
+      <a href="#explorar">Explorar el catálogo</a>
+    </nav>
+    <div class="hero-bottom">
+      <div class="hero-stat"><strong>93</strong><span>entradas documentadas</span></div>
+      <div class="hero-date">Lista histórica y ejemplares identificados<br><strong>Morgan Library · Houghton Library · Keats House</strong></div>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <section class="reading-section" id="leer-hoy" aria-labelledby="reading-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">De la biblioteca de Keats</p>
+        <h2 id="reading-title">De sus estantes<br>a los tuyos.</h2>
+      </div>
+      <p>Cinco obras vinculadas a los estantes de Keats. Buscá una edición o traducción actual para sumar a tus estantes.</p>
+    </div>
+    <div class="reading-grid" data-reading-selection="keats"></div>
+    <noscript><p class="reading-noscript">Activá JavaScript para ver esta selección o <a href="#explorar">recorré el catálogo</a>.</p></noscript>
+    <p class="reading-footnote">Los enlaces abren búsquedas en BuscaLibre. Consultá el contenido, el idioma y la disponibilidad de cada edición en la tienda. Son enlaces de afiliado y pueden generar una comisión para este proyecto.</p>
+  </section>
+
+  <section id="explorar" class="complete-catalog" aria-labelledby="catalog-title">
+    <div class="section-head">
+      <h2 id="catalog-title">Catálogo documentado</h2>
+      <button class="random" id="random" type="button" data-js-control hidden>Descubrir un libro</button>
+    </div>
+    <p class="catalog-html-link"><a href="/pensadores/keats/catalogo/">Ver el listado en HTML</a></p>
+    <!-- COINCIDENCE_SUMMARY -->
+    <div data-js-control hidden>
+      <div class="controls">
+        <label class="search"><span class="sr">Buscar por título o autor</span><input id="q" type="search" placeholder="Buscá un autor o un título…" autocomplete="off"></label>
+        <label><span class="sr">Ordenar entradas</span>
+          <select id="order" aria-label="Ordenar entradas">
+            <option value="inventory">Orden del catálogo</option>
+            <option value="author">Autor A–Z</option>
+            <option value="title">Título A–Z</option>
+            <option value="year">Año de edición</option>
+          </select>
+        </label>
+      </div>
+      <div class="tools">
+        <p class="results" id="results" aria-live="polite"></p>
+        <div class="switch" role="group" aria-label="Modo de visualización">
+          <button id="shelf-view" type="button" aria-pressed="true">Estantes</button>
+          <button id="catalog-view" type="button" aria-pressed="false">Catálogo</button>
+        </div>
+      </div>
+    </div>
+    <div id="books" data-collection="keats"><!-- CATALOG_HTML --></div>
+    <p class="caption" id="cover-caption" hidden>Las encuadernaciones y la disposición de los estantes son ilustrativas.</p>
+    <nav data-js-control hidden class="pagination" aria-label="Páginas del catálogo">
+      <button id="prev" type="button">Anterior</button>
+      <span id="page"></span>
+      <button id="next" type="button">Siguiente</button>
+    </nav>
+  </section>
+
+  <section class="document" id="fuentes" aria-labelledby="fuentes-title">
+    <div>
+      <h2 id="fuentes-title">Fuentes y alcance</h2>
+      <p>Antes de partir a Italia en 1820, John Keats dejó una instrucción para sus amigos: quería que se repartieran su baúl de libros. Charles Armitage Brown registró los libros y documentó préstamos y regalos. El manuscrito, habitualmente fechado en julio de 1821, se conserva en la Morgan Library.</p>
+      <p>La reconstrucción conserva las 76 entradas bibliográficas del apéndice III de Sidney Colvin (1917), que atribuyó la lista a Richard Woodhouse. La Morgan atribuye el manuscrito a Brown. Su transcripción de la primera página documenta también <em>The Cenci</em> y <em>Titles of Honour</em>. Se añaden quince fichas de ejemplares documentados. Cinco ejemplares de Houghton quedan enlazados a las entradas históricas correspondientes, contando el ejemplar de Selden.</p>
+      <p>Las referencias corresponden a renglones y obras documentados. Algunas reúnen varios volúmenes, otras registran ejemplares incompletos y otras dejan abierta la identidad de la edición. La lista reúne libros propios y de procedencia diversa. La presencia de un título en ella acredita su vínculo documental con Keats. Su condición de propietario se indica cuando la fuente permite establecerla.</p>
+      <p>Dos entradas de Bacon y dos de Ovidio conservan sus formatos o descripciones por separado. La <em>Celestina</em> y <em>Guzmán de Alfarache</em> tienen fichas propias y comparten una encuadernación. El ejemplar anotado del <em>Paraíso perdido</em> pone al alcance las marcas de lectura de Keats.</p>
+    </div>
+    <div>
+      <h3>Consultar y descargar</h3>
+      <div class="downloads">
+        <a href="https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1" target="_blank" rel="noopener">El manuscrito de Brown · Morgan</a>
+        <a href="https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556" target="_blank" rel="noopener">El apéndice III de Colvin · 1917</a>
+        <a href="https://library.harvard.edu/collections/keats-family-books" target="_blank" rel="noopener">Libros de Keats · Houghton Library</a>
+        <a href="https://cds.library.nd.edu/projects/project-keats-paradise-lost" target="_blank" rel="noopener">El ejemplar anotado de Milton · Notre Dame</a>
+        <a href="/static/pensadores/catalogo-keats.csv" download>Catálogo en CSV</a>
+        <a href="/static/pensadores/catalogo-keats.json" download>Catálogo en JSON</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Un proyecto de Diego Morales Rosillo</p>
+    <a href="/pensadores/">Todas las bibliotecas</a>
+  </div>
+</footer>
+<!-- COINCIDENCES_DATA -->
+<script src="/static/pensadores/lecturas.js" defer></script>
+<script src="/static/pensadores/catalogo-estantes.js" defer></script>
+</body>
+</html>

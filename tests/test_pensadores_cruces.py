@@ -24,7 +24,7 @@ class MatchingTests(unittest.TestCase):
             'de-la-naturaleza':['adam-smith','borges','kant','montaigne','newton','nietzsche'],
             'dialogos-religion-natural':['adam-smith','kant'],
             'historia-sociedad-civil':['adam-smith','hayek','kant'],
-            'ensayos-bacon':['borges','hayek','newton','spinoza'],
+            'ensayos-bacon':['borges','hayek','keats','newton','spinoza'],
             'mundo-voluntad-representacion':['borges','nietzsche'],
             'riqueza-de-las-naciones':['hayek','mises'],
             'ensayo-principio-poblacion':['darwin','hayek','mises'],
@@ -33,6 +33,12 @@ class MatchingTests(unittest.TestCase):
             'principios-filosofia-descartes':['kant','newton','russell'],
             'ensayo-entendimiento-locke':['adam-smith','darwin','newton','russell'],
             'de-officiis-ciceron':['adam-smith','newton'],
+            'metamorfosis-ovidio':['borges','keats','newton'],
+            'paraiso-perdido-milton':['adam-smith','darwin','keats'],
+            'siglo-luis-xiv-voltaire':['adam-smith','keats'],
+            'anatomia-melancolia-burton':['keats','russell'],
+            'jerusalen-liberada-tasso':['darwin','keats','russell'],
+            'revoluciones-romanas-vertot':['keats','newton'],
         }
         self.assertEqual(set(expected_libraries),{w['id'] for w in reviewed})
         for work in reviewed:

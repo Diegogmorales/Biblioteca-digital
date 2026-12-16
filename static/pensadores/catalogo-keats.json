@@ -1,0 +1,1716 @@
+{
+  "collection": "Biblioteca de John Keats",
+  "short_name": "John Keats",
+  "source": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+  "source_short": "Fuentes de la reconstrucción",
+  "records": [
+    {
+      "id": "KEA-C-001",
+      "source_number": 1,
+      "title": "Poems",
+      "author": "William Wordsworth",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 556–557",
+      "source_note": "En la transcripción de Colvin: «Wordsworth’s Poems». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Wordsworth’s Poems",
+      "publication": "Formato: 8vo · Volúmenes consignados: 2",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-002",
+      "source_number": 2,
+      "title": "Jerusalem Delivered",
+      "author": "Torquato Tasso",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 556–557",
+      "source_note": "En la transcripción de Colvin: «Fairfax’s Tasso». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Fairfax’s Tasso",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-003",
+      "source_number": 3,
+      "title": "Sonnets and Odes",
+      "author": "Francesco Petrarca",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 556–557",
+      "source_note": "En la transcripción de Colvin: «Petrarch’s Sonnets and Odes». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Petrarch’s Sonnets and Odes",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-004",
+      "source_number": 4,
+      "title": "The Principles of Human Action",
+      "author": "William Hazlitt",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 556–557",
+      "source_note": "En la transcripción de Colvin: «Hazlitt’s Principles of Human action». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Hazlitt’s Principles of Human action",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-005",
+      "source_number": 5,
+      "title": "Poems",
+      "author": "Michael Drayton",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 556–557",
+      "source_note": "En la transcripción de Colvin: «Drayton’s Poems (Edn. Jno. Smethwick)». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Drayton’s Poems (Edn. Jno. Smethwick)",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-006",
+      "source_number": 6,
+      "title": "Poems",
+      "author": "Geoffrey Chaucer",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 556–557",
+      "source_note": "En la transcripción de Colvin: «Chaucer’s Poems». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Chaucer’s Poems",
+      "publication": "Formato: 12mo · Volúmenes consignados: 7",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-007",
+      "source_number": 7,
+      "title": "The Descent of Liberty",
+      "author": "Leigh Hunt",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Hunt’s Descent of Liberty». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Hunt’s Descent of Liberty",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-008",
+      "source_number": 8,
+      "title": "Inferno",
+      "author": "Dante Alighieri",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Dante’s Inferno by Carey». La lista reunió libros propios y de procedencia diversa. La lista dice «Carey» para la traducción de Henry Francis Cary.",
+      "title_source": "Dante’s Inferno by Carey",
+      "publication": "Formato: 8vo · Volúmenes consignados: 2 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-009",
+      "source_number": 9,
+      "title": "Poems",
+      "author": "Robert Herrick",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Herrick’s Poems». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Herrick’s Poems",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-010",
+      "source_number": 10,
+      "title": "The Anatomy of Melancholy",
+      "author": "Robert Burton",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Burton’s Anat. of Melancholy». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Burton’s Anat. of Melancholy",
+      "publication": "Formato: 8vo · Volúmenes consignados: 2 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-011",
+      "source_number": 11,
+      "title": "The History of the Year",
+      "author": "John Aikin",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Aikin’s History of the year». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Aikin’s History of the year",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-M-001",
+      "source_number": 12,
+      "title": "The Cenci",
+      "author": "Percy Bysshe Shelley",
+      "source_url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1",
+      "source_label": "Morgan Library & Museum",
+      "source_reference": "MA 215.55 · p. 1",
+      "source_note": "Figura en el manuscrito de Charles Armitage Brown. Está ausente de la transcripción publicada por Colvin.",
+      "title_source": "Shelley’s Cenci",
+      "material": "Lista de 1821"
+    },
+    {
+      "id": "KEA-C-012",
+      "source_number": 13,
+      "title": "Archaeologia Graeca",
+      "author": "John Potter",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Potter’s Grecian Antiqs». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Potter’s Grecian Antiqs",
+      "publication": "Formato: 8vo · Volúmenes consignados: 2",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-013",
+      "source_number": 14,
+      "title": "Roman Antiquities",
+      "author": "Alexander Adam",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Adam’s Roman L». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Adam’s Roman L",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-014",
+      "source_number": 15,
+      "title": "Celtic Researches",
+      "author": "Edward Davies",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Davies’ Celtic Researches». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Davies’ Celtic Researches",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-015",
+      "source_number": 16,
+      "title": "Xenophon, traducción de Edward Spelman",
+      "author": "Jenofonte",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Spelman’s Xenophon». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Spelman’s Xenophon",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-016",
+      "source_number": 17,
+      "title": "Histoire des révolutions arrivées dans le gouvernement de la République romaine",
+      "author": "René Aubert de Vertot",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Vertot’s Roman Revolutions (F)». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Vertot’s Roman Revolutions (F)",
+      "publication": "Formato: 8vo · Volúmenes consignados: 3 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-017",
+      "source_number": 18,
+      "title": "Letters",
+      "author": "Rachel Russell",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Lady Russell’s Letters». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Lady Russell’s Letters",
+      "publication": "Formato: 12mo · Volúmenes consignados: 2",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-018",
+      "source_number": 19,
+      "title": "Essays, or Counsels, Civil and Moral",
+      "author": "Francis Bacon",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Bacon’s Essays». La lista reunió libros propios y de procedencia diversa. El inventario consigna otra entrada de la misma obra. Se conservan por separado.",
+      "title_source": "Bacon’s Essays",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-019",
+      "source_number": 20,
+      "title": "Occasional Reflections upon Several Subjects",
+      "author": "Robert Boyle",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Boyle’s Reflections». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Boyle’s Reflections",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-020",
+      "source_number": 21,
+      "title": "Essays",
+      "author": "Abraham Cowley",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Cowley’s Essays». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Cowley’s Essays",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-021",
+      "source_number": 22,
+      "title": "Of the Conduct of the Understanding",
+      "author": "John Locke",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Locke’s Conduct». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Locke’s Conduct",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-022",
+      "source_number": 23,
+      "title": "Essays",
+      "author": "Edward Hyde, conde de Clarendon",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Clarendon’s Essays». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Clarendon’s Essays",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-023",
+      "source_number": 24,
+      "title": "Essays, or Counsels, Civil and Moral",
+      "author": "Francis Bacon",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Bacon’s Essays». La lista reunió libros propios y de procedencia diversa. El inventario consigna otra entrada de la misma obra. Se conservan por separado.",
+      "title_source": "Bacon’s Essays",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-024",
+      "source_number": 25,
+      "title": "French Prayer Book",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «French Prayer Book». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "French Prayer Book",
+      "publication": "Formato: 18mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-025",
+      "source_number": 26,
+      "title": "Moriae encomium",
+      "author": "Erasmo de Róterdam",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Erasmus’ Moriae Encomium». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Erasmus’ Moriae Encomium",
+      "publication": "Formato: 36mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-026",
+      "source_number": 27,
+      "title": "Rabelais, edición en francés",
+      "author": "François Rabelais",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «French Rabelais». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "French Rabelais",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-027",
+      "source_number": 28,
+      "title": "Metamorphoses",
+      "author": "Ovidio",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Ovid’s Metamorphoses». La lista reunió libros propios y de procedencia diversa. El inventario consigna otra entrada de la misma obra. Se conservan por separado.",
+      "title_source": "Ovid’s Metamorphoses",
+      "publication": "Formato: 18mo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-028",
+      "source_number": 29,
+      "title": "Ariosto, edición de Boschini",
+      "author": "Ludovico Ariosto",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Ariosto da Boschino». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Ariosto da Boschino",
+      "publication": "Formato: 18mo · Volúmenes consignados: 6",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-029",
+      "source_number": 30,
+      "title": "Poems by S. T. Coleridge, Second Edition, to which are added Poems by Charles Lamb and Charles Lloyd",
+      "author": "Samuel Taylor Coleridge; Charles Lamb; Charles Lloyd",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Coleridge, Lamb and Lloyd». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Coleridge, Lamb and Lloyd",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-030",
+      "source_number": 31,
+      "title": "Prayer Book",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Prayer Book». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Prayer Book",
+      "publication": "Formato: folio · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-031",
+      "source_number": 32,
+      "title": "Southwell’s Bible",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Southwell’s Bible». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Southwell’s Bible",
+      "publication": "Formato: folio · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-032",
+      "source_number": 33,
+      "title": "Chaucer (black Letter)",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Chaucer (black Letter)». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Chaucer (black Letter)",
+      "publication": "Formato: folio · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-033",
+      "source_number": 34,
+      "title": "Roman History",
+      "author": "Tito Livio",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Levy’s Roman History (1686)». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Levy’s Roman History (1686)",
+      "publication": "Formato: folio · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "1686",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-M-002",
+      "source_number": 35,
+      "title": "Titles of Honour",
+      "author": "John Selden",
+      "source_url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1",
+      "source_label": "Morgan Library & Museum",
+      "source_reference": "MA 215.55 · p. 1",
+      "source_note": "La entrada figura en el manuscrito publicado por la Morgan. Houghton conserva un ejemplar identificado como suyo.",
+      "title_source": "Selden’s Titles of Honour",
+      "material": "Lista de 1821",
+      "source_links": [
+        {
+          "label": "Ejemplar conservado · HOLLIS",
+          "url": "https://id.lib.harvard.edu/aleph/006931929/catalog"
+        }
+      ]
+    },
+    {
+      "id": "KEA-C-034",
+      "source_number": 36,
+      "title": "Auctores Mythographi Latini",
+      "author": "Varios autores",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Auctores Mythographi Latini». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Auctores Mythographi Latini",
+      "publication": "Formato: 4to · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-035",
+      "source_number": 37,
+      "title": "Le Siècle de Louis XIV",
+      "author": "Voltaire",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Siècle de Louis XIV (Voltaire)». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Siècle de Louis XIV (Voltaire)",
+      "publication": "Formato: 12mo · Volúmenes consignados: 5",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-036",
+      "source_number": 38,
+      "title": "The History of the World",
+      "author": "Walter Raleigh",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Raleigh’s Hist. of the World». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Raleigh’s Hist. of the World",
+      "publication": "Formato: folio · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-037",
+      "source_number": 39,
+      "title": "The Rogue, or, The Life of Guzman de Alfarache",
+      "author": "Mateo Alemán",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Guzman d’Alfarache». La lista reunió libros propios y de procedencia diversa. Houghton conserva su ejemplar encuadernado junto con La Celestina.",
+      "title_source": "Guzman d’Alfarache",
+      "publication": "Formato: folio · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        },
+        {
+          "label": "Ejemplar conservado · HOLLIS",
+          "url": "https://id.lib.harvard.edu/aleph/003964722/catalog"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-038",
+      "source_number": 40,
+      "title": "Les Œuvres",
+      "author": "Ambrosio de Milán",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Les Oeuvres d’Amboise». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Les Oeuvres d’Amboise",
+      "publication": "Formato: folio · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-039",
+      "source_number": 41,
+      "title": "Orationes",
+      "author": "Cicerón",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Ciceronis Orationes». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Ciceronis Orationes",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-040",
+      "source_number": 42,
+      "title": "Bibliotheca Classica",
+      "author": "John Lemprière",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Lemprière’s Class. Dict.». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Lemprière’s Class. Dict.",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-041",
+      "source_number": 43,
+      "title": "An Atlas",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «An Atlas». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "An Atlas",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Manuscrito de Charles Brown · p. 1",
+          "url": "https://www.themorgan.org/exhibitions/online/keats/list-john-keats-books-p1"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-042",
+      "source_number": 44,
+      "title": "Teatro de Jonson, Beaumont y Fletcher",
+      "author": "Ben Jonson; Francis Beaumont; John Fletcher",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Ben Johnson & Beaumont & Fletcher». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Ben Johnson & Beaumont & Fletcher",
+      "publication": "Formato: 8vo · Volúmenes consignados: 4",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-043",
+      "source_number": 45,
+      "title": "Rime",
+      "author": "Francesco Petrarca",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Rime di Petrarcha». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Rime di Petrarcha",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-044",
+      "source_number": 46,
+      "title": "Ainsworth’s Dictionary",
+      "author": "Robert Ainsworth",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Ainsworth’s Dict.». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Ainsworth’s Dict.",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-045",
+      "source_number": 47,
+      "title": "Shakspeare’s Genius Justified",
+      "author": "Zacharia Jackson",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Z. Jackson’s Illus. of Shakespeare». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Z. Jackson’s Illus. of Shakespeare",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Ejemplar conservado · HOLLIS",
+          "url": "https://id.lib.harvard.edu/aleph/005446197/catalog"
+        }
+      ],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-046",
+      "source_number": 48,
+      "title": "Carew, Suckling, Prior, Congreve, Black-more, Fenton, Granville and Malden",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Carew, Suckling, Prior, Congreve, Black-more, Fenton, Granville and Malden». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Carew, Suckling, Prior, Congreve, Black-more, Fenton, Granville and Malden",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-047",
+      "source_number": 49,
+      "title": "Metamorphoses",
+      "author": "Ovidio",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Ovidii Metamorphoseon». La lista reunió libros propios y de procedencia diversa. El inventario consigna otra entrada de la misma obra. Se conservan por separado.",
+      "title_source": "Ovidii Metamorphoseon",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-048",
+      "source_number": 50,
+      "title": "Bailey’s Dictionary",
+      "author": "Nathan Bailey",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Bailey’s Dictionary». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Bailey’s Dictionary",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-049",
+      "source_number": 51,
+      "title": "Juvenilia",
+      "author": "Leigh Hunt",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Hunt’s Juvenilia». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Hunt’s Juvenilia",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-050",
+      "source_number": 52,
+      "title": "Fencing Familiarized",
+      "author": "Desconocido",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 557",
+      "source_note": "En la transcripción de Colvin: «Fencing familiarized». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Fencing familiarized",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-051",
+      "source_number": 53,
+      "title": "Aminta",
+      "author": "Torquato Tasso",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Aminta di Tasso». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Aminta di Tasso",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-052",
+      "source_number": 54,
+      "title": "The Anatomy of Melancholy, compendio",
+      "author": "Robert Burton",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Burton (abridged)». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Burton (abridged)",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-053",
+      "source_number": 55,
+      "title": "Poetae minores Graeci",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Poetae minores Graeci». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Poetae minores Graeci",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-054",
+      "source_number": 56,
+      "title": "Greek Grammar",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Greek Grammar». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Greek Grammar",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-055",
+      "source_number": 57,
+      "title": "Comoediae",
+      "author": "Terencio",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Terentii Comedia». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Terentii Comedia",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-056",
+      "source_number": 58,
+      "title": "Works",
+      "author": "William Beveridge",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Bishop Beveridge’s Works». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Bishop Beveridge’s Works",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-057",
+      "source_number": 59,
+      "title": "Old Plays (5th Vol. with Reynolds)",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Old Plays (5th Vol. with Reynolds)». La lista reunió libros propios y de procedencia diversa. La transcripción deja constancia de un tomo prestado, perdido o dañado, según la referencia de esta entrada.",
+      "title_source": "Old Plays (5th Vol. with Reynolds)",
+      "publication": "Formato: 8vo · Volúmenes consignados: 6",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-058",
+      "source_number": 60,
+      "title": "Bible",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Bible». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Bible",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-059",
+      "source_number": 61,
+      "title": "Conducteur à Paris",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Conducteur à Paris». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Conducteur à Paris",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-060",
+      "source_number": 62,
+      "title": "Opera",
+      "author": "Horacio",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Horatii Opera». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Horatii Opera",
+      "publication": "Formato: 12mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-061",
+      "source_number": 63,
+      "title": "Poems",
+      "author": "Robert Burns",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Burns’s Poems». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Burns’s Poems",
+      "publication": "Formato: 18mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-062",
+      "source_number": 64,
+      "title": "The Lusiad",
+      "author": "Luís de Camões",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Mickle’s Lusiad». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Mickle’s Lusiad",
+      "publication": "Formato: 18mo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-063",
+      "source_number": 65,
+      "title": "Palmerín of England",
+      "author": "Francisco de Moraes",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Palmerin of England». La lista reunió libros propios y de procedencia diversa. La biblioteca de Harvard conserva el ejemplar en cuatro volúmenes.",
+      "title_source": "Palmerin of England",
+      "publication": "Formato: 8vo · Volúmenes consignados: 4 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Ejemplar conservado · HOLLIS",
+          "url": "https://id.lib.harvard.edu/aleph/003443869/catalog"
+        }
+      ],
+      "copies": [
+        {
+          "kind": "Ejemplar digitalizado",
+          "volume": "",
+          "institution": "Houghton Library",
+          "url": "https://nrs.harvard.edu/urn-3:FHCL.HOUGH:3426621"
+        }
+      ]
+    },
+    {
+      "id": "KEA-C-064",
+      "source_number": 66,
+      "title": "Vocabulaire Italien Franc",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Vocabulaire Italien Franc». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Vocabulaire Italien Franc",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-065",
+      "source_number": 67,
+      "title": "Pantheon",
+      "author": "Edward Baldwin [seudónimo de William Godwin]",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Baldwin’s Pantheon». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Baldwin’s Pantheon",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-066",
+      "source_number": 68,
+      "title": "Œuvres",
+      "author": "Molière",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Oeuvres de Molière». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Oeuvres de Molière",
+      "publication": "Formato: 12mo · Volúmenes consignados: 6",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-067",
+      "source_number": 69,
+      "title": "Dictionnaire philosophique",
+      "author": "Voltaire",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Dict. Phil. de Voltaire». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Dict. Phil. de Voltaire",
+      "publication": "Formato: 12mo · Volúmenes consignados: 14",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-068",
+      "source_number": 70,
+      "title": "Essai sur les mœurs",
+      "author": "Voltaire",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Essai sur les Moeurs de do.». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Essai sur les Moeurs de do.",
+      "publication": "Formato: 12mo · Volúmenes consignados: 8",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-069",
+      "source_number": 71,
+      "title": "Julie, ou la Nouvelle Héloïse",
+      "author": "Jean-Jacques Rousseau",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Nouv. Héloise (Rousseau)». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Nouv. Héloise (Rousseau)",
+      "publication": "Formato: 12mo · Volúmenes consignados: 4",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-070",
+      "source_number": 72,
+      "title": "Émile, ou De l’éducation",
+      "author": "Jean-Jacques Rousseau",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Emile (Rousseau)». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Emile (Rousseau)",
+      "publication": "Formato: 12mo · Volúmenes consignados: 3",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-071",
+      "source_number": 73,
+      "title": "Description des Antiques",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Description des Antiques». La lista reunió libros propios y de procedencia diversa.",
+      "title_source": "Description des Antiques",
+      "publication": "Formato: 8vo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-072",
+      "source_number": 74,
+      "title": "The Spectator",
+      "author": "Joseph Addison; Richard Steele",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Spectator (1st lost)». La lista reunió libros propios y de procedencia diversa. La transcripción deja constancia de un tomo prestado, perdido o dañado, según la referencia de esta entrada.",
+      "title_source": "Spectator (1st lost)",
+      "publication": "Formato: 8vo · Volúmenes consignados: 7 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-073",
+      "source_number": 75,
+      "title": "The Dramatic Works of William Shakspeare",
+      "author": "William Shakespeare",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Shakespeare (6th lost)». La lista reunió libros propios y de procedencia diversa. La transcripción deja constancia de un tomo prestado, perdido o dañado, según la referencia de esta entrada. Houghton conserva el conjunto de bolsillo. La lista registra que faltaba el sexto volumen.",
+      "title_source": "Shakespeare (6th lost)",
+      "publication": "Formato: 12mo · Volúmenes consignados: 7",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [
+        {
+          "label": "Ejemplar conservado · HOLLIS",
+          "url": "https://id.lib.harvard.edu/aleph/003731986/catalog"
+        }
+      ],
+      "copies": [
+        {
+          "kind": "Ejemplar digitalizado",
+          "volume": "",
+          "institution": "Houghton Library",
+          "url": "https://nrs.harvard.edu/urn-3:FHCL.HOUGH:3425902"
+        }
+      ]
+    },
+    {
+      "id": "KEA-C-074",
+      "source_number": 76,
+      "title": "Les Incas, ou la destruction de l’empire du Pérou",
+      "author": "Jean-François Marmontel",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Marmontel’s Incas (3rd lost)». La lista reunió libros propios y de procedencia diversa. La transcripción deja constancia de un tomo prestado, perdido o dañado, según la referencia de esta entrada.",
+      "title_source": "Marmontel’s Incas (3rd lost)",
+      "publication": "Formato: 12mo · Volúmenes consignados: 2 · Encuadernado",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-075",
+      "source_number": 77,
+      "title": "Hist. of K. Arthur (2nd lost)",
+      "author": "Sin identificar",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Hist. of K. Arthur (2nd lost)». La lista reunió libros propios y de procedencia diversa. La transcripción deja constancia de un tomo prestado, perdido o dañado, según la referencia de esta entrada.",
+      "title_source": "Hist. of K. Arthur (2nd lost)",
+      "publication": "Formato: 18mo · Volúmenes consignados: 1",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-C-076",
+      "source_number": 78,
+      "title": "Volumen suelto de Spenser",
+      "author": "Edmund Spenser",
+      "source_url": "https://www.gutenberg.org/files/36356/36356-h/36356-h.htm#page556",
+      "source_label": "Sidney Colvin (1917)",
+      "source_reference": "Apéndice III · pp. 558",
+      "source_note": "En la transcripción de Colvin: «Odd Vol. of Spencer—damaged». La lista reunió libros propios y de procedencia diversa. La transcripción deja constancia de un tomo prestado, perdido o dañado, según la referencia de esta entrada.",
+      "title_source": "Odd Vol. of Spencer—damaged",
+      "publication": "",
+      "material": "Lista de 1821",
+      "year": "",
+      "source_links": [],
+      "copies": []
+    },
+    {
+      "id": "KEA-H-001",
+      "source_number": 79,
+      "title": "La Celestina",
+      "author": "Fernando de Rojas",
+      "source_url": "https://id.lib.harvard.edu/aleph/003682276/catalog",
+      "source_label": "Houghton Library · HOLLIS",
+      "source_reference": "Encuadernado con Guzmán de Alfarache",
+      "source_note": "Obra distinta en el mismo volumen físico conservado. La lista de Colvin solo nombra a Guzmán de Alfarache.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-H-002",
+      "source_number": 80,
+      "title": "Bible",
+      "author": "Sin identificar",
+      "source_url": "https://id.lib.harvard.edu/aleph/006349237/catalog",
+      "source_label": "Houghton Library · HOLLIS",
+      "source_reference": "Ejemplar conservado",
+      "source_note": "Se conserva su ficha institucional. La correspondencia con una de las Biblias de la lista queda abierta.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-H-003",
+      "source_number": 81,
+      "title": "Poems, supposed to have been written at Bristol, by Thomas Rowley, and others, in the fifteenth century",
+      "author": "Thomas Chatterton",
+      "source_url": "https://id.lib.harvard.edu/aleph/002960789/catalog",
+      "source_label": "Houghton Library · HOLLIS",
+      "source_reference": "Ejemplar conservado",
+      "source_note": "La fuente identifica el ejemplar como procedente de John Keats.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-H-004",
+      "source_number": 82,
+      "title": "Political Essays, with Sketches of Public Characters",
+      "author": "William Hazlitt",
+      "source_url": "https://id.lib.harvard.edu/aleph/003085937/catalog",
+      "source_label": "Houghton Library · HOLLIS",
+      "source_reference": "Ejemplar conservado",
+      "source_note": "La fuente identifica el ejemplar como procedente de John Keats.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-H-005",
+      "source_number": 83,
+      "title": "Characters of Shakespear’s Plays",
+      "author": "William Hazlitt",
+      "source_url": "https://id.lib.harvard.edu/aleph/003136437/catalog",
+      "source_label": "Houghton Library · HOLLIS",
+      "source_reference": "Ejemplar firmado y anotado por Keats",
+      "source_note": "La fuente identifica el ejemplar como procedente de John Keats.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": [
+        {
+          "kind": "Ejemplar digitalizado",
+          "volume": "",
+          "institution": "Houghton Library",
+          "url": "https://nrs.harvard.edu/urn-3:FHCL.HOUGH:4016065"
+        }
+      ]
+    },
+    {
+      "id": "KEA-H-006",
+      "source_number": 84,
+      "title": "Foliage, or Poems Original and Translated",
+      "author": "Leigh Hunt",
+      "source_url": "https://id.lib.harvard.edu/aleph/003132033/catalog",
+      "source_label": "Houghton Library · HOLLIS",
+      "source_reference": "Ejemplar conservado",
+      "source_note": "La fuente identifica el ejemplar como procedente de John Keats.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-H-007",
+      "source_number": 85,
+      "title": "The Works of Mr. Edmund Spenser",
+      "author": "Edmund Spenser",
+      "source_url": "https://id.lib.harvard.edu/aleph/002618853/catalog",
+      "source_label": "Houghton Library · HOLLIS",
+      "source_reference": "Conjunto conservado",
+      "source_note": "El ejemplar de Houghton forma parte de un juego incompleto. La relación con el volumen suelto descrito por Colvin queda abierta.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": [
+        {
+          "kind": "Ejemplar digitalizado",
+          "volume": "",
+          "institution": "Houghton Library",
+          "url": "https://nrs.harvard.edu/urn-3:FHCL.HOUGH:3425903"
+        }
+      ]
+    },
+    {
+      "id": "KEA-E-001",
+      "source_number": 86,
+      "title": "Paradise Lost",
+      "author": "John Milton",
+      "source_url": "https://cds.library.nd.edu/projects/project-keats-paradise-lost",
+      "source_label": "University of Notre Dame · Keats House",
+      "source_reference": "Dos volúmenes anotados por Keats",
+      "source_note": "La edición digital reproduce el ejemplar y transcribe las anotaciones de Keats.",
+      "publication": "1807",
+      "year": "1807",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-E-002",
+      "source_number": 87,
+      "title": "Poetical Works",
+      "author": "William Shakespeare",
+      "source_url": "https://library.harvard.edu/collections/keats-family-books",
+      "source_label": "Harvard Library · Keats House",
+      "source_reference": "Ejemplar que Keats llevó a Italia",
+      "source_note": "Keats se lo dio a Joseph Severn en 1821. Se conserva en Keats House, Hampstead.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-E-003",
+      "source_number": 88,
+      "title": "Comedies, Histories & Tragedies",
+      "author": "William Shakespeare",
+      "source_url": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/keats-house/letters-fanny-keats-and-fanny-brawne/fanny-brawnes-letter-to-fanny-keats-before-july-1823",
+      "source_label": "Keats House · City of London",
+      "source_reference": "Facsímil del primer folio de 1623",
+      "source_note": "Keats regaló el volumen a Fanny Brawne en 1820. El ejemplar conserva una inscripción y marcas suyas.",
+      "publication": "1808",
+      "year": "1808",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-E-004",
+      "source_number": 89,
+      "title": "Orationes omnes",
+      "author": "Tácito",
+      "source_url": "https://grants.fnl.org.uk/john-keats-copy-tacitus-orationes-omnes",
+      "source_label": "Friends of the National Libraries · Keats-Shelley House",
+      "source_reference": "Ejemplar firmado por Keats",
+      "source_note": "Impreso en Brescia por Pietro Maria Marchetti. Keats-Shelley House lo adquirió en 2014.",
+      "publication": "1601",
+      "year": "1601",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-E-005",
+      "source_number": 90,
+      "title": "Hudibras",
+      "author": "Samuel Butler",
+      "source_url": "https://www.sothebys.com/en/auctions/ecatalogue/2018/important-books-manuscripts-n09885/lot.260.html",
+      "source_label": "Sotheby’s",
+      "source_reference": "Ejemplar de procedencia documentada",
+      "source_note": "La fuente identifica el ejemplar como procedente de John Keats.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-E-006",
+      "source_number": 91,
+      "title": "The Poetical Works of Thomas Sackville",
+      "author": "Thomas Sackville",
+      "source_url": "https://freemansauction.com/auction/1802-books-and-manuscripts/lot/155",
+      "source_label": "Freeman’s · referencia al censo de Owings",
+      "source_reference": "Ejemplar documentado",
+      "source_note": "La ficha de Freeman’s registra su venta en 1985. Su localización posterior es incierta.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-E-007",
+      "source_number": 92,
+      "title": "The Grecian History",
+      "author": "Oliver Goldsmith",
+      "source_url": "https://freemansauction.com/auction/1802-books-and-manuscripts/lot/155",
+      "source_label": "Freeman’s · referencia al censo de Owings",
+      "source_reference": "Ejemplar documentado",
+      "source_note": "La ficha registra su paso por una subasta de 1914. Su localización actual es incierta.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    },
+    {
+      "id": "KEA-E-008",
+      "source_number": 93,
+      "title": "The Works of Spenser · ejemplar entregado a Fanny Brawne",
+      "author": "Edmund Spenser",
+      "source_url": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/keats-house/letters-fanny-keats-and-fanny-brawne/fanny-brawnes-letter-to-fanny-keats-before-july-1823",
+      "source_label": "Keats House · City of London",
+      "source_reference": "Carta de Fanny Brawne a Fanny Keats",
+      "source_note": "La carta documenta la circulación de este conjunto. La identidad física con otros ejemplares requiere cotejo.",
+      "publication": "",
+      "year": "",
+      "material": "Ejemplares identificados",
+      "copies": []
+    }
+  ]
+}

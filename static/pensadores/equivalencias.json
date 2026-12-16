@@ -528,6 +528,118 @@
         "/pensadores/hayek/fuente/0049/#fila-4856",
         "/pensadores/russell/fuente/0021/#fila-2098"
       ]
+    },
+    {
+      "id": "metamorfosis-ovidio",
+      "title": "Metamorfosis",
+      "author": "Ovidio",
+      "titles": [
+        "Metamorphoses",
+        "P. Ovidii Metamorphosis, seu Fabulæ poeticæ: earumque interpretatio ethica, physica et historica Georgii Sabini ... Ultima ed"
+      ],
+      "authors": [
+        "Ovidio",
+        "Ovidus Naso, Publius"
+      ],
+      "references": [
+        "keats/KEA-C-027",
+        "keats/KEA-C-047",
+        "borges/BOR-040-05",
+        "newton/NEW-H1224"
+      ]
+    },
+    {
+      "id": "paraiso-perdido-milton",
+      "title": "El paraíso perdido",
+      "author": "John Milton",
+      "titles": [
+        "Paradise Lost",
+        "Paradise lost : a poem in twelve books",
+        "Paradise lost: a poem written in ten books",
+        "Paradise Lost: a poem in twelve books"
+      ],
+      "authors": [
+        "John Milton",
+        "Milton, John"
+      ],
+      "references": [
+        "keats/KEA-E-001",
+        "adam-smith/SMI-1181",
+        "darwin/DAR-DO-d3c19ffa694ae22a",
+        "darwin/DAR-DO-7ed2e61c3f776fbe"
+      ]
+    },
+    {
+      "id": "siglo-luis-xiv-voltaire",
+      "title": "El siglo de Luis XIV",
+      "author": "Voltaire",
+      "titles": [
+        "Le Siècle de Louis XIV",
+        "Le siecle de Louis XIV"
+      ],
+      "authors": [
+        "Voltaire",
+        "François-Marie Arouet Voltaire"
+      ],
+      "references": [
+        "keats/KEA-C-035",
+        "adam-smith/SMI-1770"
+      ]
+    },
+    {
+      "id": "anatomia-melancolia-burton",
+      "title": "Anatomía de la melancolía",
+      "author": "Robert Burton",
+      "titles": [
+        "The Anatomy of Melancholy",
+        "The anatomy of melancholy; what it is, with all the kinds, causes, symptoms, prognostics, and several cures of it, in three partitions, with their several sections, members, and subsections philosophically, medicinally, historically opened and cut up,"
+      ],
+      "authors": [
+        "Robert Burton",
+        "Burton, Robert"
+      ],
+      "references": [
+        "keats/KEA-C-010",
+        "russell/RUS-991021750479707371-R0981",
+        "russell/RUS-991021750479707371-R0982",
+        "russell/RUS-991021750479707371-R0983"
+      ]
+    },
+    {
+      "id": "jerusalen-liberada-tasso",
+      "title": "Jerusalén liberada",
+      "author": "Torquato Tasso",
+      "titles": [
+        "Jerusalem Delivered",
+        "Gerusalemme liberata. Nuova ed. con figura dell'autore, riveduta da Gio. Deagostini",
+        "La Gerusalemme liberata"
+      ],
+      "authors": [
+        "Torquato Tasso",
+        "Tasso, Torquato"
+      ],
+      "references": [
+        "keats/KEA-C-002",
+        "darwin/DAR-DO-453019c1a24fcaf4",
+        "russell/RUS-991021760339707371-R1481"
+      ]
+    },
+    {
+      "id": "revoluciones-romanas-vertot",
+      "title": "Historia de las revoluciones de la República romana",
+      "author": "René Aubert de Vertot",
+      "titles": [
+        "Histoire des révolutions arrivées dans le gouvernement de la République romaine",
+        "Histoire des révolutions arrivées dans le gouvernement de la République Romaine. 3e éd. augmentée"
+      ],
+      "authors": [
+        "René Aubert de Vertot",
+        "Vertot, René Aubert de"
+      ],
+      "references": [
+        "keats/KEA-C-016",
+        "newton/NEW-H1681"
+      ]
     }
   ]
 }
