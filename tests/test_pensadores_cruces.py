@@ -16,7 +16,7 @@ class MatchingTests(unittest.TestCase):
         reviewed=[w for w in matches if w['kind']=='reviewed']
         expected_libraries={
             'principia-newton':['adam-smith','hawking','kant','russell'],
-            'dos-nuevas-ciencias-galileo':['hawking','hayek','russell'],
+            'dos-nuevas-ciencias-galileo':['hawking','hayek','popper','russell'],
             'revoluciones-copernico':['adam-smith','hawking'],
             'logica-investigacion-popper':['hawking','hayek','russell'],
             'dialogos-de-amor':['montaigne','spinoza'],
@@ -31,7 +31,7 @@ class MatchingTests(unittest.TestCase):
             'meditaciones-metafisicas':['kant','newton','spinoza'],
             'geometria-descartes':['kant','newton','spinoza'],
             'principios-filosofia-descartes':['kant','newton','russell'],
-            'ensayo-entendimiento-locke':['adam-smith','darwin','newton','russell'],
+            'ensayo-entendimiento-locke':['adam-smith','darwin','newton','popper','russell'],
             'de-officiis-ciceron':['adam-smith','newton'],
             'metamorfosis-ovidio':['borges','keats','newton'],
             'paraiso-perdido-milton':['adam-smith','darwin','keats'],

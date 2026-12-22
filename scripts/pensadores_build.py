@@ -5,6 +5,8 @@ Spinoza identifications schema or records with title/author/source_url fields.
 Add reviewed translated titles to equivalencias.json; generic names never auto-match.
 """
 from collections import defaultdict
+import csv
+import gzip
 from hashlib import sha256
 from html import escape
 from itertools import combinations
@@ -69,14 +71,61 @@ def load_collections(root):
     result=[]
     identities_path=root/'static/pensadores/propietarios.json'
     identities=json.loads(identities_path.read_text()).get('libraries',{}) if identities_path.exists() else {}
-    for path in sorted((root/'static/pensadores').glob('catalogo-*.json')):
-        data=json.loads(path.read_text());slug=path.stem.removeprefix('catalogo-')
+    files = list((root/'static/pensadores').glob('catalogo-*.json'))
+    popper = root/'sources/catalogo-popper.json.gz'
+    if popper.exists():
+        files.append(popper)
+    for path in sorted(files, key=lambda item: item.name):
+        data = read_catalogue(path)
+        slug = path.name.removeprefix('catalogo-').split('.', 1)[0]
         name=data.get('short_name') or data['collection'].removeprefix('Biblioteca de ')
         identity=identities.get(slug,{})
         result.append({'id':slug,'name':name,'map_label':identity.get('label') or data.get('map_label') or name.split()[-1],
             'owner_author_names':[name]+identity.get('aliases',[])+data.get('owner_author_names',[]),
             'title':data['collection'],'source':data['source'],'scope_note':data.get('scope_note',''),'records':normalize_records(slug,data)})
     return result
+
+
+def read_catalogue(path):
+    if path.suffix == '.gz':
+        with gzip.open(path, 'rt', encoding='utf-8') as stream:
+            return json.load(stream)
+    return json.loads(path.read_text())
+
+
+def popper_assets(root, dist):
+    path = root/'sources/catalogo-popper.json.gz'
+    if not path.exists():
+        return
+    data = read_catalogue(path)
+    target = dist/'static/pensadores'
+    fields = ('id', 'source_number', 'title', 'title_source', 'author', 'subject',
+              'year', 'year_sort', 'publication', 'material', 'status', 'status_code')
+    compact = {'records': [{field: r[field] for field in fields} for r in data['records']]}
+    for filename, payload in (('popper-ui.json', compact), ('catalogo-popper.json', data)):
+        (target/filename).write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':'))+'\n')
+    with (target/'catalogo-popper.csv').open('w', newline='', encoding='utf-8-sig') as stream:
+        fields = ('id', 'title_source', 'author', 'year', 'publication', 'classification',
+                  'status', 'material', 'source_reference', 'source_url')
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for record in data['records']:
+            writer.writerow({field: csv_literal(record[field]) for field in fields})
+    bundles = defaultdict(dict)
+    for page in (dist/'pensadores/popper/libros').glob('*/index.html'):
+        identifier = page.parent.name
+        bucket = format(int(identifier.removeprefix('POP-AC')) % 128, '02x')
+        bundles[bucket][identifier] = page.read_text()
+    bundle_dir = target/'popper-fichas'
+    bundle_dir.mkdir()
+    for bucket, pages in bundles.items():
+        (bundle_dir/f'{bucket}.json').write_text(json.dumps(pages, ensure_ascii=False, separators=(',', ':'))+'\n')
+    with (dist/'.assetsignore').open('a') as stream:
+        stream.write('/pensadores/popper/libros/*/index.html\n')
+
+
+def csv_literal(value):
+    return "'"+value if isinstance(value, str) and value.startswith(('=', '+', '-', '@')) else value
 
 
 def is_owner_author(collection, author):
@@ -127,23 +176,27 @@ def find_matches(collections,equivalences):
     return sorted(matches,key=lambda w:(norm(w['title']),norm(w['author'])))
 
 
-def badge_links(record,matches,collections):
-    names={c['id']:c['name'] for c in collections};items=[]
-    related=[m for m in matches if any(r['key']==record['key'] for r in m['members'])]
-    for m in related:
-        others=[names[s] for s in m['libraries'] if s!=record['collection']]
-        provisional=' · Presencia provisional de Russell' if any(r.get('scope_note') for r in m['members']) else ''
-        items.append(f'<a class="coincidence-badge" href="/pensadores/coincidencias/?obra={escape(m["id"])}">También en {escape(", ".join(others))}{provisional}</a>')
-    return ''.join(items)
+def catalogue_badges(matches, collections):
+    names = {c['id']: c['name'] for c in collections}
+    badges = defaultdict(list)
+    for work in matches:
+        provisional = ', '.join(names[slug] for slug in sorted({
+            member['collection'] for member in work['members'] if member.get('scope_note')
+        }))
+        note = ' · Presencia provisional: '+escape(provisional) if provisional else ''
+        for member in work['members']:
+            others = ', '.join(names[slug] for slug in work['libraries'] if slug != member['collection'])
+            badges[member['key']].append(f'<a class="coincidence-badge" href="/pensadores/coincidencias/?obra={escape(work["id"])}">También en {escape(others)}{note}</a>')
+    return {key: ''.join(items) for key, items in badges.items()}
 
 
-def readable_catalog(collection,matches,collections):
+def readable_catalog(collection,badges):
     parts=['<div class="readable-catalog">']
     for r in collection['records']:
         parts.append(f'<article class="readable-entry" id="{escape(r["id"])}"><h3><a href="{r["url"]}">{escape(r["title"])}</a></h3><p>{escape(r["author"])}</p>')
         reference=(' · '+escape(r['source_reference'])) if r.get('source_reference') else ''
         parts.append(f'<p class="catalog-source">Fuente: <a href="{escape(r["source_url"],quote=True)}" target="_blank" rel="noopener">{escape(r["source_label"])}</a>{reference}</p>')
-        parts.append(badge_links(r,matches,collections)+'</article>')
+        parts.append(badges.get(r['key'],'')+'</article>')
     parts.append('</div>');return ''.join(parts)
 
 
@@ -151,7 +204,7 @@ def layout(title,body,extra_head='',scripts=''):
     return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153e35"><title>{escape(title)} · Un rincón del universo</title><link rel="stylesheet" href="/static/pensadores/coleccion.css"><link rel="stylesheet" href="/static/pensadores/coincidencias.css">{extra_head}</head><body><header class="top"><div class="wrap"><a class="brand" href="/pensadores/">Un rincón del universo<small>BIBLIOTECAS DE PENSADORES</small></a><nav class="collection-nav" aria-label="Navegación"><a href="/pensadores/">Todas las bibliotecas</a><a href="/pensadores/coincidencias/">Mapa de coincidencias</a></nav></div></header>{body}<footer class="foot"><div class="wrap"><p>Un proyecto de Diego Morales Rosillo</p><a href="/pensadores/">Todas las bibliotecas</a></div></footer>{scripts}</body></html>'''
 
 
-def detail_page(r,collection,matches,collections):
+def detail_page(r,collection,badges):
     links=''.join(f'<a href="{escape(v["source_url"],quote=True)}" target="_blank" rel="noopener">{escape(r["source_label"])}{": "+escape(v["title"]) if len(r["variants"])>1 else ""}</a>' for v in r['variants'])
     links+=''.join(f'<a href="{escape(link["url"],quote=True)}" target="_blank" rel="noopener">{escape(link["label"])}</a>' for link in r.get('source_links', []))
     note=''
@@ -169,7 +222,7 @@ def detail_page(r,collection,matches,collections):
         label=' · '.join(part for part in (copy['kind'], copy['volume'], copy['institution']) if part)
         copies.append(f'<a href="{escape(copy["url"], quote=True)}" target="_blank" rel="noopener">{escape(label)}</a>')
     digital_copies = '<h2>Digitalizaciones vinculadas</h2><div class="downloads">'+''.join(copies)+'</div>' if copies else ''
-    related=badge_links(r,matches,collections)
+    related=badges.get(r['key'],'')
     if related:related='<aside class="record-coincidences"><h2>Esta obra en otras bibliotecas</h2>'+related+'</aside>'
     author_label = f'<p class="eyebrow">{escape(r["author_label"])}</p>' if r.get('author_label') else ''
     body=f'''<main class="wrap standalone-record"><p class="breadcrumb"><a href="/pensadores/{collection['id']}/">{escape(collection['title'])}</a> · <a href="/pensadores/{collection['id']}/catalogo/">Catálogo HTML</a></p><article><p class="eyebrow">Entrada documentada</p><h1>{escape(r['title'])}</h1>{author_label}<p class="record-author">{escape(r['author'])}</p><section class="record-source"><h2>Fuente</h2>{source}{note}<div class="downloads">{links}<a href="{escape(r['catalog_source'],quote=True)}" target="_blank" rel="noopener">Consultar catálogo de la fuente</a></div>{digital_copies}</section>{related}</article></main>'''
@@ -336,7 +389,7 @@ def russell_source_pages(root, dist):
     parts = ['<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/russell/">Volver a la biblioteca de Russell</a></p><p class="eyebrow">Fuera de la reconstrucción principal</p><h1>295 entradas por revisar</h1><p>Conservamos aquí las fechas de 1970, posteriores, los intervalos que atraviesan el corte y las fechas abiertas o insuficientes. Estas entradas no se suman a los estantes ni a las coincidencias. No se interpreta una fecha abierta como prueba de una adquisición posterior.</p>'+intro+downloads]
     for r, normalized_r in zip(data['review_records'],normalized):
         parts.append(f'<article class="source-record" id="{r["id"]}"><p class="eyebrow">Fila {r["source_row"]} · {escape(r["year"] or "Sin fecha")}</p><h2><a href="{normalized_r["url"]}">{escape(r["title"])}</a></h2><p>{escape(r["author"])}</p><p>{escape(r["review_reason"])}</p><a href="{escape(r["source_url"],quote=True)}">Consultar los once campos originales</a></article>')
-        html = detail_page(normalized_r,collection,[],[])
+        html = detail_page(normalized_r,collection,{})
         html = html.replace('<p class="eyebrow">Entrada documentada</p>','<p class="eyebrow">Entrada por revisar · Fuera del catálogo principal</p><p>'+escape(r['review_reason'])+'</p>')
         target = dist/(normalized_r['url'].lstrip('/')+'index.html')
         target.parent.mkdir(parents=True,exist_ok=True)
@@ -432,10 +485,10 @@ def darwin_source_pages(root, dist):
             continue
         target = dist/(r['url'].lstrip('/')+'index.html')
         target.parent.mkdir(parents=True,exist_ok=True)
-        page = detail_page(r,old_collection,[],[])
+        page = detail_page(r,old_collection,{})
         page = page.replace('<p class="eyebrow">Entrada documentada</p>','<p class="eyebrow">Archivo de la selección digitalizada de BHL</p><p>Esta ficha conserva el enlace de la primera selección de BHL. <a href="/pensadores/darwin/">Explorar el catálogo completo de Darwin Online</a>.</p>')
         target.write_text(page)
-    body = '<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/darwin/">Volver a la biblioteca de Darwin</a></p><h1>La selección digitalizada de BHL</h1><p>Conservamos las 317 fichas anteriores y sus digitalizaciones como recurso complementario. No se suman al recuento del catálogo completo ni se cuentan como una segunda presencia en las coincidencias.</p>'+readable_catalog(old_collection|{'records':old_records},[],[])+'</main>'
+    body = '<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/darwin/">Volver a la biblioteca de Darwin</a></p><h1>La selección digitalizada de BHL</h1><p>Conservamos las 317 fichas anteriores y sus digitalizaciones como recurso complementario. No se suman al recuento del catálogo completo ni se cuentan como una segunda presencia en las coincidencias.</p>'+readable_catalog(old_collection|{'records':old_records},{})+'</main>'
     target = dist/'pensadores/darwin/bhl/index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(layout('Selección digitalizada · BHL',body))
@@ -459,6 +512,7 @@ def build(root,dist):
     collections=load_collections(root)
     equivalences=json.loads((root/'static/pensadores/equivalencias.json').read_text())
     matches=find_matches(collections,equivalences)
+    badges=catalogue_badges(matches,collections)
     payload={'collections':[{k:c[k] for k in ('id','name','title','map_label')} for c in collections],'works':matches,'matching_policy':{'exclude_owner_authored':True}}
     encoded=json.dumps(payload,ensure_ascii=False).replace('</','<\\/')
     (dist/'static/pensadores/coincidencias.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
@@ -469,7 +523,7 @@ def build(root,dist):
             page.parent.mkdir(parents=True,exist_ok=True)
             page.write_text(layout(c['title'],f'<main class="wrap html-catalog"><h1>{escape(c["title"])}</h1><p>Catálogo documentado con acceso a sus fuentes.</p><!-- COINCIDENCE_SUMMARY --><div id="books"><!-- CATALOG_HTML --></div></main>'))
         html=page.read_text()
-        html=html.replace('<!-- CATALOG_HTML -->',readable_catalog(c,matches,collections))
+        html=html.replace('<!-- CATALOG_HTML -->',readable_catalog(c,badges))
         total=len([w for w in matches if c['id'] in w['libraries']])
         summary=f'<a class="coincidence-summary" href="/pensadores/coincidencias/?biblioteca={c["id"]}">{total} '+('obra compartida' if total==1 else 'obras compartidas')+' con otras bibliotecas · Ver mapa</a>'
         html=html.replace('<!-- COINCIDENCE_SUMMARY -->',summary)
@@ -477,9 +531,9 @@ def build(root,dist):
         page.write_text(html)
         catalog=dist/f'pensadores/{c["id"]}/catalogo/index.html';catalog.parent.mkdir(parents=True,exist_ok=True)
         scope='<p>'+escape(c['scope_note'])+'</p>' if c.get('scope_note') else ''
-        catalog.write_text(layout('Catálogo · '+c['title'],f'<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/{c["id"]}/">Volver a los estantes</a></p><p class="eyebrow">{escape(c["name"])}</p><h1>Catálogo documentado</h1><p>{len(c["records"])} entradas con sus fuentes. Esta lista puede leerse sin JavaScript.</p>'+scope+readable_catalog(c,matches,collections)+'</main>'))
+        catalog.write_text(layout('Catálogo · '+c['title'],f'<main class="wrap html-catalog"><p class="breadcrumb"><a href="/pensadores/{c["id"]}/">Volver a los estantes</a></p><p class="eyebrow">{escape(c["name"])}</p><h1>Catálogo documentado</h1><p>{len(c["records"])} entradas con sus fuentes. Esta lista puede leerse sin JavaScript.</p>'+scope+readable_catalog(c,badges)+'</main>'))
         for r in c['records']:
-            target=dist/(r['url'].lstrip('/')+'index.html');target.parent.mkdir(parents=True,exist_ok=True);target.write_text(detail_page(r,c,matches,collections))
+            target=dist/(r['url'].lstrip('/')+'index.html');target.parent.mkdir(parents=True,exist_ok=True);target.write_text(detail_page(r,c,badges))
     portal=dist/'pensadores/index.html'
     teaser=f'<section class="wrap connections-teaser"><div><p class="eyebrow">Cruzar las bibliotecas</p><h2>¿Qué libros compartían?</h2><p>{len(matches)} obras conectan las bibliotecas disponibles. Explorá el mapa y seguí cada coincidencia hasta sus fuentes.</p></div><a class="button" href="/pensadores/coincidencias/">Explorar coincidencias</a></section>'
     portal.write_text(portal.read_text().replace('<!-- MATCH_TEASER -->',teaser))
@@ -497,5 +551,6 @@ def build(root,dist):
     darwin_source_pages(root, dist)
     russell_source_pages(root, dist)
     hawking_source_pages(root, dist)
+    popper_assets(root, dist)
     print(f'Catálogos HTML: {sum(len(c["records"]) for c in collections)} fichas; {len(matches)} obras compartidas')
     return collections,matches

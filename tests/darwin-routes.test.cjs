@@ -9,6 +9,7 @@ function assets(pages){
   return {requests,fetch:async request=>{
     const path=new URL(request.url).pathname; requests.push(path);
     if(/^\/static\/pensadores\/hawking-fichas\/[0-9a-f]\.json$/.test(path))return Response.json(pages);
+    if(/^\/static\/pensadores\/popper-fichas\/[0-9a-f]{2}\.json$/.test(path))return Response.json(pages);
     if(path==='/static/pensadores/darwin-fichas/ab.json')return Response.json(pages);
     if(path==='/static/pensadores/darwin-fichas/bhl.json')return Response.json(pages);
     if(path==='/static/pensadores/russell-fichas/0001.json')return Response.json(pages);
@@ -24,6 +25,20 @@ test('Darwin standalone pages return the pre-rendered HTML without JavaScript or
   assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/text\/html/);
   assert.equal(await response.text(),html);
   assert.deepEqual(ASSETS.requests,['/static/pensadores/darwin-fichas/ab.json']);
+});
+
+test('Popper detail resolves through its identifier bucket',async()=>{
+  const worker=(await loaded).default,id='POP-AC07674686';
+  const html='<h1>Tito Livio</h1><p>PO II 556925</p>';
+  const ASSETS=assets({[id]:html});
+  const url=`${origin}/pensadores/popper/libros/${id}/`;
+  const response=await worker.fetch(new Request(url),{ASSETS});
+  assert.equal(response.status,200);
+  assert.equal(await response.text(),html);
+  assert.deepEqual(ASSETS.requests,['/static/pensadores/popper-fichas/3e.json']);
+  const head=await worker.fetch(new Request(url,{method:'HEAD'}),{ASSETS});
+  assert.equal(head.status,200);
+  assert.equal(await head.text(),'');
 });
 test('legacy BHL links and duplicate source entries remain routable',async()=>{
   const worker=(await loaded).default;

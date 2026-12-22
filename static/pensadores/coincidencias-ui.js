@@ -6,7 +6,7 @@
   const libraries=new Map(data.collections.map(c=>[c.id,c]));
   function works(id){return data.works.filter(w=>w.members.some(r=>r.collection===slug&&r.id===id));}
   function names(id){return [...new Set(works(id).flatMap(w=>w.libraries).filter(s=>s!==slug))].map(s=>libraries.get(s).name+(works(id).some(w=>w.members.some(r=>r.collection===s&&r.scope_note))?' (presencia provisional)':''));}
-  function scope(id){return works(id).some(w=>w.members.some(r=>r.collection===slug&&r.scope_note))?' · Presencia provisional de Russell':'';}
+  function scope(id){return works(id).some(w=>w.members.some(r=>r.collection===slug&&r.scope_note))?' · Presencia provisional':'';}
   function markBook(node,id){
     const others=names(id);if(!others.length)return;
     const marker=document.createElement('span');marker.className='shared-marker';marker.textContent='∩';marker.title='También en '+others.join(', ')+scope(id);marker.setAttribute('aria-hidden','true');node.append(marker);

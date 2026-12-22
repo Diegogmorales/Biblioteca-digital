@@ -60,7 +60,7 @@ class ThinkersPortalTests(unittest.TestCase):
             self.assertNotIn('buscalibre',html.lower())
         ui=json.loads((self.output/'static/pensadores/darwin-ui.json').read_text())
         self.assertEqual([r['id'] for r in data['records']],[r['id'] for r in ui['records']])
-        self.assertEqual(['/pensadores/darwin/libros/*/index.html','/pensadores/russell/libros/*/index.html','/pensadores/hawking/libros/*/index.html'], (self.output/'.assetsignore').read_text().splitlines())
+        self.assertEqual(['/pensadores/darwin/libros/*/index.html','/pensadores/russell/libros/*/index.html','/pensadores/hawking/libros/*/index.html','/pensadores/popper/libros/*/index.html'], (self.output/'.assetsignore').read_text().splitlines())
         source_pages=list((self.output/'pensadores/darwin/fuente').glob('*/index.html'))
         self.assertEqual(103,len(source_pages))
         self.assertEqual(10298,sum(page.read_text().count('class="source-record"') for page in source_pages))
@@ -119,6 +119,25 @@ class ThinkersPortalTests(unittest.TestCase):
     def test_personal_library_entry_points(self):
         for name in ('index.html','salas.html','biblioteca_3d.html','estadisticas.html'):
             self.assertIn('/pensadores/',Links((ROOT/'templates'/name).read_text()).hrefs,name)
+
+    def test_popper_export_and_fichas_preserve_both_sources(self):
+        from collections import Counter
+
+        directory = self.output/'static/pensadores'
+        data = json.loads((directory/'catalogo-popper.json').read_text())
+        records = {row['id']: row for row in data['records']}
+        self.assertEqual(8002, len(records))
+        self.assertEqual(7158, sum(len(r['excel_rows']) for r in records.values()))
+        self.assertEqual(5000, sum(len(r['ris_entries']) for r in records.values()))
+        self.assertEqual({'trabajo':5580,'archivo':749,'revision':1115,'posterior':558},
+                         Counter(r['status_code'] for r in records.values()))
+        self.assertTrue(all(r['status_code']=='trabajo' for r in records.values() if r['matching_eligible']))
+        pages = {}
+        for path in (directory/'popper-fichas').glob('*.json'):
+            pages.update(json.loads(path.read_text()))
+        self.assertEqual(records.keys(), pages.keys())
+        self.assertIn('PO II 556925', pages['POP-AC07674686'])
+        self.assertIn('id="scope-filter"', (self.output/'pensadores/popper/index.html').read_text())
 
     def test_collection_return_and_download_links_resolve(self):
         for page in (ROOT/'templates/pensadores/index.html',ROOT/'templates/pensadores/spinoza/index.html',ROOT/'templates/pensadores/montaigne/index.html',ROOT/'templates/pensadores/kant/index.html',ROOT/'templates/pensadores/adam-smith/index.html',ROOT/'templates/pensadores/borges/index.html',ROOT/'templates/pensadores/nietzsche/index.html'):

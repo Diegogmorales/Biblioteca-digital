@@ -678,6 +678,62 @@
     "topic": "Literatura",
     "source": "https://id.lib.harvard.edu/aleph/003682276/catalog"
   }
+],"popper":[
+  {
+    "id": "ac07674686",
+    "title": "Historia de Roma desde su fundación",
+    "author": "Tito Livio",
+    "records": [
+      "POP-AC07674686"
+    ],
+    "query": "Tito Livio Historia de Roma desde su fundación",
+    "topic": "Historia",
+    "source": "https://permalink.obvsg.at/UKL/AC07674686"
+  },
+  {
+    "id": "ac01734687",
+    "title": "Tratado de la naturaleza humana",
+    "author": "David Hume",
+    "records": [
+      "POP-AC01734687"
+    ],
+    "query": "David Hume Tratado de la naturaleza humana",
+    "topic": "Filosofía",
+    "source": "https://permalink.obvsg.at/UKL/AC01734687"
+  },
+  {
+    "id": "ac02182109",
+    "title": "Sobre la libertad",
+    "author": "John Stuart Mill",
+    "records": [
+      "POP-AC02182109"
+    ],
+    "query": "John Stuart Mill Sobre la libertad",
+    "topic": "Filosofía política",
+    "source": "https://permalink.obvsg.at/UKL/AC02182109"
+  },
+  {
+    "id": "ac01768710",
+    "title": "La estructura de las revoluciones científicas",
+    "author": "Thomas S. Kuhn",
+    "records": [
+      "POP-AC01768710"
+    ],
+    "query": "Thomas S. Kuhn La estructura de las revoluciones científicas",
+    "topic": "Filosofía de la ciencia",
+    "source": "https://permalink.obvsg.at/UKL/AC01768710"
+  },
+  {
+    "id": "ac02088509",
+    "title": "Bajo la red",
+    "author": "Iris Murdoch",
+    "records": [
+      "POP-AC02088509"
+    ],
+    "query": "Iris Murdoch Bajo la red",
+    "topic": "Literatura",
+    "source": "https://permalink.obvsg.at/UKL/AC02088509"
+  }
 ]};
   function searchUrl(query) {
     const url = new URL('https://www.buscalibre.com.ar/libros/search');

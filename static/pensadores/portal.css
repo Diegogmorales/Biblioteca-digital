@@ -4,3 +4,6 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .collection-caption+.collection{margin-top:36px}
+
+.portrait-popper{display:grid;place-items:center;background:linear-gradient(120deg,#402d26,#67493a 62%,#3e3029);color:#e4c991}
+.portrait-popper i{font:normal clamp(2.8rem,6vw,4.7rem)/.95 Georgia,serif;text-align:center;letter-spacing:-.04em;border-block:1px solid #d6b77c88;padding:1.1rem 1.7rem}

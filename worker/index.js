@@ -10,15 +10,21 @@ export default {
       const darwin = url.pathname.match(/^\/pensadores\/darwin\/libros\/(DAR-(?:DO-[a-f0-9]{16}(?:-[2-9]\d*)?|BHL-\d+))(?:\/|\/index\.html)?$/);
       const russell = url.pathname.match(/^\/pensadores\/russell\/libros\/(RUS-\d+-R(\d{4,}))(?:\/|\/index\.html)?$/);
       const hawking = url.pathname.match(/^\/pensadores\/hawking\/libros\/(HAW-co(\d+))(?:\/|\/index\.html)?$/);
-      if ((darwin || russell || hawking) && (request.method === "GET" || request.method === "HEAD")) {
-        const ident = (darwin || russell || hawking)[1];
-        const collection = darwin ? "darwin" : russell ? "russell" : "hawking";
+      const popper = url.pathname.match(/^\/pensadores\/popper\/libros\/(POP-AC(\d{8}))(?:\/|\/index\.html)?$/);
+      const bundled = darwin || russell || hawking || popper;
+      if (bundled && (request.method === "GET" || request.method === "HEAD")) {
+        const ident = bundled[1];
+        const collection = darwin ? "darwin" : russell ? "russell" : hawking ? "hawking" : "popper";
         const canonical = `/pensadores/${collection}/libros/${ident}/`;
         if (url.pathname !== canonical) {
           url.pathname = canonical;
           return new Response(null,{status:301,headers:{Location:url.href}});
         }
-        const bucket = darwin ? (ident.startsWith("DAR-DO-") ? ident.slice(7,9) : "bhl") : russell ? String(Math.floor((Number(russell[2])-2)/100)+1).padStart(4,"0") : (Number(hawking[2])%16).toString(16);
+        let bucket;
+        if (popper) bucket = (Number(popper[2]) % 128).toString(16).padStart(2,"0");
+        else if (darwin) bucket = ident.startsWith("DAR-DO-") ? ident.slice(7,9) : "bhl";
+        else if (russell) bucket = String(Math.floor((Number(russell[2])-2)/100)+1).padStart(4,"0");
+        else bucket = (Number(hawking[2])%16).toString(16);
         const bundleUrl = new URL(`/static/pensadores/${collection}-fichas/${bucket}.json`,url.origin);
         const bundle = await env.ASSETS.fetch(new Request(bundleUrl));
         if (bundle.ok) {
